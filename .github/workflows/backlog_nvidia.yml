@@ -56,6 +56,8 @@ jobs:
           MODEL: "nvidia/nemotron-3-ultra-550b-a55b"
           MODEL_LABEL: "nemotron-3-ultra-550b-a55b"
           EXTRACT_DATE_FROM: "2020-01-01"
+          # Classification skips the model for opinions with no asylum/immigration keyword.
+          KEYWORD_PREFILTER: "v2"
           # Stop starting new opinions 50 minutes before the job timeout: one slow
           # extraction with client retries can take up to ~30 minutes.
           BACKLOG_MINUTES: "300"

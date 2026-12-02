@@ -34,6 +34,11 @@ on:
         type: string
         required: false
         default: "desc"
+      keyword_prefilter:
+        # "v2" skips the model for opinions with no asylum/immigration keyword at all.
+        type: string
+        required: false
+        default: ""
     secrets:
       PROVIDER_API_KEY:
         required: true
@@ -81,6 +86,7 @@ jobs:
           DATE_TO: ${{ inputs.date_to }}
           CLASSIFY_LIMIT: ${{ inputs.classify_limit }}
           CLASSIFY_ORDER: ${{ inputs.classify_order }}
+          KEYWORD_PREFILTER: ${{ inputs.keyword_prefilter }}
           CLASSIFY_SUMMARY_FILE: classify_summary.txt
         run: python -m pipeline.classify_free
 

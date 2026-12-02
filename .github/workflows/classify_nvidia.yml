@@ -26,6 +26,9 @@ jobs:
       classify_limit: "200"
       # New opinions only; anything older is left to the backlog job.
       date_from: "-7d"
+      # Opinions with no asylum/immigration keyword are marked not asylum-related
+      # without a model call (100% recall on genuine asylum cases; ~79% of others skipped).
+      keyword_prefilter: "v2"
       email_subject_label: "NVIDIA (Nemotron 3 Ultra)"
     secrets:
       PROVIDER_API_KEY: ${{ secrets.NVIDIA_API_KEY }}

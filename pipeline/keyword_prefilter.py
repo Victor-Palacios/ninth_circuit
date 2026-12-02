@@ -35,6 +35,13 @@ V2_PATTERN = re.compile(
 )
 
 
+# Versions the classifier can run with (KEYWORD_PREFILTER env var). v2 is the
+# one in production: on 2026-12-02 it matched 6,262 of 6,263 asylum-classified
+# opinions (the one miss was a mislabeled non-asylum case) and would skip 78.7%
+# of non-asylum opinions. v1 missed 156 asylum cases, so it is not safe to use.
+PREFILTERS = {"v2": V2_PATTERN}
+
+
 def normalize(text: str) -> str:
     """Undo PDF line-break artifacts so words split across lines still match.
 

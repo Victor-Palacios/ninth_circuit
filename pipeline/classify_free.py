@@ -13,6 +13,10 @@ Reads env vars:
   DATE_TO             — classify opinions filed on/before this date (YYYY-MM-DD)
   CLASSIFY_LIMIT      — max opinions to classify (default: 500)
   CLASSIFY_SUMMARY_FILE — path to write summary for email notification
+  KEYWORD_PREFILTER   — "v2" to mark opinions with no asylum/immigration keyword
+                        anywhere in the full text as not asylum-related without an
+                        LLM call (classifying_model "keyword-prefilter-v2"); unset = off.
+                        Evaluated in experiments/results/keyword_prefilter/summary.md.
 
 Provider config reference:
   OpenRouter:     base_url=https://openrouter.ai/api/v1
@@ -35,26 +39,41 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lib.supabase_client import get_client
 from pipeline.classify_shared import CLASSIFICATION_PROMPT, insert_into_asylum_cases
+from pipeline.keyword_prefilter import PREFILTERS, has_asylum_keywords
 from pipeline.run_status import (USAGE, backlog_mode, deadline_passed, exit_code,
                                  is_rate_limited, record_usage, resolve_date,
                                  should_stop_early)
 
 
 MAX_TEXT_CHARS = 6000
+# Below this much text the PDF is probably scanned or empty: never skip it on keywords.
+PREFILTER_MIN_CHARS = 500
 
 
-def extract_text_from_pdf(pdf_url: str) -> str:
-    """Download a PDF and extract its text content."""
+def full_text_from_pdf(pdf_url: str) -> str:
+    """Download a PDF and extract all of its text."""
     response = requests.get(pdf_url, timeout=30)
     response.raise_for_status()
     doc = fitz.open(stream=response.content, filetype="pdf")
-    text = "\n".join(page.get_text() for page in doc)
-    return text[:MAX_TEXT_CHARS]
+    return "\n".join(page.get_text() for page in doc)
 
 
-def classify_opinion(client: OpenAI, model: str, pdf_url: str) -> bool:
-    """Extract PDF text and classify via the provider. Returns True if asylum-related."""
-    text = extract_text_from_pdf(pdf_url)
+def extract_text_from_pdf(pdf_url: str) -> str:
+    """Download a PDF and extract the text the model sees (first MAX_TEXT_CHARS)."""
+    return full_text_from_pdf(pdf_url)[:MAX_TEXT_CHARS]
+
+
+def prefilter_skips(text: str, version: str) -> bool:
+    """True if the keyword pre-filter says this opinion can't be asylum-related."""
+    return len(text) >= PREFILTER_MIN_CHARS and not has_asylum_keywords(text, PREFILTERS[version])
+
+
+def classify_opinion(client: OpenAI, model: str, pdf_url: str, text: str | None = None) -> bool:
+    """Extract PDF text and classify via the provider. Returns True if asylum-related.
+
+    Pass `text` (already downloaded) to avoid fetching the PDF again.
+    """
+    text = (text if text is not None else extract_text_from_pdf(pdf_url))[:MAX_TEXT_CHARS]
 
     response = client.chat.completions.create(
         model=model,
@@ -79,9 +98,10 @@ def classify_opinion(client: OpenAI, model: str, pdf_url: str) -> bool:
     return answer == "yes"
 
 
-def classify_opinion_cloudflare(api_key: str, base_url: str, model: str, pdf_url: str) -> bool:
+def classify_opinion_cloudflare(api_key: str, base_url: str, model: str, pdf_url: str,
+                                text: str | None = None) -> bool:
     """Classify via Cloudflare Workers AI native endpoint. Returns True if asylum-related."""
-    text = extract_text_from_pdf(pdf_url)
+    text = (text if text is not None else extract_text_from_pdf(pdf_url))[:MAX_TEXT_CHARS]
 
     resp = requests.post(
         f"{base_url.rstrip('/')}/{model}",
@@ -121,7 +141,8 @@ def run(stats: dict | None = None) -> int:
     """Classify pending opinions in the assigned date range. Returns count classified.
 
     If `stats` is given, it is filled with {"classified", "errors", "pending",
-    "stop_reason", "requests", "prompt_tokens", "completion_tokens"}.
+    "prefiltered", "stop_reason", "requests", "prompt_tokens", "completion_tokens"}.
+    "classified" includes opinions the keyword pre-filter settled ("prefiltered").
 
     DATE_FROM / DATE_TO accept relative dates such as "-7d". In BACKLOG_MODE a
     rate-limit response ends the run cleanly (stop_reason "rate_limit") instead
@@ -136,6 +157,9 @@ def run(stats: dict | None = None) -> int:
     date_to = resolve_date(os.environ.get("DATE_TO"))
     limit = int(os.environ.get("CLASSIFY_LIMIT", "500"))
     order = os.environ.get("CLASSIFY_ORDER", "desc")
+    prefilter = os.environ.get("KEYWORD_PREFILTER") or None
+    if prefilter and prefilter not in PREFILTERS:
+        raise RuntimeError(f"KEYWORD_PREFILTER={prefilter!r}; expected one of {sorted(PREFILTERS)}.")
 
     for var, name in [(api_key, "PROVIDER_API_KEY"), (base_url, "PROVIDER_BASE_URL"),
                       (model, "MODEL"), (model_label, "MODEL_LABEL")]:
@@ -154,6 +178,7 @@ def run(stats: dict | None = None) -> int:
     errors = 0
     error_lines: list[str] = []
     asylum_links = []
+    prefiltered = 0
     stop_reason = ""
     stop_detail = ""
     usage_start = dict(USAGE)
@@ -167,16 +192,22 @@ def run(stats: dict | None = None) -> int:
         print(f"[{i + 1}/{len(pending)}] {opinion.get('case_title', link)}")
 
         try:
-            if is_cloudflare:
-                is_asylum = classify_opinion_cloudflare(api_key, base_url, model, link)
+            text = full_text_from_pdf(link) if prefilter else None
+            if text is not None and prefilter_skips(text, prefilter):
+                is_asylum, decided_by = False, f"keyword-prefilter-{prefilter}"
+                prefiltered += 1
+            elif is_cloudflare:
+                is_asylum = classify_opinion_cloudflare(api_key, base_url, model, link, text=text)
+                decided_by = model_label
             else:
-                is_asylum = classify_opinion(client, model, link)
+                is_asylum = classify_opinion(client, model, link, text=text)
+                decided_by = model_label
             now = datetime.now(timezone.utc).isoformat()
 
             supabase.table("all_opinions").update({
                 "asylum_related": is_asylum,
                 "classified_at": now,
-                "classifying_model": model_label,
+                "classifying_model": decided_by,
             }).eq("link", link).execute()
 
             if is_asylum:
@@ -184,7 +215,8 @@ def run(stats: dict | None = None) -> int:
                 asylum_links.append(link)
                 print(f"  -> asylum-related")
             else:
-                print(f"  -> not asylum-related")
+                print("  -> not asylum-related" +
+                      (" (no keywords; no model call)" if decided_by != model_label else ""))
 
             classified += 1
 
@@ -223,6 +255,9 @@ def run(stats: dict | None = None) -> int:
             f.write(f"Stop: {stop_reason}" + (f" — {stop_detail}" if stop_detail else "") + "\n")
             f.write(f"Requests: {used['requests']}  Prompt tokens: {used['prompt_tokens']}  "
                     f"Completion tokens: {used['completion_tokens']}\n")
+            if prefilter:
+                f.write(f"Skipped by keyword pre-filter ({prefilter}, no model call): "
+                        f"{prefiltered}\n")
             f.write(f"Asylum-related: {len(asylum_links)}\n")
             for link in asylum_links:
                 f.write(f"  {link}\n")
@@ -233,7 +268,7 @@ def run(stats: dict | None = None) -> int:
 
     if stats is not None:
         stats.update(classified=classified, errors=errors, pending=len(pending),
-                     stop_reason=stop_reason, **used)
+                     prefiltered=prefiltered, stop_reason=stop_reason, **used)
     return classified
 
 
