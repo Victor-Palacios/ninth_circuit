@@ -18,6 +18,22 @@ V1_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+# v2: v1 plus signals that the opinion arises from immigration proceedings at
+# all (BIA/IJ, removal, motions to reopen, immigration statutes/regulations,
+# alien registration numbers). v1 missed 156 of 6,263 asylum-classified
+# opinions, mostly motions to reopen on "changed country conditions" and short
+# orders; anything that looks like an immigration case now goes to the model.
+V2_PATTERN = re.compile(
+    V1_PATTERN.pattern +
+    r"|board of immigration|immigration judge|immigration|(?-i:\bBIA\b|\bIJ\b|\bINS\b|\bDHS\b)"
+    r"|homeland security|removal proceeding|order of removal|removal order|removable"
+    r"|motion to reopen|deport|credible fear|reasonable fear|country conditions"
+    r"|social group|nexus|well-founded fear|fear of (?:harm|return|persecution)"
+    r"|1252|1229a|1229b|1003\.2|1208\.|1101\(a\)\(42\)"
+    r"|agency nos?\.?\s*:?\s*a\s?-?\d{3}|\bA\s?-?\d{3}-\d{3}-\d{3}\b",
+    re.IGNORECASE,
+)
+
 
 def normalize(text: str) -> str:
     """Undo PDF line-break artifacts so words split across lines still match.

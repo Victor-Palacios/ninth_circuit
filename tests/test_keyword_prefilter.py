@@ -1,6 +1,6 @@
 """Keyword pre-filter tests."""
 
-from pipeline.keyword_prefilter import has_asylum_keywords, matched_keywords, normalize
+from pipeline.keyword_prefilter import V2_PATTERN, has_asylum_keywords, matched_keywords, normalize
 
 
 def test_matches_core_terms():
@@ -22,3 +22,16 @@ def test_joins_words_split_across_pdf_lines():
 def test_no_keywords():
     assert not has_asylum_keywords("An FLSA collective action about tipped wages.")
     assert matched_keywords("nothing relevant here") == set()
+
+
+def test_v2_catches_immigration_cases_without_asylum_words():
+    for text in ["denying her motion to reopen removal proceedings",
+                 "Agency No. A087-957-047 ORDER",
+                 "Petitioner seeks review of the Board of Immigration Appeals' decision",
+                 "failed to show materially changed country conditions"]:
+        assert not has_asylum_keywords(text)
+        assert has_asylum_keywords(text, V2_PATTERN), text
+
+
+def test_v2_ignores_lowercase_ins():
+    assert not has_asylum_keywords("the ins and outs of contract law", V2_PATTERN)

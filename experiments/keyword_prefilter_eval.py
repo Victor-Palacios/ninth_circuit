@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lib.supabase_client import get_client
 from pipeline.classify_free import MAX_TEXT_CHARS
-from pipeline.keyword_prefilter import V1_PATTERN, matched_keywords, normalize
+from pipeline.keyword_prefilter import V1_PATTERN, V2_PATTERN, matched_keywords, normalize
 
 OUT_DIR = Path(__file__).resolve().parent / "results" / "keyword_prefilter"
 MIN_TEXT_CHARS = 500  # below this the PDF is likely scanned/empty; never skip those
@@ -42,6 +42,8 @@ VARIANTS = [
      lambda t: matched_keywords(t, V1_PATTERN)),
     ("v1_full_normalized", "v1 keywords, full text, hyphenated line breaks joined",
      lambda t: matched_keywords(normalize(t), V1_PATTERN)),
+    ("v2_full_normalized", "v1 plus immigration-proceeding signals, full text, normalized",
+     lambda t: matched_keywords(normalize(t), V2_PATTERN)),
 ]
 
 
