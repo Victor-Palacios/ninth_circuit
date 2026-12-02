@@ -1,0 +1,50 @@
+name: Eval — keyword pre-filter
+
+# Manual only. Downloads every asylum-classified opinion (plus a sample of
+# non-asylum ones) and checks whether a free keyword match would have caught
+# all of them. No LLM calls. Results are committed to
+# experiments/results/keyword_prefilter/.
+on:
+  workflow_dispatch:
+    inputs:
+      neg_sample:
+        description: "Number of non-asylum opinions to sample for the skip rate"
+        default: "2000"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          pip install \
+            supabase==2.28.2 \
+            openai==2.28.0 \
+            pymupdf==1.27.2 \
+            requests==2.32.5
+
+      - name: Run evaluation
+        env:
+          PYTHONUNBUFFERED: "1"
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python experiments/keyword_prefilter_eval.py --neg-sample "${{ inputs.neg_sample }}"
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f experiments/results/keyword_prefilter/
+          git commit -m "Eval: keyword pre-filter results $(date -u +%Y-%m-%dT%H:%M:%SZ)" || echo "Nothing to commit"
+          git pull --rebase
+          git push
