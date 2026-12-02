@@ -35,6 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lib.supabase_client import get_client
 from pipeline.classify_shared import CLASSIFICATION_PROMPT, insert_into_asylum_cases
+from pipeline.run_status import exit_code, should_stop_early
 
 
 MAX_TEXT_CHARS = 6000
@@ -113,8 +114,11 @@ def fetch_unclassified(supabase, limit: int, date_from: str | None, date_to: str
     return query.execute().data
 
 
-def run() -> int:
-    """Classify pending opinions in the assigned date range. Returns count classified."""
+def run(stats: dict | None = None) -> int:
+    """Classify pending opinions in the assigned date range. Returns count classified.
+
+    If `stats` is given, it is filled with {"classified", "errors", "pending"}.
+    """
     api_key = os.environ.get("PROVIDER_API_KEY")
     base_url = os.environ.get("PROVIDER_BASE_URL")
     model = os.environ.get("MODEL")
@@ -138,6 +142,8 @@ def run() -> int:
     print(f"Found {len(pending)} unclassified opinions ({range_label})")
 
     classified = 0
+    errors = 0
+    error_lines: list[str] = []
     asylum_links = []
 
     for i, opinion in enumerate(pending):
@@ -168,12 +174,15 @@ def run() -> int:
 
         except json.JSONDecodeError as e:
             print(f"  ERROR: invalid JSON from model: {e}")
+            errors += 1
+            error_lines.append(f"{link} — Invalid JSON: {e}")
         except Exception as e:
             print(f"  ERROR: {e}")
-            err = str(e)
-            if any(code in err for code in ("Error code: 429", "Error code: 402",
-                                             "429 Client Error", "402 Client Error")):
-                print("  Rate limit or quota exhausted — stopping early.")
+            errors += 1
+            error_lines.append(f"{link} — {e}")
+            if should_stop_early(str(e)):
+                print("  Provider error that will affect every opinion (rate limit, quota, "
+                      "auth, or model unavailable) — stopping early.")
                 break
 
     print(f"Done. Classified {classified}/{len(pending)} opinions.")
@@ -184,12 +193,24 @@ def run() -> int:
             f.write(f"Model: {model_label}\n")
             f.write(f"Range: {date_from} to {date_to}\n")
             f.write(f"Classified {classified}/{len(pending)} opinions\n")
+            f.write(f"Errors: {errors}\n")
             f.write(f"Asylum-related: {len(asylum_links)}\n")
             for link in asylum_links:
                 f.write(f"  {link}\n")
+            if error_lines:
+                f.write(f"\nERRORS ({len(error_lines)}):\n")
+                for line in error_lines:
+                    f.write(f"  {line}\n")
 
+    if stats is not None:
+        stats.update(classified=classified, errors=errors, pending=len(pending))
     return classified
 
 
 if __name__ == "__main__":
-    run()
+    _stats: dict = {}
+    run(stats=_stats)
+    _code = exit_code(_stats["classified"], _stats["errors"])
+    if _code:
+        print(f"FAILED: 0 opinions classified, {_stats['errors']} errors.")
+    sys.exit(_code)

@@ -41,6 +41,7 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lib.supabase_client import get_client
+from pipeline.run_status import exit_code, should_stop_early
 
 
 EXTRACTION_PROMPT = """\
@@ -235,8 +236,11 @@ def fetch_pending_rows(supabase, limit: int | None = None,
 def run(limit: int | None = None, provider: str = "gemini",
         date_from: str | None = None, date_to: str | None = None,
         oldest_first: bool = False,
-        null_columns: list[str] | None = None) -> int:
+        null_columns: list[str] | None = None,
+        stats: dict | None = None) -> int:
     """Extract features for pending asylum cases. Returns count processed.
+
+    If `stats` is given, it is filled with {"extracted", "errors", "pending"}.
 
     If null_columns is provided, only processes rows where those columns are NULL.
     """
@@ -333,10 +337,9 @@ def run(limit: int | None = None, provider: str = "gemini",
                 print(f"  ERROR: {e}")
                 errors += 1
                 error_lines.append(f"{link} — {e}")
-                err = str(e)
-                if any(code in err for code in ("Error code: 429", "Error code: 402",
-                                                 "429 Client Error", "402 Client Error")):
-                    print("  Rate limit or quota exhausted — stopping early.")
+                if should_stop_early(str(e)):
+                    print("  Provider error that will affect every case (rate limit, quota, "
+                          "auth, or model unavailable) — stopping early.")
                     break
 
         # Estimate cost (Gemini only; OpenRouter free tier = $0)
@@ -364,6 +367,8 @@ def run(limit: int | None = None, provider: str = "gemini",
             f.write(f"{link}\n")
 
     print(f"Extracted features for {extracted} cases")
+    if stats is not None:
+        stats.update(extracted=extracted, errors=errors, pending=len(pending))
     return extracted
 
 
@@ -407,10 +412,15 @@ def main():
         help="Only process rows where all of these columns are NULL (e.g. --null-columns past_persecution_violence_by_evidence)",
     )
     args = parser.parse_args()
+    stats: dict = {}
     run(limit=args.limit, provider=args.provider,
         date_from=args.date_from, date_to=args.date_to,
         oldest_first=args.oldest_first,
-        null_columns=args.null_columns)
+        null_columns=args.null_columns, stats=stats)
+    code = exit_code(stats["extracted"], stats["errors"])
+    if code:
+        print(f"FAILED: 0 cases extracted, {stats['errors']} errors.")
+    sys.exit(code)
 
 
 if __name__ == "__main__":
