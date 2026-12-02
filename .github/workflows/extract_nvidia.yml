@@ -38,7 +38,9 @@ jobs:
           MODEL: "meta/llama-3.3-70b-instruct"
           MODEL_LABEL: "llama-3.3-70b-instruct"
           DATE_FROM: "2020-01-01"
-        run: python -m pipeline.extract --provider openai --limit 50
+        # 10 fits every model that passed the Dec 2026 NIM test within the 60-min timeout
+        # (slowest: ~4 min per long opinion). Keep it the same whichever model is used.
+        run: python -m pipeline.extract --provider openai --limit 10
 
       - name: Send email notification
         if: always()
