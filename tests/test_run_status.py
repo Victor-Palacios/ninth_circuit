@@ -95,7 +95,9 @@ class TestClassifyFreeStopsOnDeadModel:
         assert run(stats=stats) == 0
 
         assert mock_classify.call_count == 1  # stopped after the first 410
-        assert stats == {"classified": 0, "errors": 1, "pending": 3}
+        assert {k: stats[k] for k in ("classified", "errors", "pending")} == {
+            "classified": 0, "errors": 1, "pending": 3}
+        assert stats["stop_reason"] == "provider_error"
         assert exit_code(stats["classified"], stats["errors"]) == 1
         summary, _ = parse_summary(summary_file.read_text())
         assert resolve_status("success", summary) == "failure"

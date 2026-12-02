@@ -5,6 +5,12 @@ on:
     - cron: "0 17 * * *"  # daily at 17:00 UTC
   workflow_dispatch:
 
+# Daily job: new opinions only. Extract runs after it, then the backlog job
+# (backlog_nvidia.yml). All three share this group so they never overlap.
+concurrency:
+  group: nvidia-pipeline
+  cancel-in-progress: false
+
 jobs:
   classify:
     permissions:
@@ -18,6 +24,8 @@ jobs:
       # 200 fits every model that passed the Dec 2026 NIM test within the 6-hour job
       # timeout (slowest: ~94 s per opinion). Keep it the same whichever model is used.
       classify_limit: "200"
+      # New opinions only; anything older is left to the backlog job.
+      date_from: "-7d"
       email_subject_label: "NVIDIA (Nemotron 3 Ultra)"
     secrets:
       PROVIDER_API_KEY: ${{ secrets.NVIDIA_API_KEY }}

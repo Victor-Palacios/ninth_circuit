@@ -1,0 +1,84 @@
+name: Backlog — NVIDIA (Nemotron 3 Ultra)
+
+# Works through opinions the daily jobs leave behind (older than 7 days, or
+# missed while the pipeline was broken): classify, then extract, until NVIDIA
+# rate-limits the key. Weekends stop at the most a weekday run managed before
+# being rate-limited. See pipeline/backlog.py.
+#
+# Starts only after the daily Extract job finishes, which itself starts after
+# the daily Classify job. All three share one concurrency group, so a backlog
+# run and a daily run never overlap; a daily run that comes due while the
+# backlog is still going waits for it.
+on:
+  workflow_run:
+    workflows: ["Extract — NVIDIA (Nemotron 3 Ultra)"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: nvidia-pipeline
+  cancel-in-progress: false
+
+jobs:
+  backlog:
+    # Only after the scheduled chain, not after a manual Extract test run.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.event == 'workflow_run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          pip install \
+            supabase==2.28.2 \
+            openai==2.28.0 \
+            pymupdf==1.27.2 \
+            requests==2.32.5 \
+            mlflow==3.10.1 \
+            psycopg2-binary==2.9.10
+
+      - name: Run backlog
+        env:
+          PYTHONUNBUFFERED: "1"
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          PROVIDER_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          PROVIDER_BASE_URL: "https://integrate.api.nvidia.com/v1"
+          MODEL: "nvidia/nemotron-3-ultra-550b-a55b"
+          MODEL_LABEL: "nemotron-3-ultra-550b-a55b"
+          EXTRACT_DATE_FROM: "2020-01-01"
+          # Stop starting new opinions 50 minutes before the job timeout: one slow
+          # extraction with client retries can take up to ~30 minutes.
+          BACKLOG_MINUTES: "300"
+          SUMMARY_FILE: backlog_summary.txt
+        run: python -m pipeline.backlog
+
+      - name: Commit backlog log
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add logs/backlog_nvidia.csv || exit 0
+          git commit -m "Log: backlog run $(date -u +%Y-%m-%dT%H:%M:%SZ)" || exit 0
+          git pull --rebase
+          git push
+
+      - name: Send email notification
+        if: always()
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          JOB_STATUS: ${{ job.status }}
+          JOB_TYPE: "Backlog"
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SUMMARY_FILE: backlog_summary.txt
+        run: python pipeline/notify.py "NVIDIA (Nemotron 3 Ultra)"

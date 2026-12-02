@@ -41,7 +41,9 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lib.supabase_client import get_client
-from pipeline.run_status import exit_code, should_stop_early
+from pipeline.run_status import (USAGE, backlog_mode, deadline_passed, exit_code,
+                                 is_rate_limited, record_usage, resolve_date,
+                                 should_stop_early)
 
 
 EXTRACTION_PROMPT = """\
@@ -199,6 +201,7 @@ def send_text_to_provider(text: str, prompt: str) -> dict:
         ],
         temperature=0,
     )
+    record_usage(response)
 
     raw = response.choices[0].message.content.strip()
     return json.loads(_strip_reasoning_and_fences(raw))
@@ -240,11 +243,16 @@ def run(limit: int | None = None, provider: str = "gemini",
         stats: dict | None = None) -> int:
     """Extract features for pending asylum cases. Returns count processed.
 
-    If `stats` is given, it is filled with {"extracted", "errors", "pending"}.
+    If `stats` is given, it is filled with {"extracted", "errors", "pending",
+    "stop_reason", "requests", "prompt_tokens", "completion_tokens"}.
 
     If null_columns is provided, only processes rows where those columns are NULL.
+
+    date_from / date_to accept relative dates such as "-7d". BACKLOG_MODE and
+    RUN_DEADLINE_EPOCH behave as in classify_free.run().
     """
     model_label = os.environ.get("MODEL_LABEL", "gemini-2.5-pro")
+    date_from, date_to = resolve_date(date_from), resolve_date(date_to)
 
     # Configure MLflow if DATABASE_URL is set
     db_url = os.environ.get("DATABASE_URL")
@@ -275,6 +283,9 @@ def run(limit: int | None = None, provider: str = "gemini",
     errors = 0
     error_lines: list[str] = []
     success_links: list[str] = []
+    stop_reason = ""
+    stop_detail = ""
+    usage_start = dict(USAGE)
 
     with mlflow.start_run():
         mlflow.log_param("model", model_label)
@@ -289,6 +300,10 @@ def run(limit: int | None = None, provider: str = "gemini",
         total_chars = 0
 
         for i, row in enumerate(pending):
+            if deadline_passed():
+                stop_reason = "time_budget"
+                print("Time budget used up — stopping.")
+                break
             link = row["link"]
             print(f"[{i + 1}/{len(pending)}] Extracting: {link}")
 
@@ -335,9 +350,16 @@ def run(limit: int | None = None, provider: str = "gemini",
                 error_lines.append(f"{link} — {msg}")
             except Exception as e:
                 print(f"  ERROR: {e}")
+                if backlog_mode() and is_rate_limited(str(e)):
+                    stop_reason = "rate_limit"
+                    stop_detail = str(e)[:200]
+                    print("  Rate limit reached — backlog run stops here.")
+                    break
                 errors += 1
                 error_lines.append(f"{link} — {e}")
                 if should_stop_early(str(e)):
+                    stop_reason = "provider_error"
+                    stop_detail = str(e)[:200]
                     print("  Provider error that will affect every case (rate limit, quota, "
                           "auth, or model unavailable) — stopping early.")
                     break
@@ -354,11 +376,18 @@ def run(limit: int | None = None, provider: str = "gemini",
         mlflow.log_metric("avg_chars", total_chars / extracted if extracted else 0)
         mlflow.log_metric("estimated_cost_usd", round(estimated_cost, 4))
 
+    if not stop_reason:
+        stop_reason = "limit_reached" if limit and len(pending) >= limit else "backlog_empty"
+    used = {k: USAGE[k] - usage_start[k] for k in USAGE}
+
     # Write summary file for email notifications
     summary_path = os.environ.get("SUMMARY_FILE", "extract_summary.txt")
     with open(summary_path, "w") as f:
         f.write(f"Extracted: {extracted}  Errors: {errors}  Pending: {len(pending)}\n")
         f.write(f"Provider: {provider}  Model: {model_label}\n")
+        f.write(f"Stop: {stop_reason}" + (f" — {stop_detail}" if stop_detail else "") + "\n")
+        f.write(f"Requests: {used['requests']}  Prompt tokens: {used['prompt_tokens']}  "
+                f"Completion tokens: {used['completion_tokens']}\n")
         if error_lines:
             f.write(f"\nERRORS ({len(error_lines)}):\n")
             for line in error_lines:
@@ -368,7 +397,8 @@ def run(limit: int | None = None, provider: str = "gemini",
 
     print(f"Extracted features for {extracted} cases")
     if stats is not None:
-        stats.update(extracted=extracted, errors=errors, pending=len(pending))
+        stats.update(extracted=extracted, errors=errors, pending=len(pending),
+                     stop_reason=stop_reason, **used)
     return extracted
 
 

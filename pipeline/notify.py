@@ -32,7 +32,7 @@ def resolve_status(job_status: str, summary: str) -> str:
     """Combine GitHub's job status with the run's own counts from its summary."""
     if job_status != "success":
         return "failure"
-    processed = re.search(r"(?:Extracted:|Classified)\s*(\d+)", summary)
+    processed = re.search(r"(?:Processed:|Extracted:|Classified)\s*(\d+)", summary)
     errors = re.search(r"Errors:\s*(\d+)", summary)
     if not processed or not errors:
         return job_status

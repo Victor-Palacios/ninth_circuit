@@ -35,7 +35,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lib.supabase_client import get_client
 from pipeline.classify_shared import CLASSIFICATION_PROMPT, insert_into_asylum_cases
-from pipeline.run_status import exit_code, should_stop_early
+from pipeline.run_status import (USAGE, backlog_mode, deadline_passed, exit_code,
+                                 is_rate_limited, record_usage, resolve_date,
+                                 should_stop_early)
 
 
 MAX_TEXT_CHARS = 6000
@@ -64,6 +66,7 @@ def classify_opinion(client: OpenAI, model: str, pdf_url: str) -> bool:
         ],
         temperature=0,
     )
+    record_usage(response)
 
     raw = response.choices[0].message.content.strip()
     # Strip reasoning model <think>…</think> blocks (e.g. DeepSeek-R1)
@@ -117,14 +120,20 @@ def fetch_unclassified(supabase, limit: int, date_from: str | None, date_to: str
 def run(stats: dict | None = None) -> int:
     """Classify pending opinions in the assigned date range. Returns count classified.
 
-    If `stats` is given, it is filled with {"classified", "errors", "pending"}.
+    If `stats` is given, it is filled with {"classified", "errors", "pending",
+    "stop_reason", "requests", "prompt_tokens", "completion_tokens"}.
+
+    DATE_FROM / DATE_TO accept relative dates such as "-7d". In BACKLOG_MODE a
+    rate-limit response ends the run cleanly (stop_reason "rate_limit") instead
+    of counting as an error, and RUN_DEADLINE_EPOCH stops it before the job's
+    time limit (stop_reason "time_budget").
     """
     api_key = os.environ.get("PROVIDER_API_KEY")
     base_url = os.environ.get("PROVIDER_BASE_URL")
     model = os.environ.get("MODEL")
     model_label = os.environ.get("MODEL_LABEL")
-    date_from = os.environ.get("DATE_FROM") or None
-    date_to = os.environ.get("DATE_TO") or None
+    date_from = resolve_date(os.environ.get("DATE_FROM"))
+    date_to = resolve_date(os.environ.get("DATE_TO"))
     limit = int(os.environ.get("CLASSIFY_LIMIT", "500"))
     order = os.environ.get("CLASSIFY_ORDER", "desc")
 
@@ -145,8 +154,15 @@ def run(stats: dict | None = None) -> int:
     errors = 0
     error_lines: list[str] = []
     asylum_links = []
+    stop_reason = ""
+    stop_detail = ""
+    usage_start = dict(USAGE)
 
     for i, opinion in enumerate(pending):
+        if deadline_passed():
+            stop_reason = "time_budget"
+            print("Time budget used up — stopping.")
+            break
         link = opinion["link"]
         print(f"[{i + 1}/{len(pending)}] {opinion.get('case_title', link)}")
 
@@ -178,14 +194,24 @@ def run(stats: dict | None = None) -> int:
             error_lines.append(f"{link} — Invalid JSON: {e}")
         except Exception as e:
             print(f"  ERROR: {e}")
+            if backlog_mode() and is_rate_limited(str(e)):
+                stop_reason = "rate_limit"
+                stop_detail = str(e)[:200]
+                print("  Rate limit reached — backlog run stops here.")
+                break
             errors += 1
             error_lines.append(f"{link} — {e}")
             if should_stop_early(str(e)):
+                stop_reason = "provider_error"
+                stop_detail = str(e)[:200]
                 print("  Provider error that will affect every opinion (rate limit, quota, "
                       "auth, or model unavailable) — stopping early.")
                 break
 
-    print(f"Done. Classified {classified}/{len(pending)} opinions.")
+    if not stop_reason:
+        stop_reason = "limit_reached" if len(pending) >= limit else "backlog_empty"
+    used = {k: USAGE[k] - usage_start[k] for k in USAGE}
+    print(f"Done. Classified {classified}/{len(pending)} opinions. Stop: {stop_reason}")
 
     summary_file = os.environ.get("CLASSIFY_SUMMARY_FILE")
     if summary_file:
@@ -194,6 +220,9 @@ def run(stats: dict | None = None) -> int:
             f.write(f"Range: {date_from} to {date_to}\n")
             f.write(f"Classified {classified}/{len(pending)} opinions\n")
             f.write(f"Errors: {errors}\n")
+            f.write(f"Stop: {stop_reason}" + (f" — {stop_detail}" if stop_detail else "") + "\n")
+            f.write(f"Requests: {used['requests']}  Prompt tokens: {used['prompt_tokens']}  "
+                    f"Completion tokens: {used['completion_tokens']}\n")
             f.write(f"Asylum-related: {len(asylum_links)}\n")
             for link in asylum_links:
                 f.write(f"  {link}\n")
@@ -203,7 +232,8 @@ def run(stats: dict | None = None) -> int:
                     f.write(f"  {line}\n")
 
     if stats is not None:
-        stats.update(classified=classified, errors=errors, pending=len(pending))
+        stats.update(classified=classified, errors=errors, pending=len(pending),
+                     stop_reason=stop_reason, **used)
     return classified
 
 

@@ -166,18 +166,21 @@ python3 -m pipeline.backfill --start-date 2020-01-01 --end-date 2025-12-31
 
 ## Scheduling
 
-All scheduled jobs run on GitHub Actions (free). The pipeline sends an email via Gmail SMTP after each classify job (`GMAIL_USER` + `GMAIL_APP_PASSWORD`).
+All scheduled jobs run on GitHub Actions (free). The pipeline sends an email via Gmail SMTP after each classify, extract, and backlog job (`GMAIL_USER` + `GMAIL_APP_PASSWORD`).
+
+The three NVIDIA jobs share one concurrency group (`nvidia-pipeline`), so they run one after another and never overlap. NVIDIA does not publish its free-tier daily limit; the backlog log records how far each run got before a rate-limit response, so the real limit can be read from it over time.
 
 | Job | Schedule (UTC) | What it does |
 |-----|----------------|--------------|
 | `fetch` | Daily 15:00 | Scrape new opinions from ca9.uscourts.gov |
-| `classify_nvidia` | Daily 17:00 | Classify new opinions via NVIDIA (1000/run) |
+| `classify_nvidia` | Daily 17:00 | Classify opinions filed in the last 7 days via NVIDIA (200/run) |
+| `extract_nvidia` | After `classify_nvidia` | Extract asylum cases filed in the last 7 days (10/run) |
+| `backlog_nvidia` | After `extract_nvidia` | Classify, then extract, everything older still pending until NVIDIA rate-limits the key; weekends capped at the best weekday run. Logged to `logs/backlog_nvidia.csv` |
 | `backup` | Daily 19:00 | Export asylum_cases to Hugging Face Datasets (`vpal/asylum-cases`) |
 | `classify_openrouter` | Manual only | Disabled |
 | `classify_cloudflare` | Manual only | Disabled |
 | `classify_groq` | Manual only | Disabled |
 | `classify_huggingface` | Manual only | Disabled |
-| `extract_nvidia` | Daily 17:00 | Extract 2020+ via NVIDIA (50/run, newest first) |
 | `extract_groq` | Manual only | Disabled |
 | `extract_cloudflare` | Manual only | Disabled |
 | `extract_openrouter` | Manual only | Disabled |
