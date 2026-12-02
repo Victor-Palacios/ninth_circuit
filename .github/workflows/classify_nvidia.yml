@@ -1,4 +1,4 @@
-name: Classify — NVIDIA (Llama 3.3 70B)
+name: Classify — NVIDIA (Nemotron 3 Ultra)
 
 on:
   schedule:
@@ -13,12 +13,12 @@ jobs:
     with:
       provider_name: nvidia
       provider_base_url: "https://integrate.api.nvidia.com/v1"
-      model: "meta/llama-3.3-70b-instruct"
-      model_label: "llama-3.3-70b-instruct"
+      model: "nvidia/nemotron-3-ultra-550b-a55b"
+      model_label: "nemotron-3-ultra-550b-a55b"
       # 200 fits every model that passed the Dec 2026 NIM test within the 6-hour job
       # timeout (slowest: ~94 s per opinion). Keep it the same whichever model is used.
       classify_limit: "200"
-      email_subject_label: "NVIDIA (Llama 3.3 70B)"
+      email_subject_label: "NVIDIA (Nemotron 3 Ultra)"
     secrets:
       PROVIDER_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

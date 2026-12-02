@@ -1,4 +1,4 @@
-name: Extract — NVIDIA (Llama 3.3 70B)
+name: Extract — NVIDIA (Nemotron 3 Ultra)
 
 on:
   schedule:
@@ -35,8 +35,8 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           PROVIDER_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           PROVIDER_BASE_URL: "https://integrate.api.nvidia.com/v1"
-          MODEL: "meta/llama-3.3-70b-instruct"
-          MODEL_LABEL: "llama-3.3-70b-instruct"
+          MODEL: "nvidia/nemotron-3-ultra-550b-a55b"
+          MODEL_LABEL: "nemotron-3-ultra-550b-a55b"
           DATE_FROM: "2020-01-01"
         # 10 fits every model that passed the Dec 2026 NIM test within the 60-min timeout
         # (slowest: ~4 min per long opinion). Keep it the same whichever model is used.
@@ -51,4 +51,4 @@ jobs:
           JOB_TYPE: "Extract"
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           SUMMARY_FILE: extract_summary.txt
-        run: python pipeline/notify.py "NVIDIA (Llama 2020+)"
+        run: python pipeline/notify.py "NVIDIA (Nemotron Ultra 2020+)"

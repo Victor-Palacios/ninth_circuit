@@ -191,7 +191,8 @@ Only NVIDIA is active; all others are disabled or historical.
 
 | Provider | Model | `classifying_model` value | Context window | Classified/day |
 |----------|-------|--------------------------|:--------------:|:--------------:|
-| NVIDIA | Llama 3.3 70B | `meta/llama-3.3-70b-instruct` | 128K tokens | ~1,916 |
+| NVIDIA | Nemotron 3 Ultra 550B-A55B | `nemotron-3-ultra-550b-a55b` | 1M tokens | up to 200 (batch limit) |
+| NVIDIA (retired 2026-08-26) | Llama 3.3 70B | `llama-3.3-70b-instruct` | 128K tokens | ~1,916 |
 | OpenRouter | trinity-large-preview | `arcee-ai/trinity-large-preview:free` | 128K tokens | ~1,365 |
 | Cloudflare | DeepSeek-R1 32B | `@cf/deepseek-ai/deepseek-r1-distill-qwen-32b` | 128K tokens | ~33 |
 | HuggingFace | Llama 3.3 70B | `meta-llama/Llama-3.3-70B-Instruct` | 128K tokens | ~60 |
@@ -208,7 +209,8 @@ Extraction converts each asylum case PDF into 70+ structured legal features. Pro
 
 | Provider | Model | `extraction_model` value | Context window | Year | Pending |
 |----------|-------|--------------------------|:--------------:|:----:|:-------:|
-| NVIDIA | Llama 3.3 70B | `meta/llama-3.3-70b-instruct` | 128K tokens | 2020+ | 92 |
+| NVIDIA | Nemotron 3 Ultra 550B-A55B | `nemotron-3-ultra-550b-a55b` | 1M tokens | 2020+ | — |
+| NVIDIA (retired 2026-08-26) | Llama 3.3 70B | `llama-3.3-70b-instruct` | 128K tokens | — | — |
 | Groq | Llama 3.3 70B | `llama-3.3-70b-versatile` | 128K tokens | — | — |
 | Cloudflare | DeepSeek-R1 32B | `@cf/deepseek-ai/deepseek-r1-distill-qwen-32b` | 128K tokens | — | — |
 | OpenRouter | trinity-large-preview | `arcee-ai/trinity-large-preview:free` | 128K tokens | — | — |
