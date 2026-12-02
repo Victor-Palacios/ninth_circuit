@@ -1,15 +1,27 @@
 name: Eval — keyword pre-filter
 
-# Manual only. Downloads every asylum-classified opinion (plus a sample of
-# non-asylum ones) and checks whether a free keyword match would have caught
-# all of them. No LLM calls. Results are committed to
-# experiments/results/keyword_prefilter/.
+# Checks that the keyword pre-filter used by classification (KEYWORD_PREFILTER=v2)
+# is still safe, and emails the result.
+#   1. Recall: every opinion classified asylum-related must match the keywords.
+#   2. Skip rate: share of model-labeled non-asylum opinions it would skip.
+#   3. Audit: a random sample of opinions the pre-filter skipped is sent to the
+#      production model; any it calls asylum-related is a miss.
+# Fails (❌ email) if the pre-filter missed anything. Results are committed to
+# experiments/results/keyword_prefilter/. See experiments/keyword_prefilter_eval.py.
 on:
+  schedule:
+    # First Monday of every other month (Dec, Feb, Apr, Jun, Aug, Oct) at 13:17 UTC.
+    # Cron can't say "first Monday", so this fires every Monday in those months and
+    # the job below only runs when the date is the 1st-7th.
+    - cron: "17 13 * 2,4,6,8,10,12 1"
   workflow_dispatch:
     inputs:
       neg_sample:
         description: "Number of non-asylum opinions to sample for the skip rate"
         default: "2000"
+      audit_sample:
+        description: "Number of pre-filter skips to re-check with the model"
+        default: "100"
 
 jobs:
   eval:
@@ -19,13 +31,26 @@ jobs:
       contents: write
 
     steps:
+      - name: Only on the first Monday of the month
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = schedule ] && [ "$(date -u +%-d)" -gt 7 ]; then
+            echo "Not the first Monday of the month; skipping."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
         with:
           python-version: "3.12"
           cache: "pip"
 
       - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
         run: |
           pip install \
             supabase==2.28.2 \
@@ -34,13 +59,23 @@ jobs:
             requests==2.32.5
 
       - name: Run evaluation
+        if: steps.gate.outputs.run == 'true'
         env:
           PYTHONUNBUFFERED: "1"
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-        run: python experiments/keyword_prefilter_eval.py --neg-sample "${{ inputs.neg_sample }}"
+          # Audit uses the production classification model.
+          PROVIDER_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          PROVIDER_BASE_URL: "https://integrate.api.nvidia.com/v1"
+          MODEL: "nvidia/nemotron-3-ultra-550b-a55b"
+        run: |
+          python experiments/keyword_prefilter_eval.py \
+            --neg-sample "${{ inputs.neg_sample || '2000' }}" \
+            --audit-sample "${{ inputs.audit_sample || '100' }}" \
+            --email-summary prefilter_email.txt
 
       - name: Commit results
+        if: always() && steps.gate.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -48,3 +83,15 @@ jobs:
           git commit -m "Eval: keyword pre-filter results $(date -u +%Y-%m-%dT%H:%M:%SZ)" || echo "Nothing to commit"
           git pull --rebase
           git push
+
+      - name: Send email notification
+        if: always() && steps.gate.outputs.run == 'true'
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          JOB_STATUS: ${{ job.status }}
+          JOB_TYPE: "Eval"
+          LINKS_HEADING: "Opinions the pre-filter would wrongly skip"
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SUMMARY_FILE: prefilter_email.txt
+        run: python pipeline/notify.py "keyword pre-filter"

@@ -10,6 +10,7 @@ Reads env vars:
   GMAIL_APP_PASSWORD  — Gmail App Password
   JOB_TYPE            — prefix for subject line (default: "Classify")
   SUMMARY_FILE        — path to summary file (default: classify_summary.txt)
+  LINKS_HEADING       — heading for the linked cases (default: "Asylum cases")
 
 The status shown is not taken from JOB_STATUS alone: the summary's counts are
 checked too, so a run where every case errored is reported as a failure (❌)
@@ -85,7 +86,8 @@ def main() -> None:
         html=(
             f"<h3>{icon} {status}</h3>"
             f"<pre>{summary}</pre>"
-            f"<h4>Asylum cases ({len(asylum_links)}):</h4>{links_html}"
+            f"<h4>{os.environ.get('LINKS_HEADING', 'Asylum cases')} ({len(asylum_links)}):</h4>"
+            f"{links_html}"
             f"<p><a href='{run_url}'>View logs</a></p>"
         ),
         text=f"{job_type} {subject_label} — {status}\n\n{summary}\n\n{run_url}",
