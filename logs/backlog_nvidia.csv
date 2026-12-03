@@ -1,0 +1,3 @@
+date,weekday,stage,processed,errors,stop_reason,requests,prompt_tokens,completion_tokens,minutes,cap,model
+2026-12-03,Thu,classify,821,4,backlog_empty,376,692806,130836,62.8,,nemotron-3-ultra-550b-a55b
+2026-12-03,Thu,extract,174,6,time_budget,174,646781,679723,237.6,,nemotron-3-ultra-550b-a55b
