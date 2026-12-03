@@ -8,7 +8,14 @@ the model (not the pre-filter) labeled non-asylum.
 Opinions the pre-filter itself skipped are never read by a model, so a mistake there
 would not show up in the recall check. The audit covers that: a random sample of them
 is sent to the production model (if PROVIDER_* env vars are set), and any it calls
-asylum-related is reported as a miss.
+asylum-related is reported as a miss. Two safeguards keep the audit meaningful:
+  * Fallback: while there are fewer real pre-filter skips than --audit-sample (e.g.
+    right after the filter went live), the sample is topped up with "would-be skips":
+    sampled opinions an earlier model labeled non-asylum that have no keyword, i.e.
+    exactly what the filter would skip.
+  * Controls: --audit-controls known asylum opinions are added. The model must call
+    them asylum-related; if it doesn't, or the audit can't run, the audit itself is
+    reported as broken (⚠️ email) instead of passing silently.
 
 Reads SUPABASE_URL / SUPABASE_SECRET_KEY, and for the audit PROVIDER_API_KEY /
 PROVIDER_BASE_URL / MODEL. Writes to experiments/results/keyword_prefilter/:
@@ -16,14 +23,14 @@ PROVIDER_BASE_URL / MODEL. Writes to experiments/results/keyword_prefilter/:
   misses.csv       asylum-classified opinions a variant would have wrongly skipped
   positives.csv    per-opinion keyword hits for every asylum-classified opinion
   negatives.csv    per-opinion keyword hits for the sampled non-asylum opinions
-  audit.csv        the audited pre-filter skips and the model's answer
+  audit.csv        each audited opinion, its source (skip / fallback / control) and the model's answer
 and, with --email-summary, a short summary for pipeline/notify.py.
 
 Exit code 1 if the production pre-filter missed any asylum case (recall check or
 audit), so a scheduled run shows as failed and the email is marked ❌.
 
 Usage: python experiments/keyword_prefilter_eval.py [--neg-sample 2000] [--audit-sample 100]
-         [--workers 16] [--email-summary FILE]
+         [--audit-controls 3] [--workers 16] [--email-summary FILE]
 """
 
 import argparse
@@ -125,6 +132,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--neg-sample", type=int, default=2000)
     ap.add_argument("--audit-sample", type=int, default=100)
+    ap.add_argument("--audit-controls", type=int, default=3)
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--email-summary", default=None)
     args = ap.parse_args()
@@ -138,17 +146,29 @@ def main():
     prefilter_skips = fetch_all(supabase, False, PREFILTER_LABEL)
     random.seed(0)
     negatives = random.sample(negatives_all, min(args.neg_sample, len(negatives_all)))
-    to_audit = random.sample(prefilter_skips, min(args.audit_sample, len(prefilter_skips)))
+    to_audit = [{**r, "source": "pre-filter skip"} for r in
+                random.sample(prefilter_skips, min(args.audit_sample, len(prefilter_skips)))]
     print(f"asylum-classified: {len(positives)}  non-asylum (model-labeled): {len(negatives_all)} "
-          f"(sampling {len(negatives)})  pre-filter skips: {len(prefilter_skips)} "
-          f"(auditing {len(to_audit)})", flush=True)
+          f"(sampling {len(negatives)})  pre-filter skips: {len(prefilter_skips)}", flush=True)
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         pos = list(pool.map(evaluate, positives))
         print("positives done", flush=True)
         neg = list(pool.map(evaluate, negatives))
+
+    ok_pos = [r for r in pos if r["chars"] >= MIN_TEXT_CHARS]
+    ok_neg = [r for r in neg if r["chars"] >= MIN_TEXT_CHARS]
+    # Fallback: top up with would-be skips; controls: known asylum opinions.
+    would_skip = [r for r in ok_neg if not r[PRODUCTION]]
+    fallback = [{**r, "source": "fallback: would-be skip"} for r in
+                random.sample(would_skip, min(max(args.audit_sample - len(to_audit), 0), len(would_skip)))]
+    strong = [r for r in ok_pos if {"asylum", "persecut"} <= set(r[PRODUCTION])]
+    controls = [{**r, "source": "control: known asylum"} for r in
+                random.sample(strong, min(args.audit_controls, len(strong)))]
     can_audit = all(os.environ.get(v) for v in ("PROVIDER_API_KEY", "PROVIDER_BASE_URL", "MODEL"))
-    audited = audit(to_audit, workers=4) if to_audit and can_audit else []
+    print(f"audit: {len(to_audit)} pre-filter skips, {len(fallback)} fallback, "
+          f"{len(controls)} controls", flush=True)
+    audited = audit(to_audit + fallback + controls, workers=4) if can_audit else []
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     names = [n for n, _, _ in VARIANTS]
@@ -161,8 +181,6 @@ def main():
             for r in rows:
                 w.writerow({**r, **{n: ";".join(r.get(n, [])) for n in names}})
 
-    ok_pos = [r for r in pos if r["chars"] >= MIN_TEXT_CHARS]
-    ok_neg = [r for r in neg if r["chars"] >= MIN_TEXT_CHARS]
     lines = [
         "# Keyword pre-filter evaluation", "",
         f"- Asylum-classified opinions: **{len(pos)}** "
@@ -190,23 +208,39 @@ def main():
         w.writeheader()
         w.writerows(misses)
 
-    audit_found = [r for r in audited if r["model_says_asylum"] is True]
+    checked = [r for r in audited if not r["error"]]
+    audit_found = [r for r in checked if not r["source"].startswith("control")
+                   and r["model_says_asylum"] is True]
     audit_errors = [r for r in audited if r["error"]]
+    ctl = [r for r in checked if r["source"].startswith("control")]
+    ctl_missed = [r for r in ctl if r["model_says_asylum"] is not True]
+    # The audit proves nothing unless it ran and the model recognized the known asylum cases.
+    audit_broken = (not can_audit or not ctl or bool(ctl_missed)
+                    or len(audit_errors) > len(audited) / 2)
     with open(OUT_DIR / "audit.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["link", "case_title", "date_filed", "published_status",
-                                          "model_says_asylum", "error"], extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=["source", "link", "case_title", "date_filed",
+                                          "published_status", "model_says_asylum", "error"],
+                           extrasaction="ignore")
         w.writeheader()
         w.writerows(audited)
-    if not to_audit:
-        audit_line = "No opinions have been skipped by the pre-filter yet, so there was nothing to audit."
-    elif not can_audit:
+    if not can_audit:
         audit_line = "Audit not run: PROVIDER_API_KEY / PROVIDER_BASE_URL / MODEL not set."
     else:
-        audit_line = (f"Sent {len(audited)} of {len(prefilter_skips)} pre-filter skips to "
-                      f"`{os.environ['MODEL']}`: it called **{len(audit_found)}** asylum-related "
-                      f"({len(audit_errors)} could not be checked).")
-    lines += ["", "## Audit of opinions the pre-filter skipped", "", audit_line]
-    lines += [f"- {r['link']} ({r['case_title']})" for r in audit_found]
+        n_skip = sum(r["source"] == "pre-filter skip" for r in checked)
+        n_fb = sum(r["source"].startswith("fallback") for r in checked)
+        audit_line = (f"Model `{os.environ['MODEL']}` re-checked {n_skip} real pre-filter skips "
+                      f"(of {len(prefilter_skips)}) and {n_fb} fallback would-be skips: it called "
+                      f"**{len(audit_found)}** asylum-related. Self-check: it recognized "
+                      f"{len(ctl) - len(ctl_missed)} of {len(ctl)} known asylum controls. "
+                      f"{len(audit_errors)} opinions could not be checked.")
+        if n_fb:
+            audit_line += (" (Fallback used because there are fewer real pre-filter skips than "
+                           "the audit sample size.)")
+    if audit_broken:
+        audit_line += (" AUDIT SELF-CHECK FAILED: the audit did not run properly, so it cannot "
+                       "vouch for the pre-filter this time.")
+    lines += ["", "## Audit of opinions the pre-filter skips", "", audit_line]
+    lines += [f"- {r['link']} ({r['case_title']}; {r['source']})" for r in audit_found]
 
     last = names[-1]
     pos_kw = Counter(k for r in ok_pos for k in r[last])
@@ -227,7 +261,8 @@ def main():
     prod_missed = [r for r in ok_pos if not r[PRODUCTION]]
     if args.email_summary:
         email = [
-            f"Processed: {len(ok_pos) + len(ok_neg) + len(audited)}  Errors: {len(audit_errors)}",
+            f"Processed: {len(ok_pos) + len(ok_neg) + len(audited)}  "
+            f"Errors: {len(audit_errors) + len(ctl_missed) + int(audit_broken)}",
             "",
             f"Recall check: the pre-filter in use ({PRODUCTION}) matched "
             f"{len(ok_pos) - len(prod_missed)} of {len(ok_pos)} opinions classified asylum-related.",
@@ -242,11 +277,16 @@ def main():
                       "'Fix — mark opinions not asylum-related' workflow; if it is right, the "
                       "keyword list (pipeline/keyword_prefilter.py) needs a new term.", ""]
         if audit_found:
-            email += [f"ACTION NEEDED ({len(audit_found)} audit finds): the pre-filter labeled these "
-                      "not asylum-related, but the model says they are. If the model is right, the "
-                      "label must be changed to asylum-related and the keyword list needs a new "
-                      "term; if the model is wrong, nothing to do.", ""]
-        if not (prod_missed or audit_found):
+            email += [f"ACTION NEEDED ({len(audit_found)} audit finds): these are labeled not "
+                      "asylum-related and contain no pre-filter keyword, but the model says they "
+                      "are asylum-related. If the model is right, the label must be changed to "
+                      "asylum-related and the keyword list needs a new term; if the model is "
+                      "wrong, nothing to do.", ""]
+        if audit_broken:
+            email += ["CHECK THE AUDIT: it did not run properly (see the Audit line above and "
+                      "audit.csv), so this run does not confirm the pre-filter is safe. Re-run "
+                      "the workflow by hand once the cause is fixed.", ""]
+        if not (prod_missed or audit_found or audit_broken):
             email += ["No action needed: the pre-filter is still safe to use.", ""]
         email += ["Full results: experiments/results/keyword_prefilter/summary.md", ""]
         email += [r["link"] for r in prod_missed + audit_found]

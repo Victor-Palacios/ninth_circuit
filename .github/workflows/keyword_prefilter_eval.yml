@@ -5,7 +5,9 @@ name: Eval — keyword pre-filter
 #   1. Recall: every opinion classified asylum-related must match the keywords.
 #   2. Skip rate: share of model-labeled non-asylum opinions it would skip.
 #   3. Audit: a random sample of opinions the pre-filter skipped is sent to the
-#      production model; any it calls asylum-related is a miss.
+#      production model; any it calls asylum-related is a miss. Topped up with
+#      "would-be skips" while real skips are scarce, and checked with known asylum
+#      controls; if the audit can't run or misses a control, the email says so (⚠️).
 # Fails (❌ email) if the pre-filter missed anything. Results are committed to
 # experiments/results/keyword_prefilter/. See experiments/keyword_prefilter_eval.py.
 on:
