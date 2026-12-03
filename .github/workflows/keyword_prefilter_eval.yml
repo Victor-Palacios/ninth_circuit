@@ -16,6 +16,9 @@ on:
     # Cron can't say "first Monday", so this fires every Monday in those months and
     # the job below only runs when the date is the 1st-7th.
     - cron: "17 13 * 2,4,6,8,10,12 1"
+    # Backup: the Tuesday after, run only if Monday's run never happened (GitHub
+    # sometimes drops scheduled runs when it is busy).
+    - cron: "17 13 * 2,4,6,8,10,12 2"
   workflow_dispatch:
     inputs:
       neg_sample:
@@ -31,17 +34,35 @@ jobs:
     timeout-minutes: 180
     permissions:
       contents: write
+      actions: read
 
     steps:
-      - name: Only on the first Monday of the month
+      - name: Only on the first Monday of the month (or the Tuesday backup)
         id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.event_name }}" = schedule ] && [ "$(date -u +%-d)" -gt 7 ]; then
-            echo "Not the first Monday of the month; skipping."
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=true" >> "$GITHUB_OUTPUT"
+          run=true
+          day=$(date -u +%-d); dow=$(date -u +%u)
+          if [ "${{ github.event_name }}" = schedule ]; then
+            if [ "$dow" = 1 ] && [ "$day" -gt 7 ]; then
+              echo "Not the first Monday of the month; skipping."; run=false
+            elif [ "$dow" = 2 ]; then
+              if [ "$day" -lt 2 ] || [ "$day" -gt 8 ]; then
+                echo "Not the Tuesday after the first Monday; skipping."; run=false
+              else
+                since=$(date -u -d '-36 hours' +%Y-%m-%dT%H:%M:%SZ)
+                done_runs=$(gh api "repos/${{ github.repository }}/actions/workflows/keyword_prefilter_eval.yml/runs?created=>=$since&per_page=20" \
+                  --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.status != \"completed\" or .conclusion == \"success\" or .conclusion == \"failure\")] | length")
+                if [ "$done_runs" -gt 0 ]; then
+                  echo "Monday's run happened (or is still queued or running); backup not needed."; run=false
+                else
+                  echo "No eval run in the last 36 hours: Monday's scheduled run was dropped. Running now."
+                fi
+              fi
+            fi
           fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v4
         if: steps.gate.outputs.run == 'true'
