@@ -137,3 +137,23 @@ class TestBacklogMain:
         backlog.main()
         assert calls[1:] == [("classify", 120), ("extract", 1000)]  # no extract cap yet
         assert [r["cap"] for r in csv.DictReader(open("logs/backlog_nvidia.csv"))] == ["", "120", ""]
+
+
+class TestTimeBudget:
+    def test_budget_counts_from_process_start(self, monkeypatch):
+        import pipeline.run_status as rs
+        monkeypatch.delenv("RUN_DEADLINE_EPOCH", raising=False)
+        monkeypatch.delenv("RUN_TIME_BUDGET_MINUTES", raising=False)
+        assert not rs.deadline_passed()                       # no budget set
+        monkeypatch.setenv("RUN_TIME_BUDGET_MINUTES", "60")
+        monkeypatch.setattr(rs, "_STARTED", rs.time.time())
+        assert not rs.deadline_passed()
+        monkeypatch.setattr(rs, "_STARTED", rs.time.time() - 61 * 60)
+        assert rs.deadline_passed()
+
+    def test_absolute_deadline_wins(self, monkeypatch):
+        import pipeline.run_status as rs
+        monkeypatch.setenv("RUN_TIME_BUDGET_MINUTES", "60")
+        monkeypatch.setattr(rs, "_STARTED", rs.time.time())
+        monkeypatch.setenv("RUN_DEADLINE_EPOCH", "1")
+        assert rs.deadline_passed()

@@ -34,6 +34,11 @@ on:
         type: string
         required: false
         default: "desc"
+      time_budget_minutes:
+        # Stop starting new opinions after this many minutes; empty = no budget.
+        type: string
+        required: false
+        default: ""
       keyword_prefilter:
         # "v2" skips the model for opinions with no asylum/immigration keyword at all.
         type: string
@@ -85,6 +90,7 @@ jobs:
           DATE_FROM: ${{ inputs.date_from }}
           DATE_TO: ${{ inputs.date_to }}
           CLASSIFY_LIMIT: ${{ inputs.classify_limit }}
+          RUN_TIME_BUDGET_MINUTES: ${{ inputs.time_budget_minutes }}
           CLASSIFY_ORDER: ${{ inputs.classify_order }}
           KEYWORD_PREFILTER: ${{ inputs.keyword_prefilter }}
           CLASSIFY_SUMMARY_FILE: classify_summary.txt

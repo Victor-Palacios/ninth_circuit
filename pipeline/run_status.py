@@ -58,10 +58,22 @@ def backlog_mode() -> bool:
     return os.environ.get("BACKLOG_MODE") == "1"
 
 
+_STARTED = time.time()
+
+
 def deadline_passed() -> bool:
-    """True once RUN_DEADLINE_EPOCH (set by the backlog job) has passed."""
+    """True once the run's time budget is used up.
+
+    RUN_DEADLINE_EPOCH (set by the backlog job) is an absolute deadline;
+    RUN_TIME_BUDGET_MINUTES (set by the daily jobs) counts from process start.
+    Either way the loops stop before starting another opinion, so a job ends
+    on its own instead of being killed at its timeout.
+    """
     deadline = os.environ.get("RUN_DEADLINE_EPOCH")
-    return bool(deadline) and time.time() >= float(deadline)
+    if deadline:
+        return time.time() >= float(deadline)
+    budget = os.environ.get("RUN_TIME_BUDGET_MINUTES")
+    return bool(budget) and time.time() >= _STARTED + float(budget) * 60
 
 
 def record_usage(response) -> None:

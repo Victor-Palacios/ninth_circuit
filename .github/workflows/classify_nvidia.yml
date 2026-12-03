@@ -21,9 +21,11 @@ jobs:
       provider_base_url: "https://integrate.api.nvidia.com/v1"
       model: "nvidia/nemotron-3-ultra-550b-a55b"
       model_label: "nemotron-3-ultra-550b-a55b"
-      # 200 fits every model that passed the Dec 2026 NIM test within the 6-hour job
-      # timeout (slowest: ~94 s per opinion). Keep it the same whichever model is used.
-      classify_limit: "200"
+      # Effectively no case-count limit (a week brings ~50 opinions); the time budget
+      # stops it starting new opinions after 300 minutes, inside the 6-hour timeout.
+      # Anything left over is picked up by the backlog job.
+      classify_limit: "1000"
+      time_budget_minutes: "300"
       # New opinions only; anything older is left to the backlog job.
       date_from: "-7d"
       # Opinions with no asylum/immigration keyword are marked not asylum-related

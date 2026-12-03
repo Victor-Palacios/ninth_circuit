@@ -15,7 +15,7 @@ concurrency:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
 
     steps:
       - uses: actions/checkout@v4
@@ -46,9 +46,12 @@ jobs:
           MODEL_LABEL: "nemotron-3-ultra-550b-a55b"
           # New cases only; older pending cases are left to the backlog job.
           DATE_FROM: "-7d"
-        # 10 fits every model that passed the Dec 2026 NIM test within the 60-min timeout
-        # (slowest: ~4 min per long opinion). Keep it the same whichever model is used.
-        run: python -m pipeline.extract --provider openai --limit 10
+          # No case-count limit: extract every new case, but stop starting new ones
+          # after 60 minutes so the job ends well inside its 90-minute timeout (one
+          # slow case with client retries can take ~30 min). Anything left over is
+          # picked up by the backlog job, which runs next.
+          RUN_TIME_BUDGET_MINUTES: "60"
+        run: python -m pipeline.extract --provider openai
 
       - name: Send email notification
         if: always()

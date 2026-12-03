@@ -173,8 +173,8 @@ The three NVIDIA jobs share one concurrency group (`nvidia-pipeline`), so they r
 | Job | Schedule (UTC) | What it does |
 |-----|----------------|--------------|
 | `fetch` | Daily 15:00 | Scrape new opinions from ca9.uscourts.gov |
-| `classify_nvidia` | Daily 17:00 | Classify opinions filed in the last 7 days via NVIDIA (200/run) |
-| `extract_nvidia` | After `classify_nvidia` | Extract asylum cases filed in the last 7 days (10/run) |
+| `classify_nvidia` | Daily 17:00 | Classify opinions filed in the last 7 days via NVIDIA (all of them; stops starting new ones after 5 hours) |
+| `extract_nvidia` | After `classify_nvidia` | Extract asylum cases filed in the last 7 days (all of them; stops starting new ones after 60 minutes) |
 | `backlog_nvidia` | After `extract_nvidia` | Classify, then extract, everything older still pending until NVIDIA rate-limits the key; weekends capped at the best weekday run. Logged to `logs/backlog_nvidia.csv` |
 | `backup` | Daily 19:00 | Export asylum_cases to Hugging Face Datasets (`vpal/asylum-cases`) |
 | `classify_openrouter` | Manual only | Disabled |
