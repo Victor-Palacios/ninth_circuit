@@ -115,34 +115,54 @@ class TestExtractRunOpenaiProvider:
 
 
 class TestBackupRunUploadsToHuggingface:
-    """backup.run() fetches all rows and uploads JSON to HF."""
+    """backup.run() fetches all rows and uploads JSON to HF.
 
-    @patch("pipeline.backup.HfApi")
-    @patch("pipeline.backup.fetch_all_asylum_cases")
-    @patch("pipeline.backup.get_client")
-    def test_uploads_snapshot(self, mock_get_client, mock_fetch_all, mock_hf_api_cls,
-                               monkeypatch, tmp_path):
+    The repo is only created when it doesn't exist yet: calling create_repo on
+    every run got rate-limited (429) by Hugging Face.
+    """
+
+    def _run(self, monkeypatch, tmp_path, mock_get_client, mock_fetch_all, mock_hf_api_cls,
+             repo_exists):
         monkeypatch.setenv("HF_TOKEN", "test-token")
         monkeypatch.setenv("HF_REPO", "testuser/test-repo")
         monkeypatch.setenv("BACKUP_SUMMARY_FILE", str(tmp_path / "backup_summary.txt"))
-
-        fake_rows = [{"link": f"https://fake{i}.pdf", "country_of_origin": "Test"} for i in range(5)]
-        mock_fetch_all.return_value = fake_rows
+        mock_fetch_all.return_value = [
+            {"link": f"https://fake{i}.pdf", "country_of_origin": "Test"} for i in range(5)]
         mock_get_client.return_value = MagicMock()
-
         mock_api = MagicMock()
+        mock_api.repo_exists.return_value = repo_exists
         mock_hf_api_cls.return_value = mock_api
 
         from pipeline.backup import run
         run()
+        return mock_api
 
-        mock_api.create_repo.assert_called_once()
+    def _assert_uploaded_all_rows(self, mock_api):
         mock_api.upload_file.assert_called_once()
         upload_kwargs = mock_api.upload_file.call_args[1]
         assert upload_kwargs["path_in_repo"] == "asylum_cases.json"
         assert upload_kwargs["repo_id"] == "testuser/test-repo"
-        payload = json.loads(upload_kwargs["path_or_fileobj"])
-        assert len(payload) == 5
+        assert len(json.loads(upload_kwargs["path_or_fileobj"])) == 5
+
+    @patch("pipeline.backup.HfApi")
+    @patch("pipeline.backup.fetch_all_asylum_cases")
+    @patch("pipeline.backup.get_client")
+    def test_uploads_snapshot_to_existing_repo(self, mock_get_client, mock_fetch_all,
+                                               mock_hf_api_cls, monkeypatch, tmp_path):
+        mock_api = self._run(monkeypatch, tmp_path, mock_get_client, mock_fetch_all,
+                             mock_hf_api_cls, repo_exists=True)
+        mock_api.create_repo.assert_not_called()
+        self._assert_uploaded_all_rows(mock_api)
+
+    @patch("pipeline.backup.HfApi")
+    @patch("pipeline.backup.fetch_all_asylum_cases")
+    @patch("pipeline.backup.get_client")
+    def test_creates_missing_repo_then_uploads(self, mock_get_client, mock_fetch_all,
+                                               mock_hf_api_cls, monkeypatch, tmp_path):
+        mock_api = self._run(monkeypatch, tmp_path, mock_get_client, mock_fetch_all,
+                             mock_hf_api_cls, repo_exists=False)
+        mock_api.create_repo.assert_called_once()
+        self._assert_uploaded_all_rows(mock_api)
 
 
 class TestQaCheckRunProducesReport:
