@@ -42,7 +42,7 @@ from pipeline.classify_shared import CLASSIFICATION_PROMPT, insert_into_asylum_c
 from pipeline.keyword_prefilter import PREFILTERS, has_asylum_keywords
 from pipeline.run_status import (USAGE, backlog_mode, deadline_passed, exit_code,
                                  is_rate_limited, record_usage, resolve_date,
-                                 should_stop_early)
+                                 should_stop_early, stop_label, usage_line)
 
 
 MAX_TEXT_CHARS = 6000
@@ -248,16 +248,15 @@ def run(stats: dict | None = None) -> int:
     summary_file = os.environ.get("CLASSIFY_SUMMARY_FILE")
     if summary_file:
         with open(summary_file, "w") as f:
+            f.write(f"Found: {len(pending)}  Classified: {classified}  Errors: {errors}  "
+                    f"Left: {len(pending) - classified}\n")
+            f.write(f"Stopped: {stop_label(stop_reason, stop_detail)}\n")
+            f.write(f"Opinions filed: {date_from or 'any date'} to {date_to or 'today'}\n")
             f.write(f"Model: {model_label}\n")
-            f.write(f"Range: {date_from} to {date_to}\n")
-            f.write(f"Classified {classified}/{len(pending)} opinions\n")
-            f.write(f"Errors: {errors}\n")
-            f.write(f"Stop: {stop_reason}" + (f" — {stop_detail}" if stop_detail else "") + "\n")
-            f.write(f"Requests: {used['requests']}  Prompt tokens: {used['prompt_tokens']}  "
-                    f"Completion tokens: {used['completion_tokens']}\n")
             if prefilter:
-                f.write(f"Skipped by keyword pre-filter ({prefilter}, no model call): "
+                f.write(f"Decided by keyword pre-filter (no keywords, so no model call): "
                         f"{prefiltered}\n")
+            f.write(usage_line(used) + "\n")
             f.write(f"Asylum-related: {len(asylum_links)}\n")
             for link in asylum_links:
                 f.write(f"  {link}\n")

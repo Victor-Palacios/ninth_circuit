@@ -50,6 +50,27 @@ RATE_LIMIT_ERRORS = ("Error code: 429", "Error code: 402", "429 Client Error", "
 USAGE = {"requests": 0, "prompt_tokens": 0, "completion_tokens": 0}
 
 
+# Plain-language versions of the stop reasons, for emails. The short codes stay
+# in stats and logs/backlog_nvidia.csv.
+STOP_LABELS = {
+    "backlog_empty": "nothing left to do",
+    "limit_reached": "reached its case limit (more are waiting)",
+    "time_budget": "time limit reached (the rest will be picked up by a later run)",
+    "rate_limit": "NVIDIA rate limit reached",
+    "provider_error": "provider error that affects every case",
+}
+
+
+def stop_label(reason: str, detail: str = "") -> str:
+    label = STOP_LABELS.get(reason, reason)
+    return f"{label} — {detail}" if detail else label
+
+
+def usage_line(used: dict) -> str:
+    return (f"Model calls: {used['requests']:,}  Tokens: {used['prompt_tokens']:,} in / "
+            f"{used['completion_tokens']:,} out")
+
+
 def is_rate_limited(err: str) -> bool:
     return any(code in err for code in RATE_LIMIT_ERRORS)
 
@@ -81,8 +102,10 @@ def record_usage(response) -> None:
     USAGE["requests"] += 1
     usage = getattr(response, "usage", None)
     if usage is not None:
-        USAGE["prompt_tokens"] += getattr(usage, "prompt_tokens", 0) or 0
-        USAGE["completion_tokens"] += getattr(usage, "completion_tokens", 0) or 0
+        for key in ("prompt_tokens", "completion_tokens"):
+            value = getattr(usage, key, 0)
+            if isinstance(value, int):  # some providers omit or null these
+                USAGE[key] += value
 
 
 def resolve_date(value: str | None) -> str | None:

@@ -74,7 +74,7 @@ class TestClassifierPrefilter:
         assert updates[0]["asylum_related"] is False
         assert updates[0]["classifying_model"] == "keyword-prefilter-v2"
         assert (stats["classified"], stats["prefiltered"]) == (1, 1)
-        assert "Skipped by keyword pre-filter (v2, no model call): 1" in summary
+        assert "Decided by keyword pre-filter (no keywords, so no model call): 1" in summary
 
     def test_keyword_beyond_model_window_still_goes_to_model(self, monkeypatch, tmp_path):
         stats, calls, updates, _ = self._run(monkeypatch, tmp_path, [self.ASYLUM_LATE])

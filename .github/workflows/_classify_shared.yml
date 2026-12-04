@@ -119,4 +119,5 @@ jobs:
           JOB_STATUS: ${{ job.status }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           CLASSIFY_SUMMARY_FILE: classify_summary.txt
+          LINKS_HEADING: "Opinions classified as asylum-related"
         run: python pipeline/notify.py "${{ inputs.email_subject_label }}"

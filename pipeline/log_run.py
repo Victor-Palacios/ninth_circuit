@@ -19,7 +19,10 @@ now = datetime.now(timezone.utc)
 found, classified, asylum = 0, 0, 0
 try:
     for line in open(summary_file).read().splitlines():
-        m = re.search(r"Classified (\d+)/(\d+)", line)
+        m = re.search(r"Found: (\d+)\s+Classified: (\d+)", line)  # current format
+        if m:
+            found, classified = int(m.group(1)), int(m.group(2))
+        m = re.search(r"Classified (\d+)/(\d+)", line)  # format before Dec 2026
         if m:
             classified, found = int(m.group(1)), int(m.group(2))
         m = re.search(r"Asylum-related: (\d+)", line)

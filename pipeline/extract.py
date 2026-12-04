@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib.supabase_client import get_client
 from pipeline.run_status import (USAGE, backlog_mode, deadline_passed, exit_code,
                                  is_rate_limited, record_usage, resolve_date,
-                                 should_stop_early)
+                                 should_stop_early, stop_label, usage_line)
 
 
 EXTRACTION_PROMPT = """\
@@ -383,11 +383,12 @@ def run(limit: int | None = None, provider: str = "gemini",
     # Write summary file for email notifications
     summary_path = os.environ.get("SUMMARY_FILE", "extract_summary.txt")
     with open(summary_path, "w") as f:
-        f.write(f"Extracted: {extracted}  Errors: {errors}  Pending: {len(pending)}\n")
-        f.write(f"Provider: {provider}  Model: {model_label}\n")
-        f.write(f"Stop: {stop_reason}" + (f" — {stop_detail}" if stop_detail else "") + "\n")
-        f.write(f"Requests: {used['requests']}  Prompt tokens: {used['prompt_tokens']}  "
-                f"Completion tokens: {used['completion_tokens']}\n")
+        f.write(f"Found: {len(pending)}  Extracted: {extracted}  Errors: {errors}  "
+                f"Left: {len(pending) - extracted}\n")
+        f.write(f"Stopped: {stop_label(stop_reason, stop_detail)}\n")
+        f.write(f"Cases filed: {date_from or 'any date'} to {date_to or 'today'}\n")
+        f.write(f"Model: {model_label}\n")
+        f.write(usage_line(used) + "\n")
         if error_lines:
             f.write(f"\nERRORS ({len(error_lines)}):\n")
             for line in error_lines:

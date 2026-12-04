@@ -29,7 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pipeline.run_status import exit_code
+from pipeline.run_status import exit_code, stop_label
 
 LOG_FIELDS = ["date", "weekday", "stage", "processed", "errors", "stop_reason", "requests",
               "prompt_tokens", "completion_tokens", "minutes", "cap", "model"]
@@ -97,11 +97,11 @@ def main() -> int:
     for stage in ("classify", "extract"):
         cap = weekend_cap(history, stage) if weekend else None
         if weekend and cap is None:
-            note = "no weekday rate limit logged yet, so no cap"
+            note = "weekend, no cap yet (no weekday run has hit the rate limit)"
         elif weekend:
-            note = f"weekend cap {cap} (max reached on a rate-limited weekday)"
+            note = f"weekend, capped at {cap} (most a weekday run did before the rate limit)"
         else:
-            note = "weekday: run until rate limit"
+            note = "weekday, runs until the rate limit or the time limit"
         print(f"=== Backlog {stage}: {note} ===", flush=True)
         t0 = time.time()
         part = f"backlog_{stage}_summary.txt"
@@ -115,18 +115,19 @@ def main() -> int:
                "cap": "" if cap is None else cap, "model": os.environ.get("MODEL_LABEL", "")}
         append_log(log_path, row)
         results.append(row)
-        parts.append(f"--- {stage} ({note}) ---\n" + Path(part).read_text())
+        parts.append(f"--- {stage.capitalize()} details ({note}) ---\n" + Path(part).read_text())
         if stats["stop_reason"] in STOP_AFTER:
-            parts.append(f"--- extract skipped: classify stopped ({stats['stop_reason']}) ---\n"
+            parts.append(f"--- Extract skipped: classify stopped ({stop_label(stats['stop_reason'])}) ---\n"
                          if stage == "classify" else "")
             break
 
     processed = sum(int(r["processed"]) for r in results)
     errors = sum(int(r["errors"]) for r in results)
     lines = [f"Processed: {processed}  Errors: {errors}"]
-    lines += [f"{r['stage']}: {r['processed']} done, {r['errors']} errors, stop={r['stop_reason']}, "
-              f"{r['requests']} requests, {int(r['prompt_tokens']) + int(r['completion_tokens'])} "
-              f"tokens, {r['minutes']} min" for r in results]
+    lines += [f"{r['stage'].capitalize()}: {r['processed']} done, {r['errors']} errors in "
+              f"{r['minutes']} min ({r['requests']:,} model calls, "
+              f"{int(r['prompt_tokens']) + int(r['completion_tokens']):,} tokens). "
+              f"Stopped: {stop_label(r['stop_reason'])}" for r in results]
     Path(final_summary).write_text("\n".join(lines) + "\n\n" + "\n".join(parts))
     print("\n".join(lines))
     return exit_code(processed, errors)
