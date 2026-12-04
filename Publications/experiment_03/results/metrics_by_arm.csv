@@ -1,0 +1,13 @@
+model,mode,run,n,failed,accuracy,macro_kappa,macro_f1,fp,fn,pred_true_rate,accuracy_answered
+minimaxai/minimax-m3.1-flash,all,1,330,0,0.842,0.632,0.802,46,6,0.427,0.842
+minimaxai/minimax-m3.1-flash,all,2,330,0,0.852,0.65,0.818,44,5,0.424,0.852
+minimaxai/minimax-m3.1-flash,all,3,330,0,0.845,0.643,0.814,45,6,0.424,0.845
+minimaxai/minimax-m3.1-flash,per_field,1,330,0,0.848,0.641,0.8,43,7,0.415,0.848
+minimaxai/minimax-m3.1-flash,per_field,2,330,0,0.839,0.627,0.795,46,7,0.424,0.839
+minimaxai/minimax-m3.1-flash,per_field,3,330,0,0.833,0.588,0.761,46,9,0.418,0.833
+nvidia/nemotron-3.5-bolt-e4b,all,1,330,11,0.745,0.539,0.756,78,6,0.524,0.771
+nvidia/nemotron-3.5-bolt-e4b,all,2,330,0,0.758,0.571,0.773,78,2,0.536,0.758
+nvidia/nemotron-3.5-bolt-e4b,all,3,330,22,0.73,0.508,0.746,87,2,0.564,0.782
+nvidia/nemotron-3.5-bolt-e4b,per_field,1,330,64,0.624,0.212,0.559,92,32,0.488,0.774
+nvidia/nemotron-3.5-bolt-e4b,per_field,2,330,43,0.667,0.288,0.6,85,25,0.488,0.767
+nvidia/nemotron-3.5-bolt-e4b,per_field,3,330,60,0.621,0.213,0.565,96,29,0.509,0.759
