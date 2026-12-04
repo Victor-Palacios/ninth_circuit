@@ -129,14 +129,28 @@ def scrape_metadata_for_case(
 # ── Database ─────────────────────────────────────────────────────────────────
 
 
+def clean_link(link: str) -> str:
+    """Remove line breaks and tabs, raw or URL-encoded, from a PDF link.
+
+    One stored link ended in "23-55805%0A.pdf" (an encoded newline before
+    ".pdf"), which 404s; the real file is "23-55805.pdf".
+    """
+    return re.sub(r"(?:%0[AaDd]|%09|[\r\n\t])+", "", link).strip()
+
+
 def insert_opinions(supabase, opinions: list[dict]) -> int:
     """Insert new opinions into all_opinions. Returns count inserted.
 
     Uses insert with ignore_duplicates=True (ON CONFLICT DO NOTHING) so
     any duplicate links are silently skipped rather than crashing.
+    Links are cleaned first (see clean_link).
     """
     if not opinions:
         return 0
+    for op in opinions:
+        op["link"] = clean_link(op["link"])
+        if not op.get("case_number"):
+            op["case_number"] = _extract_case_number_from_url(op["link"])
     result = (
         supabase.table(TABLE)
         .upsert(opinions, ignore_duplicates=True, on_conflict="link")
