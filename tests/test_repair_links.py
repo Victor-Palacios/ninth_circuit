@@ -52,3 +52,10 @@ def test_plan_deletes_withdrawn_and_skips_asylum_cases():
     sb = _db({"all_opinions": {BAD: [{"link": BAD}]}, "asylum_cases": {BAD: [{"link": BAD}]}})
     assert rl.plan(sb, BAD, GOOD)["action"] == "skip"
     assert rl.plan(_db({}), BAD, GOOD)["action"] == "skip"
+
+
+def test_finds_link_stored_with_a_real_newline():
+    stored = GOOD.replace(".pdf", "\n.pdf")
+    sb = _db({"all_opinions": {stored: [{"link": stored}]}})
+    step = rl.plan(sb, BAD, GOOD)
+    assert step["action"] == "relink" and step["stored"] == stored

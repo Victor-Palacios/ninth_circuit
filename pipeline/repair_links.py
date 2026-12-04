@@ -20,6 +20,7 @@ Usage: python -m pipeline.repair_links [--apply] "OLD=>NEW" "OLD=>GONE" ...
 import argparse
 import json
 import sys
+from urllib.parse import unquote
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -34,22 +35,34 @@ def rows(supabase, table: str, link: str) -> list[dict]:
     return supabase.table(table).select("*").eq("link", link).execute().data
 
 
+def stored_link(supabase, old: str) -> str | None:
+    """OLD as stored. A link with "%0A" in an error message may be stored with a
+    real newline (requests encodes it when downloading), so try both forms."""
+    for candidate in dict.fromkeys([old, unquote(old)]):
+        if rows(supabase, "all_opinions", candidate):
+            return candidate
+    return None
+
+
 def plan(supabase, old: str, new: str) -> dict:
     """Work out what to do with OLD, without changing anything."""
-    old_rows = rows(supabase, "all_opinions", old)
-    if not old_rows:
+    stored = stored_link(supabase, old)
+    if stored is None:
         return {"action": "skip", "why": "OLD not in all_opinions"}
+    old = stored
+    old_rows = rows(supabase, "all_opinions", old)
     if rows(supabase, "asylum_cases", old):
         return {"action": "skip", "why": "OLD is in asylum_cases; fix by hand"}
     if new == "GONE":
-        return {"action": "delete", "why": "PDF withdrawn", "old_row": old_rows[0]}
+        return {"action": "delete", "why": "PDF withdrawn", "stored": old, "old_row": old_rows[0]}
     if rows(supabase, "all_opinions", new):
         return {"action": "delete", "why": "NEW already in all_opinions (duplicate)",
-                "old_row": old_rows[0]}
-    return {"action": "relink", "why": "PDF moved", "old_row": old_rows[0]}
+                "stored": old, "old_row": old_rows[0]}
+    return {"action": "relink", "why": "PDF moved", "stored": old, "old_row": old_rows[0]}
 
 
 def apply(supabase, old: str, new: str, step: dict) -> None:
+    old = step["stored"]
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a") as f:
         f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(), "old": old,
