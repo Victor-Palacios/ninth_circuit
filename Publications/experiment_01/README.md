@@ -9,7 +9,7 @@ model output can be compared against a human-labeled gold standard.
 | File | Purpose |
 |---|---|
 | `extract_features.py` | Runs the 2 LLMs over the 30 cases; writes `results/features.csv` |
-| `results/features.csv` | Long-format output (30 cases × 2 models × 11 features = 660 rows) |
+| `results/features.csv` | Long-format output (30 cases × 3 models × 11 features = 990 rows) |
 
 The human gold-standard codebook lives in
 [`../experiment_02/human_labeling_instructions.md`](../experiment_02/human_labeling_instructions.md).
@@ -18,6 +18,7 @@ The human gold-standard codebook lives in
 
 - `meta/llama-3.3-70b-instruct`
 - `mistralai/mistral-large-3-675b-instruct-2512`
+- `nvidia/nemotron-3-ultra-550b-a55b` (added Dec 2026; Llama and Mistral were retired from NIM afterwards, so their results can no longer be re-run)
 
 ## Features (11)
 

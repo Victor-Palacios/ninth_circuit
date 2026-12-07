@@ -1,4 +1,4 @@
-"""Experiment 1 — probe 2 NVIDIA NIM models on 11 binary features per sample PDF.
+"""Experiment 1 — probe 3 NVIDIA NIM models on 11 binary features per sample PDF.
 
 Adapted from evaluation/nvidia_features.py. Differences:
   - 11 features (adds `nexus_requirement_met`)
@@ -21,7 +21,7 @@ Features (one LLM call per (case, model) returns all 11 at once):
 Pydantic enforces booleans; each `predicted` value is recorded as true/false
 (uniform with the human labeling sheet). Evidence quotes are free-form strings.
 
-Output (long format, 30 PDFs * 2 models * 11 features = 660 rows):
+Output (long format, 30 PDFs * 3 models * 11 features = 990 rows):
   Publications/experiment_01/results/features.csv
   Columns: case_id, pdf_url, model, feature, predicted, evidence, latency_ms, error
 
@@ -61,6 +61,10 @@ NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 MODELS = [
     "meta/llama-3.3-70b-instruct",
     "mistralai/mistral-large-3-675b-instruct-2512",
+    # Added Dec 2026 (the production pipeline model). Llama and Mistral have since
+    # been retired from NIM; their rows were already complete, so the resumable
+    # sweep only runs this model. Same prompt and settings as the other two.
+    "nvidia/nemotron-3-ultra-550b-a55b",
 ]
 
 # (feature_name, definition shown to the model) — Experiment 1 codebook.
