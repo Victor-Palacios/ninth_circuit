@@ -82,9 +82,10 @@ def main() -> None:
             row[f"vs {name}: kappa"] = k["kappa"]
         coder_rows.append(row)
 
-    changed = votes[~same].copy()
-    changed.insert(0, "case", [runs[1].loc[i, "case_id"] for i in changed.index])
-    changed.insert(1, "feature", [i[1] for i in changed.index])
+    changed = votes[~same].copy().reset_index(drop=True)
+    changed_idx = votes[~same].index
+    changed.insert(0, "case", [runs[1].loc[i, "case_id"] for i in changed_idx])
+    changed.insert(1, "feature", [i[1] for i in changed_idx])
     by_feature = changed.groupby("feature").size().reindex(FEATURE_NAMES, fill_value=0)
 
     def md(df: pd.DataFrame) -> str:
