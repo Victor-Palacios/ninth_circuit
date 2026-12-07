@@ -210,10 +210,17 @@ Running both methods on both coders gives four sets of nominations:
 
 | | Method A (judge) | Method B (unanimous) |
 |---|---|---|
-| Noel | done: 10 nominated; Noel agreed with 7 | 20 nominated; all 10 from Method A are among them, plus 10 new |
-| Stephanie | [running] | 17 nominated |
+| Noel | 10 nominated (judge: 35 coder right, 10 models right, 12 unclear of 57) | 20 nominated: 10 flags, 10 judgment calls (of 21 candidates) |
+| Stephanie | 18 nominated (judge: 29 coder right, 18 models right, 7 unclear of 54) | 17 nominated: 14 flags, 3 judgment calls (of 17 candidates) |
 
-[AUTHOR: final counts and the overlap analysis go here once Stephanie's Method A review and both coders' second rounds are done.]
+**Overlap** (`Publications/experiment_02/review/overlap.md`):
+- **Noel.** Every Method A nomination is also a Method B nomination. Method B adds 10, and 9 of those are judgment calls the judge had ruled unclear. Most turn on whether relief raised only in a motion to reopen or a fear screening counts as "sought."
+- **Stephanie.** The methods share 14 nominations. Method A alone adds 4: labels where only one model disagreed, so Method B never considered them. Method B alone adds 3, which the judge had ruled unclear.
+- **Across both coders,** the methods contradict each other once. The judge ruled Noel right on Santiago Grande `asylum_requested`, while Method B marked it a judgment call.
+
+Each coder receives the union: Noel's 10 new items, sent as a second round, and all 21 of Stephanie's in one sheet.
+
+[AUTHOR: coders' responses and the resulting adjudicated labels go here.]
 
 ### 7.3 The bias this introduces, and how we report it
 

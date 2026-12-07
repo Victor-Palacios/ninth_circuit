@@ -1,0 +1,191 @@
+[
+ {
+  "document": "Oscar v. Bondi, No. 23-3858",
+  "feature": "credibility_finding",
+  "change": "FALSE → TRUE",
+  "evidence": "“As discussed in the concurrently filed memorandum disposition, the IJ found Oscar to be not credible.”\nPDF p. 10, footnote 5",
+  "why": "The finding is in a footnote, but it is an explicit IJ credibility finding.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2025/04/23/23-3858.pdf"
+ },
+ {
+  "document": "Singh v. Garland, No. 20-72806",
+  "feature": "protected_ground_particular_social_group",
+  "change": "TRUE → FALSE",
+  "evidence": "“Singh argues that he was attacked for his own attributed political opinion and his association with his brother, a member of the Mann Party.”\nPDF p. 27",
+  "why": "The phrase \"particular social group\" appears only where the opinion quotes the statute. The court presents his tie to his brother as the reason a political opinion was attributed to him, not as a separate social-group claim. Your evidence (p. 8) is the same point. If you read the family tie as a PSG claim in its own right, please say so.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2023/01/12/20-72806.pdf"
+ },
+ {
+  "document": "Singh v. Garland, No. 20-72806",
+  "feature": "persecutor_nongovernmental_actor",
+  "change": "FALSE → TRUE",
+  "evidence": "“Singh stated that members of the Congress Party had verbally and physically attacked him on multiple occasions…” (PDF p. 9)\n“…the BIA noted that Singh ‘did not provide evidence that the source of [the] alleged persecution is the Indian government or a government-sponsored entity.’ But the BIA did not address the question of whether the government was either ‘unable or unwilling to control’ the attackers…” (PDF pp. 26–27)",
+  "why": "The attackers were members of a political party, and the BIA found they were not the government. The open question of whether the government could control them only arises for non-government persecutors.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2023/01/12/20-72806.pdf"
+ },
+ {
+  "document": "Singh v. Garland, No. 20-72806",
+  "feature": "nexus_requirement_met",
+  "change": "TRUE → FALSE",
+  "evidence": "“Singh argues that he was attacked for his own attributed political opinion and his association with his brother… As above, we clarify that this question still needs to be addressed on remand.”\nPDF p. 27",
+  "why": "The feature asks whether the IJ or BIA found nexus. Here neither did: the court says the protected-ground question is still open for remand. Your evidence (p. 22) is the court describing the facts, not an agency finding.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2023/01/12/20-72806.pdf"
+ },
+ {
+  "document": "Alcaraz-Enriquez v. Garland, No. 15-71553",
+  "feature": "asylum_requested",
+  "change": "FALSE → TRUE",
+  "evidence": "“Alcaraz conceded inadmissibility, but applied for asylum, withholding of removal, and protection under CAT.”\nPDF p. 9",
+  "why": "The opinion says he applied for asylum. The rest of the opinion deals only with CAT, but the feature asks whether he applied, and this sentence says he did.",
+  "source": "A",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2021/12/14/15-71553.pdf"
+ },
+ {
+  "document": "Alcaraz-Enriquez v. Garland, No. 15-71553",
+  "feature": "protected_ground_political_opinion",
+  "change": "TRUE → FALSE",
+  "evidence": "“…he returned to his apartment where he had just fought with his neighbor… The police soon arrived. Alcaraz claims that five policemen beat him ‘all over’ with ‘[t]heir clubs’…”\nPDF p. 8",
+  "why": "The word \"political\" does not appear in the opinion. The police mistreatment you cite (p. 18) followed a fight with a neighbor, and the only claim discussed is CAT, which has no protected-ground requirement.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2021/12/14/15-71553.pdf"
+ },
+ {
+  "document": "Ibarra-Perez v. United States, No. 24-631",
+  "feature": "past_persecution_physical_violence",
+  "change": "FALSE → TRUE",
+  "evidence": "“Ibarra-Perez fled Cuba after two decades of beatings, surveillance, threats, and harassment because of his opposition to the Castro regime.”\nPDF p. 6",
+  "why": "Beatings are listed in the feature's definition. The opinion is mostly about his removal to Mexico, but this sentence describes past physical violence against him in Cuba.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2025/08/27/24-631.pdf"
+ },
+ {
+  "document": "Ibarra-Perez v. United States, No. 24-631",
+  "feature": "past_persecution_death_threats",
+  "change": "TRUE → FALSE",
+  "evidence": "“Another man opened his jacket and showed a gun. The men forced Ibarra-Perez into their truck… The men told Ibarra-Perez that he had two options— to work for them as a drug mule or to pay them $500 per month.”\nPDF p. 10",
+  "why": "This is a judgment call. No one says they will kill him: the gun is an implied threat, and the opinion elsewhere speaks only of \"threats and extortion.\" (Other migrants later warned he could \"end up dead,\" but that was advice, not a threat.) We'd like your view on whether an implied threat like this counts.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2025/08/27/24-631.pdf"
+ },
+ {
+  "document": "Ibarra-Perez v. United States, No. 24-631",
+  "feature": "nexus_requirement_met",
+  "change": "FALSE → TRUE",
+  "evidence": "“The IJ found that Ibarra-Perez had suffered past persecution in Cuba on account of his political opinion and granted him withholding of removal to Cuba.” (PDF p. 7)\nLater: “the IJ granted asylum to Ibarra-Perez based on his past persecution in Cuba” (PDF p. 11)",
+  "why": "\"On account of his political opinion\" is an IJ finding that a protected ground caused the persecution, which is what the nexus feature asks.",
+  "source": "A",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2025/08/27/24-631.pdf"
+ },
+ {
+  "document": "Ramirez-Cordova v. Garland, No. 20-70397 (memorandum)",
+  "feature": "protected_ground_particular_social_group",
+  "change": "FALSE → TRUE",
+  "evidence": "“The IJ found that Ramirez-Cordova failed to establish a nexus between the harm she fears and her membership in a protected group (i.e., the family unit).”\nPDF p. 5",
+  "why": "You quoted this passage yourself. Family is the PSG here. Her claim failed on nexus, but it was still based on membership in a social group.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2022/08/12/20-70397.pdf"
+ },
+ {
+  "document": "Ramirez-Cordova v. Garland, No. 20-70397 (memorandum)",
+  "feature": "persecutor_nongovernmental_actor",
+  "change": "FALSE → TRUE",
+  "evidence": "“Ramirez-Cordova contends that she suffered past persecution based on her brother’s former bosses asking her 15 or 20 times where he was and threatening to kill her if he did not show up…”\nPDF p. 4",
+  "why": "Her brother's former bosses are private individuals. The feature covers persecution that was claimed or feared, even though the court found the threats did not amount to persecution.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2022/08/12/20-70397.pdf"
+ },
+ {
+  "document": "Santiago Grande v. Garland, No. 22-761 (memorandum)",
+  "feature": "bars_one_year_deadline_missed",
+  "change": "TRUE → FALSE",
+  "evidence": "“In light of our resolution of these claims, we need not reach the parties’ arguments concerning the one-year bar to asylum.”\nPDF p. 3, footnote 2",
+  "why": "The rule you cite (submitting a new asylum application with a motion to reopen, 8 C.F.R. § 1003.2(c)(1)) is a different requirement. The only mention of the one-year bar is this footnote, where the court declines to decide it, so the opinion never says he missed the deadline.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2023/04/20/22-761.pdf"
+ },
+ {
+  "document": "Margosyan v. Barr, No. 14-70905 (memorandum)",
+  "feature": "protected_ground_particular_social_group",
+  "change": "TRUE → FALSE",
+  "evidence": "“…the IJ did not properly consider Margosyan’s ‘association with, or relationship to, people who are known to hold a particular political opinion’ in order to raise the inference that the persecutors have imputed a political view to [her].”\nPDF p. 4",
+  "why": "The passage you quoted is about imputed political opinion, which is the political-opinion feature. \"Particular social group\" appears only in a quotation of the statute.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2020/01/28/14-70905.pdf"
+ },
+ {
+  "document": "Margosyan v. Barr, No. 14-70905 (memorandum)",
+  "feature": "past_persecution_death_threats",
+  "change": "TRUE → FALSE",
+  "evidence": "“…Armenian authorities targeted Margosyan on multiple occasions based on her association with her husband by threatening her, intervening in her employment, raping her, and arresting her.”\nPDF p. 5",
+  "why": "You quoted this passage. It says she was threatened but not that anyone threatened to kill her. The killings on the same page were of her husband's fellow party members, not threats against her.",
+  "source": "A",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2020/01/28/14-70905.pdf"
+ },
+ {
+  "document": "Margosyan v. Barr, No. 14-70905 (memorandum)",
+  "feature": "nexus_requirement_met",
+  "change": "TRUE → FALSE",
+  "evidence": "“The IJ’s alternative ground for denial of asylum—namely, that Margosyan failed to show that the alleged past and anticipated persecution was due to her ‘race, religion, nationality, membership in a particular social group, or political opinion’… was not supported by substantial evidence.”\nPDF p. 4",
+  "why": "The IJ found no nexus. The court's conclusion that the evidence \"supports a conclusion\" of an imputed political opinion (your evidence, p. 5) is the appeals court's view, and the case goes back to the agency. The feature asks whether the IJ or BIA found nexus.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2020/01/28/14-70905.pdf"
+ },
+ {
+  "document": "Li v. Barr, No. 18-70505 (memorandum)",
+  "feature": "credibility_finding",
+  "change": "FALSE → TRUE",
+  "evidence": "“The BIA and IJ’s finding that Li’s second affidavit was ‘inherently unbelievable’ is not supported by substantial evidence.” (PDF p. 3)\nFootnote 3 applies the rule for “an adverse credibility finding” to it.",
+  "why": "This is a judgment call: a finding that the petitioner's own sworn affidavit is unbelievable, made on a motion to reopen. We'd especially like your view on whether this should count.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2020/12/07/18-70505.pdf"
+ },
+ {
+  "document": "Coto Ortiz v. Barr, No. 18-70084 (memorandum)",
+  "feature": "nexus_requirement_met",
+  "change": "TRUE → FALSE",
+  "evidence": "“He petitions for review of the Board of Immigration Appeals’ (BIA) denial of relief under the Convention against Torture (CAT).”\nPDF p. 2",
+  "why": "This is a CAT-only petition, and CAT has no protected-ground requirement, so there is no nexus finding to make. The passage you cite (p. 3) is about how likely harm is, not why it would happen.",
+  "source": "A",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2020/07/17/18-70084.pdf"
+ },
+ {
+  "document": "Lopez Arostegui v. Bondi, No. 24-2787 (memorandum)",
+  "feature": "protected_ground_particular_social_group",
+  "change": "TRUE → FALSE",
+  "evidence": "“…was told by officers that he was ‘incarcerated because he did not support the Nicaraguan government.’ The officers threatened that if he ‘continued supporting the marches, they would kill him and his family.’”\nPDF p. 3",
+  "why": "The family is threatened because of the protests, so the claim rests on political opinion. The opinion never mentions a particular social group. Your evidence (p. 7) shows the family was a target, not that family membership was the reason.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2025/05/16/24-2787.pdf"
+ },
+ {
+  "document": "Lopez Arostegui v. Bondi, No. 24-2787 (memorandum)",
+  "feature": "persecutor_nongovernmental_actor",
+  "change": "FALSE → TRUE",
+  "evidence": "“…paramilitary officers assaulted Lester with a large rock that dislocated his foot…” (PDF p. 3)\nThe IJ “recognized that Nicaraguan police and parapolice ‘continue to carry out acts of harassment, intimidation, and violence toward perceived enemies of the regime with impunity.’” (PDF p. 6)",
+  "why": "This is a judgment call. Some of the harm came from paramilitaries and parapolice, which are not formal government bodies but act for the regime. The court leaves open whether the persecutors were \"the government, or forces that the government was unable or unwilling to control.\" We'd like your view on whether pro-government paramilitaries count as non-government actors.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2025/05/16/24-2787.pdf"
+ },
+ {
+  "document": "Lopez Arostegui v. Bondi, No. 24-2787 (memorandum)",
+  "feature": "nexus_requirement_met",
+  "change": "TRUE → FALSE",
+  "evidence": "“We leave the remaining elements of past persecution (that ‘the persecution was on account of one or more protected grounds’ and that ‘the persecution was committed by the government, or by forces that the government was unable or unwilling to control’) to be addressed on remand.”\nPDF p. 5",
+  "why": "The IJ did not find nexus, and the court leaves the protected-ground question for remand. The passages you cite (pp. 3, 6) are facts that could support nexus, not a finding that it was met.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2025/05/16/24-2787.pdf"
+ },
+ {
+  "document": "Avila-Arias v. Garland, No. 20-71340 (memorandum)",
+  "feature": "past_persecution_physical_violence",
+  "change": "TRUE → FALSE",
+  "evidence": "“…the circumstances surrounding the death threats and attempted abduction Avila-Arias suffered did not amount to the ‘extreme and prolonged cruel and inhuman treatment’ that define torture.”\nPDF p. 2",
+  "why": "An attempted abduction and death threats are described, but no physical harm such as a beating or other injury. If the opinion describes force used on him during the attempt, please point us to it.",
+  "source": "B",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/05/10/20-71340.pdf"
+ }
+]
