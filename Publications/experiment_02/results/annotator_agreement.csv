@@ -65,6 +65,28 @@ Mistral Large 3 vs Stephanie,persecutor_nongovernmental_actor,30,11,3,1,15,0.867
 Mistral Large 3 vs Stephanie,credibility_finding,30,7,2,1,20,0.9,0.778,0.875,0.824,0.754
 Mistral Large 3 vs Stephanie,bars_one_year_deadline_missed,30,0,1,1,28,0.933,0.0,0.0,0.0,-0.034
 Mistral Large 3 vs Stephanie,nexus_requirement_met,30,0,1,4,25,0.833,0.0,0.0,0.0,-0.056
+Nemotron 3 Ultra vs Noel (adjudicated),asylum_requested,30,15,3,0,12,0.9,0.833,1.0,0.909,0.8
+Nemotron 3 Ultra vs Noel (adjudicated),withholding_requested,30,17,4,0,9,0.867,0.81,1.0,0.895,0.718
+Nemotron 3 Ultra vs Noel (adjudicated),CAT_requested,30,18,3,1,8,0.867,0.857,0.947,0.9,0.701
+Nemotron 3 Ultra vs Noel (adjudicated),protected_ground_political_opinion,30,5,0,1,24,0.967,1.0,0.833,0.909,0.889
+Nemotron 3 Ultra vs Noel (adjudicated),protected_ground_particular_social_group,30,8,0,3,19,0.9,1.0,0.727,0.842,0.772
+Nemotron 3 Ultra vs Noel (adjudicated),past_persecution_physical_violence,30,10,0,0,20,1.0,1.0,1.0,1.0,1.0
+Nemotron 3 Ultra vs Noel (adjudicated),past_persecution_death_threats,30,6,2,2,20,0.867,0.75,0.75,0.75,0.659
+Nemotron 3 Ultra vs Noel (adjudicated),persecutor_nongovernmental_actor,30,13,1,0,16,0.967,0.929,1.0,0.963,0.933
+Nemotron 3 Ultra vs Noel (adjudicated),credibility_finding,30,8,3,0,19,0.9,0.727,1.0,0.842,0.772
+Nemotron 3 Ultra vs Noel (adjudicated),bars_one_year_deadline_missed,30,0,0,0,30,1.0,0.0,0.0,0.0,1.0
+Nemotron 3 Ultra vs Noel (adjudicated),nexus_requirement_met,30,1,0,0,29,1.0,1.0,1.0,1.0,1.0
+Nemotron 3 Ultra vs Stephanie,asylum_requested,30,16,2,0,12,0.933,0.889,1.0,0.941,0.865
+Nemotron 3 Ultra vs Stephanie,withholding_requested,30,20,1,0,9,0.967,0.952,1.0,0.976,0.923
+Nemotron 3 Ultra vs Stephanie,CAT_requested,30,21,0,0,9,1.0,1.0,1.0,1.0,1.0
+Nemotron 3 Ultra vs Stephanie,protected_ground_political_opinion,30,4,1,2,23,0.9,0.8,0.667,0.727,0.667
+Nemotron 3 Ultra vs Stephanie,protected_ground_particular_social_group,30,7,1,4,18,0.833,0.875,0.636,0.737,0.619
+Nemotron 3 Ultra vs Stephanie,past_persecution_physical_violence,30,9,1,1,19,0.933,0.9,0.9,0.9,0.85
+Nemotron 3 Ultra vs Stephanie,past_persecution_death_threats,30,7,1,3,19,0.867,0.875,0.7,0.778,0.684
+Nemotron 3 Ultra vs Stephanie,persecutor_nongovernmental_actor,30,11,3,1,15,0.867,0.786,0.917,0.846,0.73
+Nemotron 3 Ultra vs Stephanie,credibility_finding,30,8,3,0,19,0.9,0.727,1.0,0.842,0.772
+Nemotron 3 Ultra vs Stephanie,bars_one_year_deadline_missed,30,0,0,1,29,0.967,0.0,0.0,0.0,0.0
+Nemotron 3 Ultra vs Stephanie,nexus_requirement_met,30,0,1,4,25,0.833,0.0,0.0,0.0,-0.056
 Llama 3.3 70B vs Mistral Large 3,asylum_requested,30,14,4,1,11,0.833,0.778,0.933,0.848,0.667
 Llama 3.3 70B vs Mistral Large 3,withholding_requested,30,18,3,0,9,0.9,0.857,1.0,0.923,0.783
 Llama 3.3 70B vs Mistral Large 3,CAT_requested,30,20,2,0,8,0.933,0.909,1.0,0.952,0.842
@@ -76,6 +98,28 @@ Llama 3.3 70B vs Mistral Large 3,persecutor_nongovernmental_actor,30,13,2,1,14,0
 Llama 3.3 70B vs Mistral Large 3,credibility_finding,30,9,1,0,20,0.967,0.9,1.0,0.947,0.923
 Llama 3.3 70B vs Mistral Large 3,bars_one_year_deadline_missed,30,1,1,0,28,0.967,0.5,1.0,0.667,0.651
 Llama 3.3 70B vs Mistral Large 3,nexus_requirement_met,30,0,3,1,26,0.867,0.0,0.0,0.0,-0.053
+Llama 3.3 70B vs Nemotron 3 Ultra,asylum_requested,30,16,2,2,10,0.867,0.889,0.889,0.889,0.722
+Llama 3.3 70B vs Nemotron 3 Ultra,withholding_requested,30,19,2,2,7,0.867,0.905,0.905,0.905,0.683
+Llama 3.3 70B vs Nemotron 3 Ultra,CAT_requested,30,20,2,1,7,0.9,0.909,0.952,0.93,0.754
+Llama 3.3 70B vs Nemotron 3 Ultra,protected_ground_political_opinion,30,4,4,1,21,0.833,0.5,0.8,0.615,0.516
+Llama 3.3 70B vs Nemotron 3 Ultra,protected_ground_particular_social_group,30,7,3,1,19,0.867,0.7,0.875,0.778,0.684
+Llama 3.3 70B vs Nemotron 3 Ultra,past_persecution_physical_violence,30,10,3,0,17,0.9,0.769,1.0,0.87,0.791
+Llama 3.3 70B vs Nemotron 3 Ultra,past_persecution_death_threats,30,8,1,0,21,0.967,0.889,1.0,0.941,0.918
+Llama 3.3 70B vs Nemotron 3 Ultra,persecutor_nongovernmental_actor,30,14,1,0,15,0.967,0.933,1.0,0.966,0.933
+Llama 3.3 70B vs Nemotron 3 Ultra,credibility_finding,30,9,1,2,18,0.9,0.9,0.818,0.857,0.78
+Llama 3.3 70B vs Nemotron 3 Ultra,bars_one_year_deadline_missed,30,0,2,0,28,0.933,0.0,0.0,0.0,0.0
+Llama 3.3 70B vs Nemotron 3 Ultra,nexus_requirement_met,30,0,3,1,26,0.867,0.0,0.0,0.0,-0.053
+Mistral Large 3 vs Nemotron 3 Ultra,asylum_requested,30,15,0,3,12,0.9,1.0,0.833,0.909,0.8
+Mistral Large 3 vs Nemotron 3 Ultra,withholding_requested,30,18,0,3,9,0.9,1.0,0.857,0.923,0.783
+Mistral Large 3 vs Nemotron 3 Ultra,CAT_requested,30,20,0,1,9,0.967,1.0,0.952,0.976,0.923
+Mistral Large 3 vs Nemotron 3 Ultra,protected_ground_political_opinion,30,4,1,1,24,0.933,0.8,0.8,0.8,0.76
+Mistral Large 3 vs Nemotron 3 Ultra,protected_ground_particular_social_group,30,7,1,1,21,0.933,0.875,0.875,0.875,0.83
+Mistral Large 3 vs Nemotron 3 Ultra,past_persecution_physical_violence,30,10,1,0,19,0.967,0.909,1.0,0.952,0.927
+Mistral Large 3 vs Nemotron 3 Ultra,past_persecution_death_threats,30,7,2,1,20,0.9,0.778,0.875,0.824,0.754
+Mistral Large 3 vs Nemotron 3 Ultra,persecutor_nongovernmental_actor,30,13,1,1,15,0.933,0.929,0.929,0.929,0.866
+Mistral Large 3 vs Nemotron 3 Ultra,credibility_finding,30,9,0,2,19,0.933,1.0,0.818,0.9,0.851
+Mistral Large 3 vs Nemotron 3 Ultra,bars_one_year_deadline_missed,30,0,1,0,29,0.967,0.0,0.0,0.0,0.0
+Mistral Large 3 vs Nemotron 3 Ultra,nexus_requirement_met,30,1,0,0,29,1.0,1.0,1.0,1.0,1.0
 Llama 3.3 70B vs Consensus,asylum_requested,27,12,3,2,10,0.815,0.8,0.857,0.828,0.628
 Llama 3.3 70B vs Consensus,withholding_requested,27,16,2,1,8,0.889,0.889,0.941,0.914,0.757
 Llama 3.3 70B vs Consensus,CAT_requested,26,18,2,0,6,0.923,0.9,1.0,0.947,0.806
@@ -98,3 +142,14 @@ Mistral Large 3 vs Consensus,persecutor_nongovernmental_actor,27,10,1,1,15,0.926
 Mistral Large 3 vs Consensus,credibility_finding,28,7,1,0,20,0.964,0.875,1.0,0.933,0.909
 Mistral Large 3 vs Consensus,bars_one_year_deadline_missed,29,0,1,0,28,0.966,0.0,0.0,0.0,0.0
 Mistral Large 3 vs Consensus,nexus_requirement_met,25,0,0,0,25,1.0,0.0,0.0,0.0,1.0
+Nemotron 3 Ultra vs Consensus,asylum_requested,27,14,1,0,12,0.963,0.933,1.0,0.966,0.926
+Nemotron 3 Ultra vs Consensus,withholding_requested,27,17,1,0,9,0.963,0.944,1.0,0.971,0.919
+Nemotron 3 Ultra vs Consensus,CAT_requested,26,18,0,0,8,1.0,1.0,1.0,1.0,1.0
+Nemotron 3 Ultra vs Consensus,protected_ground_political_opinion,28,4,0,1,23,0.964,1.0,0.8,0.889,0.868
+Nemotron 3 Ultra vs Consensus,protected_ground_particular_social_group,26,7,0,2,17,0.923,1.0,0.778,0.875,0.821
+Nemotron 3 Ultra vs Consensus,past_persecution_physical_violence,28,9,0,0,19,1.0,1.0,1.0,1.0,1.0
+Nemotron 3 Ultra vs Consensus,past_persecution_death_threats,28,6,1,2,19,0.893,0.857,0.75,0.8,0.727
+Nemotron 3 Ultra vs Consensus,persecutor_nongovernmental_actor,27,11,1,0,15,0.963,0.917,1.0,0.957,0.924
+Nemotron 3 Ultra vs Consensus,credibility_finding,28,7,2,0,19,0.929,0.778,1.0,0.875,0.826
+Nemotron 3 Ultra vs Consensus,bars_one_year_deadline_missed,29,0,0,0,29,1.0,0.0,0.0,0.0,1.0
+Nemotron 3 Ultra vs Consensus,nexus_requirement_met,25,0,0,0,25,1.0,0.0,0.0,0.0,1.0
