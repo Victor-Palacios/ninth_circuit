@@ -184,7 +184,10 @@ def call_model(client: OpenAI, model: str, pdf_text: str) -> BaseModel:
         messages=[{"role": "user", "content": f"{PROMPT}\n\nOPINION:\n{pdf_text}"}],
         temperature=0,
         response_format={"type": "json_object"},
-        max_tokens=4096,
+        # A ceiling only. Raised from 4096 in Dec 2026: Nemotron's reasoning tokens
+        # count toward it and cut off 2 of its 30 replies. Llama and Mistral never
+        # came near 4096, so their rows are unaffected.
+        max_tokens=16384,
     )
     raw = strip_fences(resp.choices[0].message.content or "")
     data = json.loads(raw)
