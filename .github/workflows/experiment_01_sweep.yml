@@ -75,12 +75,16 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
         run: python -u Publications/experiment_01/score.py --github-summary
 
+      - name: Compare human labelers with each other and the models
+        if: always() && (github.event_name != 'schedule' || steps.check.outputs.complete != 'true')
+        run: python -u Publications/experiment_02/compare_annotators.py
+
       - name: Commit results
         if: always() && (github.event_name != 'schedule' || steps.check.outputs.complete != 'true')
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Publications/experiment_01/results/
+          git add Publications/experiment_01/results/ Publications/experiment_02/results/annotator_*
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

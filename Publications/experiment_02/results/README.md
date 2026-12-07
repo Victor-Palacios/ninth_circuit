@@ -3,6 +3,11 @@
 | File | Purpose |
 |---|---|
 | `Asylum_Experiment_2_noel.xlsx` | Noel's original labeling spreadsheet (raw, unedited) |
+| `Asylum_Experiment_2_stephanie.xlsx` | Stephanie's labeling spreadsheet (second labeler, raw, unedited) |
+| `labels_stephanie.csv` | Stephanie's labels in the same CSV layout (made with `../import_labels.py`) |
+| `annotator_comparison.md` | Noel vs Stephanie vs each model: agreement, Cohen's kappa, where the humans disagree (from `../compare_annotators.py`) |
+| `annotator_agreement.csv` | The same scores per (pair, feature) |
+| `annotator_disagreements.csv` | Every cell where Noel (adjudicated) and Stephanie differ, with each model's answer and which human the models side with |
 | `labels_noel.csv` | Noel's labels as CSV: `link`, the 11 features (`true`/`false`), a `<feature>_evidence` column after each, `time`, `notes` |
 | `labels.csv` | Gold standard read by [`../../experiment_01/score.py`](../../experiment_01/score.py): Noel's labels after adjudication (see below) |
 | `Noel_Follow_Up_Questions.xlsx` | Noel's answers (Dec 2026) to 10 labels the adversarial review flagged, with his reasoning and review times |
@@ -15,4 +20,8 @@ The adversarial review flagged 10 of Noel's labels where the models disagreed wi
 - Agreed, changed (7): Oscar v. Bondi `credibility_finding`; Guevara-Serrano `credibility_finding`; Orozco-Lopez `credibility_finding`; Ramirez-Cordova `protected_ground_particular_social_group`; Margosyan `past_persecution_physical_violence`; 24-2787 `credibility_finding`; Avila-Arias `credibility_finding`. All are false → true.
 - Disagreed, kept (3): Oscar v. Bondi `protected_ground_particular_social_group` (true); Salguero Sosa `CAT_requested` (true); Li `credibility_finding` (false).
 
-Each additional labeler gets their own `labels_<name>.csv`; `labels.csv` holds the final adjudicated labels.
+## Second labeler (December 2026)
+
+Stephanie labeled the same 30 cases independently, without seeing Noel's labels or any model's output. Her labels are kept separate in `labels_stephanie.csv`; `labels.csv` (the gold standard) is still Noel's adjudicated labels. `compare_annotators.py` measures how far the two humans agree with each other and how each model compares with each of them. The sweep workflow re-runs it after every scoring run.
+
+Each additional labeler gets their own `labels_<name>.csv` (`python Publications/experiment_02/import_labels.py SHEET.xlsx NAME`); `labels.csv` holds the final adjudicated labels.

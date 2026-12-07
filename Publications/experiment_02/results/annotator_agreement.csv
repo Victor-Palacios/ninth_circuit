@@ -1,0 +1,100 @@
+pair,feature,n,tp,fp,fn,tn,accuracy,precision,recall,f1,cohen_kappa
+Noel vs Stephanie,asylum_requested,30,14,1,2,13,0.9,0.933,0.875,0.903,0.8
+Noel vs Stephanie,withholding_requested,30,17,0,3,10,0.9,1.0,0.85,0.919,0.791
+Noel vs Stephanie,CAT_requested,30,18,1,3,8,0.867,0.947,0.857,0.9,0.701
+Noel vs Stephanie,protected_ground_political_opinion,30,5,1,1,23,0.933,0.833,0.833,0.833,0.792
+Noel vs Stephanie,protected_ground_particular_social_group,30,9,1,2,18,0.9,0.9,0.818,0.857,0.78
+Noel vs Stephanie,past_persecution_physical_violence,30,8,1,2,19,0.9,0.889,0.8,0.842,0.769
+Noel vs Stephanie,past_persecution_death_threats,30,8,0,2,20,0.933,1.0,0.8,0.889,0.842
+Noel vs Stephanie,persecutor_nongovernmental_actor,30,11,2,1,16,0.9,0.846,0.917,0.88,0.795
+Noel vs Stephanie,credibility_finding,30,3,0,5,22,0.833,1.0,0.375,0.545,0.468
+Noel vs Stephanie,bars_one_year_deadline_missed,30,0,0,1,29,0.967,0.0,0.0,0.0,0.0
+Noel vs Stephanie,nexus_requirement_met,30,0,1,4,25,0.833,0.0,0.0,0.0,-0.056
+Noel (adjudicated) vs Stephanie,asylum_requested,30,14,1,2,13,0.9,0.933,0.875,0.903,0.8
+Noel (adjudicated) vs Stephanie,withholding_requested,30,17,0,3,10,0.9,1.0,0.85,0.919,0.791
+Noel (adjudicated) vs Stephanie,CAT_requested,30,18,1,3,8,0.867,0.947,0.857,0.9,0.701
+Noel (adjudicated) vs Stephanie,protected_ground_political_opinion,30,5,1,1,23,0.933,0.833,0.833,0.833,0.792
+Noel (adjudicated) vs Stephanie,protected_ground_particular_social_group,30,9,2,2,17,0.867,0.818,0.818,0.818,0.713
+Noel (adjudicated) vs Stephanie,past_persecution_physical_violence,30,9,1,1,19,0.933,0.9,0.9,0.9,0.85
+Noel (adjudicated) vs Stephanie,past_persecution_death_threats,30,8,0,2,20,0.933,1.0,0.8,0.889,0.842
+Noel (adjudicated) vs Stephanie,persecutor_nongovernmental_actor,30,11,2,1,16,0.9,0.846,0.917,0.88,0.795
+Noel (adjudicated) vs Stephanie,credibility_finding,30,7,1,1,21,0.933,0.875,0.875,0.875,0.83
+Noel (adjudicated) vs Stephanie,bars_one_year_deadline_missed,30,0,0,1,29,0.967,0.0,0.0,0.0,0.0
+Noel (adjudicated) vs Stephanie,nexus_requirement_met,30,0,1,4,25,0.833,0.0,0.0,0.0,-0.056
+Llama 3.3 70B vs Noel (adjudicated),asylum_requested,30,13,5,2,10,0.767,0.722,0.867,0.788,0.533
+Llama 3.3 70B vs Noel (adjudicated),withholding_requested,30,16,5,1,8,0.8,0.762,0.941,0.842,0.577
+Llama 3.3 70B vs Noel (adjudicated),CAT_requested,30,18,4,1,7,0.833,0.818,0.947,0.878,0.619
+Llama 3.3 70B vs Noel (adjudicated),protected_ground_political_opinion,30,5,3,1,21,0.867,0.625,0.833,0.714,0.63
+Llama 3.3 70B vs Noel (adjudicated),protected_ground_particular_social_group,30,7,3,4,16,0.767,0.7,0.636,0.667,0.488
+Llama 3.3 70B vs Noel (adjudicated),past_persecution_physical_violence,30,10,3,0,17,0.9,0.769,1.0,0.87,0.791
+Llama 3.3 70B vs Noel (adjudicated),past_persecution_death_threats,30,7,2,1,20,0.9,0.778,0.875,0.824,0.754
+Llama 3.3 70B vs Noel (adjudicated),persecutor_nongovernmental_actor,30,13,2,0,15,0.933,0.867,1.0,0.929,0.867
+Llama 3.3 70B vs Noel (adjudicated),credibility_finding,30,8,2,0,20,0.933,0.8,1.0,0.889,0.842
+Llama 3.3 70B vs Noel (adjudicated),bars_one_year_deadline_missed,30,0,2,0,28,0.933,0.0,0.0,0.0,0.0
+Llama 3.3 70B vs Noel (adjudicated),nexus_requirement_met,30,0,3,1,26,0.867,0.0,0.0,0.0,-0.053
+Llama 3.3 70B vs Stephanie,asylum_requested,30,14,4,2,10,0.8,0.778,0.875,0.824,0.595
+Llama 3.3 70B vs Stephanie,withholding_requested,30,19,2,1,8,0.9,0.905,0.95,0.927,0.769
+Llama 3.3 70B vs Stephanie,CAT_requested,30,20,2,1,7,0.9,0.909,0.952,0.93,0.754
+Llama 3.3 70B vs Stephanie,protected_ground_political_opinion,30,5,3,1,21,0.867,0.625,0.833,0.714,0.63
+Llama 3.3 70B vs Stephanie,protected_ground_particular_social_group,30,6,4,5,15,0.7,0.6,0.545,0.571,0.341
+Llama 3.3 70B vs Stephanie,past_persecution_physical_violence,30,9,4,1,16,0.833,0.692,0.9,0.783,0.651
+Llama 3.3 70B vs Stephanie,past_persecution_death_threats,30,8,1,2,19,0.9,0.889,0.8,0.842,0.769
+Llama 3.3 70B vs Stephanie,persecutor_nongovernmental_actor,30,11,4,1,14,0.833,0.733,0.917,0.815,0.667
+Llama 3.3 70B vs Stephanie,credibility_finding,30,7,3,1,19,0.867,0.7,0.875,0.778,0.684
+Llama 3.3 70B vs Stephanie,bars_one_year_deadline_missed,30,0,2,1,27,0.9,0.0,0.0,0.0,-0.047
+Llama 3.3 70B vs Stephanie,nexus_requirement_met,30,1,2,3,24,0.833,0.333,0.25,0.286,0.194
+Mistral Large 3 vs Noel (adjudicated),asylum_requested,30,13,2,2,13,0.867,0.867,0.867,0.867,0.733
+Mistral Large 3 vs Noel (adjudicated),withholding_requested,30,15,3,2,10,0.833,0.833,0.882,0.857,0.658
+Mistral Large 3 vs Noel (adjudicated),CAT_requested,30,18,2,1,9,0.9,0.9,0.947,0.923,0.78
+Mistral Large 3 vs Noel (adjudicated),protected_ground_political_opinion,30,5,0,1,24,0.967,1.0,0.833,0.909,0.889
+Mistral Large 3 vs Noel (adjudicated),protected_ground_particular_social_group,30,8,0,3,19,0.9,1.0,0.727,0.842,0.772
+Mistral Large 3 vs Noel (adjudicated),past_persecution_physical_violence,30,10,1,0,19,0.967,0.909,1.0,0.952,0.927
+Mistral Large 3 vs Noel (adjudicated),past_persecution_death_threats,30,7,2,1,20,0.9,0.778,0.875,0.824,0.754
+Mistral Large 3 vs Noel (adjudicated),persecutor_nongovernmental_actor,30,12,2,1,15,0.9,0.857,0.923,0.889,0.798
+Mistral Large 3 vs Noel (adjudicated),credibility_finding,30,8,1,0,21,0.967,0.889,1.0,0.941,0.918
+Mistral Large 3 vs Noel (adjudicated),bars_one_year_deadline_missed,30,0,1,0,29,0.967,0.0,0.0,0.0,0.0
+Mistral Large 3 vs Noel (adjudicated),nexus_requirement_met,30,1,0,0,29,1.0,1.0,1.0,1.0,1.0
+Mistral Large 3 vs Stephanie,asylum_requested,30,15,0,1,14,0.967,1.0,0.938,0.968,0.933
+Mistral Large 3 vs Stephanie,withholding_requested,30,18,0,2,10,0.933,1.0,0.9,0.947,0.857
+Mistral Large 3 vs Stephanie,CAT_requested,30,20,0,1,9,0.967,1.0,0.952,0.976,0.923
+Mistral Large 3 vs Stephanie,protected_ground_political_opinion,30,5,0,1,24,0.967,1.0,0.833,0.909,0.889
+Mistral Large 3 vs Stephanie,protected_ground_particular_social_group,30,7,1,4,18,0.833,0.875,0.636,0.737,0.619
+Mistral Large 3 vs Stephanie,past_persecution_physical_violence,30,9,2,1,18,0.9,0.818,0.9,0.857,0.78
+Mistral Large 3 vs Stephanie,past_persecution_death_threats,30,9,0,1,20,0.967,1.0,0.9,0.947,0.923
+Mistral Large 3 vs Stephanie,persecutor_nongovernmental_actor,30,11,3,1,15,0.867,0.786,0.917,0.846,0.73
+Mistral Large 3 vs Stephanie,credibility_finding,30,7,2,1,20,0.9,0.778,0.875,0.824,0.754
+Mistral Large 3 vs Stephanie,bars_one_year_deadline_missed,30,0,1,1,28,0.933,0.0,0.0,0.0,-0.034
+Mistral Large 3 vs Stephanie,nexus_requirement_met,30,0,1,4,25,0.833,0.0,0.0,0.0,-0.056
+Llama 3.3 70B vs Mistral Large 3,asylum_requested,30,14,4,1,11,0.833,0.778,0.933,0.848,0.667
+Llama 3.3 70B vs Mistral Large 3,withholding_requested,30,18,3,0,9,0.9,0.857,1.0,0.923,0.783
+Llama 3.3 70B vs Mistral Large 3,CAT_requested,30,20,2,0,8,0.933,0.909,1.0,0.952,0.842
+Llama 3.3 70B vs Mistral Large 3,protected_ground_political_opinion,30,5,3,0,22,0.9,0.625,1.0,0.769,0.71
+Llama 3.3 70B vs Mistral Large 3,protected_ground_particular_social_group,30,7,3,1,19,0.867,0.7,0.875,0.778,0.684
+Llama 3.3 70B vs Mistral Large 3,past_persecution_physical_violence,30,11,2,0,17,0.933,0.846,1.0,0.917,0.862
+Llama 3.3 70B vs Mistral Large 3,past_persecution_death_threats,30,8,1,1,20,0.933,0.889,0.889,0.889,0.841
+Llama 3.3 70B vs Mistral Large 3,persecutor_nongovernmental_actor,30,13,2,1,14,0.9,0.867,0.929,0.897,0.8
+Llama 3.3 70B vs Mistral Large 3,credibility_finding,30,9,1,0,20,0.967,0.9,1.0,0.947,0.923
+Llama 3.3 70B vs Mistral Large 3,bars_one_year_deadline_missed,30,1,1,0,28,0.967,0.5,1.0,0.667,0.651
+Llama 3.3 70B vs Mistral Large 3,nexus_requirement_met,30,0,3,1,26,0.867,0.0,0.0,0.0,-0.053
+Llama 3.3 70B vs Consensus,asylum_requested,27,12,3,2,10,0.815,0.8,0.857,0.828,0.628
+Llama 3.3 70B vs Consensus,withholding_requested,27,16,2,1,8,0.889,0.889,0.941,0.914,0.757
+Llama 3.3 70B vs Consensus,CAT_requested,26,18,2,0,6,0.923,0.9,1.0,0.947,0.806
+Llama 3.3 70B vs Consensus,protected_ground_political_opinion,28,5,3,0,20,0.893,0.625,1.0,0.769,0.704
+Llama 3.3 70B vs Consensus,protected_ground_particular_social_group,26,6,3,3,14,0.769,0.667,0.667,0.667,0.49
+Llama 3.3 70B vs Consensus,past_persecution_physical_violence,28,9,3,0,16,0.893,0.75,1.0,0.857,0.774
+Llama 3.3 70B vs Consensus,past_persecution_death_threats,28,7,1,1,19,0.929,0.875,0.875,0.875,0.825
+Llama 3.3 70B vs Consensus,persecutor_nongovernmental_actor,27,11,2,0,14,0.926,0.846,1.0,0.917,0.851
+Llama 3.3 70B vs Consensus,credibility_finding,28,7,2,0,19,0.929,0.778,1.0,0.875,0.826
+Llama 3.3 70B vs Consensus,bars_one_year_deadline_missed,29,0,2,0,27,0.931,0.0,0.0,0.0,0.0
+Llama 3.3 70B vs Consensus,nexus_requirement_met,25,0,2,0,23,0.92,0.0,0.0,0.0,0.0
+Mistral Large 3 vs Consensus,asylum_requested,27,13,0,1,13,0.963,1.0,0.929,0.963,0.926
+Mistral Large 3 vs Consensus,withholding_requested,27,15,0,2,10,0.926,1.0,0.882,0.938,0.847
+Mistral Large 3 vs Consensus,CAT_requested,26,18,0,0,8,1.0,1.0,1.0,1.0,1.0
+Mistral Large 3 vs Consensus,protected_ground_political_opinion,28,5,0,0,23,1.0,1.0,1.0,1.0,1.0
+Mistral Large 3 vs Consensus,protected_ground_particular_social_group,26,7,0,2,17,0.923,1.0,0.778,0.875,0.821
+Mistral Large 3 vs Consensus,past_persecution_physical_violence,28,9,1,0,18,0.964,0.9,1.0,0.947,0.92
+Mistral Large 3 vs Consensus,past_persecution_death_threats,28,7,0,1,20,0.964,1.0,0.875,0.933,0.909
+Mistral Large 3 vs Consensus,persecutor_nongovernmental_actor,27,10,1,1,15,0.926,0.909,0.909,0.909,0.847
+Mistral Large 3 vs Consensus,credibility_finding,28,7,1,0,20,0.964,0.875,1.0,0.933,0.909
+Mistral Large 3 vs Consensus,bars_one_year_deadline_missed,29,0,1,0,28,0.966,0.0,0.0,0.0,0.0
+Mistral Large 3 vs Consensus,nexus_requirement_met,25,0,0,0,25,1.0,0.0,0.0,0.0,1.0
