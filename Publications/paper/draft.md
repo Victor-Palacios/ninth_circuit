@@ -41,7 +41,18 @@ The sample has 30 opinions (`Publications/sample_30_cases.csv`), filed between J
 
 Opinion length varies by two orders of magnitude: 1,791 to 206,986 characters (median 16,702).
 
-The design is stratified on publication status and disposition so that both kinds of document and all three main outcomes are represented, rather than to mirror the population, where unpublished denials dominate. [AUTHOR: how individual opinions were picked within each stratum (random draw? seed?), and the population each stratum was drawn from. This determines whether the strata are representative, and reviewers will ask.]
+The design is stratified on publication status and disposition so that both kinds of document and all three main outcomes are represented, rather than to mirror the population, where unpublished denials dominate.
+
+**How the opinions were drawn.** The sample was drawn on May 8, 2026 by `pipeline/sample_30_cases.py` from every opinion then in the pipeline's asylum-case table:
+1. Opinions were split by publication status.
+2. Within each status, they were grouped by disposition, normalized to a canonical label ("Denied", "Remanded", "Granted", or anything else).
+3. Opinions were drawn at random without replacement within each group: four from each of the three main dispositions and three from all other dispositions combined.
+
+The draw is seeded (numpy seed 7, with a sub-seed per stratum), so rerunning the script on the same table reproduces the sample. [AUTHOR: size of the asylum-case table on May 8, 2026, i.e. the number of published and unpublished opinions in each stratum, so readers can see the sampling fractions.]
+
+Two caveats belong in the paper:
+- **Pipeline-assigned strata.** The disposition used for stratifying came from the pipeline's own model extraction, not from a human reading. A miscoded disposition would put an opinion in the wrong stratum, but this does not bias the agreement measures, which never use disposition.
+- **Pipeline-defined population.** The population is "opinions the pipeline classified as asylum-related," so the classifier's errors define its edges.
 
 Three opinions (two in No. 18-17274 and one in No. 19-16487) are challenges by organizations to asylum rules rather than individual petitions for review. No individual applied for anything, so most features are false by construction. They are kept because the production pipeline will meet such cases, but they affect the results (Section 6.3).
 
@@ -75,7 +86,7 @@ Two features are rare in the sample: the one-year bar (0–2 true cases dependin
 
 ### 4.1 Coders
 
-Two coders labeled all 30 opinions independently. [AUTHOR: their backgrounds (law students? year? immigration-law training?), how they were recruited, whether they were paid, and any training session before coding.] For each feature they recorded true or false, and for every true label a verbatim supporting quote. They also recorded time spent per opinion and optional notes.
+Two coders labeled all 30 opinions independently. In the text and tables they are Coder A and Coder B. [Draft note: Coder A = Noel and Coder B = Stephanie. This draft still uses their first names elsewhere; switch to Coder A/B before posting.] They are thanked by name in the acknowledgments, with their written consent. [AUTHOR: for each coder, their legal education (degree, year), any immigration-law coursework or practice, prior coding experience, and how they were recruited and paid. Also describe the training they received: whether the written instructions were all, or whether there was a practice opinion or a meeting.] For each feature they recorded true or false, and for every true label a verbatim supporting quote. They also recorded time spent per opinion and optional notes.
 
 ### 4.2 Independence
 
@@ -122,7 +133,7 @@ The ceiling was raised from 4,096 because Nemotron's hidden reasoning counts tow
 
 There was no few-shot example, no chain-of-thought instruction, no retrieval and no prompt tuning on this sample. That is a deliberate floor: the results show what an off-the-shelf model does with the codebook alone.
 
-Temperature 0 does not guarantee identical output on a hosted service. [AUTHOR: decide whether to re-run Nemotron a second time to measure run-to-run stability; it is the only one of the three still available.]
+Temperature 0 does not guarantee identical output on a hosted service. To measure how much this matters, Nemotron, the only one of the three models still served, was run two more times with identical settings (Appendix A). Llama and Mistral each have one run, so their figures carry run-to-run variation that cannot be measured.
 
 ### 5.3 Agreement measures
 
@@ -220,7 +231,7 @@ Method A uses a model to judge model disagreements, which invites the objection 
 - Where only one model disagreed with Noel (30 items), the judge never ruled against him.
 - Every nomination still goes to the human, who rejected 3 of the 10 in round one.
 
-The judge's per-item confidence numbers are self-reports and are not used as probabilities.
+**Self-reported confidence is not used.** The advocate and judge prompts asked for a 0–100 confidence on each item. Stephanie's round kept that wording so the two rounds ran under identical instructions. These numbers are verbalized self-reports from a single run, not measured probabilities. Research on stated LLM confidence finds it poorly calibrated and often overconfident, especially on specialist tasks [VERIFY and cite: Xiong et al., ICLR 2024; Tian et al., EMNLP 2023; Kadavath et al., 2022]. No result, nomination or threshold in this paper depends on them: an item is nominated only by the judge's categorical ruling, and the human coder decides it. The numbers remain in the archived review files for completeness and are not analyzed.
 
 ---
 
@@ -282,11 +293,24 @@ Everything needed to reproduce the analysis is in the repository [AUTHOR: public
 | Intervals | `Publications/paper/bootstrap_ci.py` |
 | Adjudication materials (items, briefs, rulings) | `Publications/experiment_02/review/` |
 
-[AUTHOR: confirm both coders consent to their names and labels being published; otherwise refer to them as Coder 1 and Coder 2.]
+The coders' labels, evidence quotes, notes and times are released with their consent. [AUTHOR: get that consent in writing; an email is enough.]
 
 ---
 
-## Appendix: SSRN submission checklist
+## Appendix A: Nemotron run-to-run stability
+
+[Results from `Publications/paper/nemotron_stability.py`, written to `nemotron_stability.md`, go here.]
+
+Nemotron was run three times on all 30 opinions with the same prompt and settings. The one difference is the response ceiling. Run 1 used 4,096 tokens for 28 opinions and 16,384 for the 2 whose replies were cut off at 4,096; runs 2 and 3 used 16,384 throughout. The ceiling only caps length, so it cannot change a reply that finished under 4,096 tokens. The appendix reports:
+- how many of the 330 labels are identical across all three runs, and which change;
+- agreement and Cohen's κ between runs, and Fleiss' κ across all three;
+- each run's agreement with both coders, so readers can see whether run-to-run variation is small relative to the differences the paper interprets.
+
+The main text uses run 1 throughout, because it was fixed before runs 2 and 3 existed.
+
+---
+
+## Appendix B: SSRN submission checklist
 
 - [ ] Final title, abstract and keywords
 - [ ] Choose the SSRN networks and eJournals to submit to (e.g. the Legal Scholarship Network's immigration and empirical-legal-studies journals) [VERIFY current journal names on SSRN]

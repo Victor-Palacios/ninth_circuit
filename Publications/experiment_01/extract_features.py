@@ -349,7 +349,22 @@ if __name__ == "__main__":
         help="Print `complete=true|false` (and write it to $GITHUB_OUTPUT) without "
              "running the sweep or calling any model. Exits 0 either way.",
     )
+    ap.add_argument(
+        "--repeat",
+        type=int,
+        metavar="N",
+        help="Stability check: run Nemotron alone again and write to "
+             "results/repeats/features_nemotron_run<N>.csv instead of features.csv. "
+             "Run 1 is Nemotron's rows in features.csv. Resumes like the main sweep.",
+    )
     cli_args = ap.parse_args()
+
+    if cli_args.repeat:
+        if cli_args.repeat < 2:
+            raise SystemExit("--repeat starts at 2; run 1 is the main sweep.")
+        MODELS = ["nvidia/nemotron-3-ultra-550b-a55b"]
+        OUT_CSV = EXP_DIR / "results" / "repeats" / f"features_nemotron_run{cli_args.repeat}.csv"
+        OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
 
     if cli_args.check_complete:
         flag = "true" if is_complete() else "false"
