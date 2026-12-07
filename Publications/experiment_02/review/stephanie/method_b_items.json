@@ -1,0 +1,461 @@
+[
+ {
+  "case_id": "23-3858-2025-04-23",
+  "feature": "credibility_finding",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The IJ found Oscar to be not credible."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "As discussed in the concurrently filed memorandum disposition, the IJ found Oscar to be not credible."
+  },
+  "nemotron": {
+   "value": true,
+   "evidence": "As discussed in the concurrently filed memorandum disposition, the IJ found Oscar to be not credible."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D01"
+ },
+ {
+  "case_id": "20-72806-2023-01-12",
+  "feature": "nexus_requirement_met",
+  "human": {
+   "value": true,
+   "evidence": "\" The attacks against Singh were connected with particular threats. The 2018 attacks took place after Congress Party members confronted Singh verbally in 2017 and attacked Singh's brother earlier that year.\" pg. 22/ remanded",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "The BIA did not address the question of whether the government was unable or unwilling to control the attackers, and this prong of the past-persecution analysis has not yet been resolved"
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "The panel clarified that the BIA had not resolved other issues relevant to past persecution, including whether the Indian government was unwilling or unable to control Singh’s attackers, and whether the persecution was on account of a statutorily protected ground."
+  },
+  "nemotron": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D02"
+ },
+ {
+  "case_id": "20-72806-2023-01-12",
+  "feature": "persecutor_nongovernmental_actor",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The attackers were members of the Congress Party, a non-governmental entity"
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "The BIA also found significant the fact that Singh’s father continues to live in India without any interactions with the unknown assailants, and that Singh was able to freely depart the country using his passport. [...] The BIA also rejected Singh’s reliance on country reports that mention mass corruption and bribes in India with regard to police officers. It determined that these reports were indicative only of a generalized fear rather than an individual fear of persecution."
+  },
+  "nemotron": {
+   "value": true,
+   "evidence": "Singh stated that members of the Congress Party had verbally and physically attacked him on multiple occasions in 2017 and 2018 because of his affiliation with the Mann Party."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D03"
+ },
+ {
+  "case_id": "20-72806-2023-01-12",
+  "feature": "protected_ground_particular_social_group",
+  "human": {
+   "value": true,
+   "evidence": "\" Asserts that he suffered past persecution due to his familial association with his brother, who is a member of the Shiromani Akali Dal Party (Mann Party)\" pg. 8",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion"
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "nemotron": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D04"
+ },
+ {
+  "case_id": "15-71553-2021-12-14",
+  "feature": "protected_ground_political_opinion",
+  "human": {
+   "value": true,
+   "evidence": "Police mistreatment pg. 18",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "nemotron": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D05"
+ },
+ {
+  "case_id": "24-631-2025-08-27",
+  "feature": "past_persecution_death_threats",
+  "human": {
+   "value": true,
+   "evidence": "\" One of the men said he wanted to talk to Ibarra Perez. Ibarra-Perez tried to keep walking. Another man opened his jacket and showed a gun. One of the men showed Ibarra-Perez into their truck.\" pg. 10",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "nemotron": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D06"
+ },
+ {
+  "case_id": "24-631-2025-08-27",
+  "feature": "past_persecution_physical_violence",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "Ibarra-Perez fled Cuba after two decades of beatings, surveillance, threats, and harassment because of his opposition to the Castro regime."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "Ibarra-Perez fled Cuba after two decades of beatings, surveillance, threats, and harassment because of his opposition to the Castro regime."
+  },
+  "nemotron": {
+   "value": true,
+   "evidence": "Ibarra-Perez fled Cuba after two decades of beatings, surveillance, threats, and harassment because of his opposition to the Castro regime."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D07"
+ },
+ {
+  "case_id": "20-70397-2022-08-12",
+  "feature": "persecutor_nongovernmental_actor",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "She contends that she suffered past persecution based on her brother’s former bosses asking her 15 or 20 times where he was and threatening to kill her if he did not show up,"
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "Ramirez-Cordova contends that she suffered past persecution based on her brother’s former bosses asking her 15 or 20 times where he was and threatening to kill her if he did not show up..."
+  },
+  "nemotron": {
+   "value": true,
+   "evidence": "based on her brother's former bosses asking her 15 or 20 times where he was and threatening to kill her if he did not show up"
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D08"
+ },
+ {
+  "case_id": "20-70397-2022-08-12",
+  "feature": "protected_ground_particular_social_group",
+  "human": {
+   "value": false,
+   "evidence": "\"...membership in a protected group (i.e. the family unit.\" pg. 5",
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The IJ found that Ramirez-Cordova failed to establish a nexus between the harm she fears and her membership in a protected group (i.e., the family unit)."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "The IJ found that Ramirez-Cordova failed to establish a nexus between the harm she fears and her membership in a protected group (i.e., the family unit)."
+  },
+  "nemotron": {
+   "value": true,
+   "evidence": "The IJ found that Ramirez-Cordova failed to establish a nexus between the harm she fears and her membership in a protected group (i.e., the family unit)."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D09"
+ },
+ {
+  "case_id": "22-761-2023-04-20",
+  "feature": "bars_one_year_deadline_missed",
+  "human": {
+   "value": true,
+   "evidence": "Assumed from statement: \"failed to submit a new asylum application as required under 8 C.F.R. § 1003.2(c)(1)\" pg. 3",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "In light of our resolution of these claims, we need not reach the parties’ arguments concerning the one-year bar to asylum."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "In light of our resolution of these claims, we need not reach the parties’ arguments concerning the one-year bar to asylum."
+  },
+  "nemotron": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D10"
+ },
+ {
+  "case_id": "14-70905-2020-01-28",
+  "feature": "nexus_requirement_met",
+  "human": {
+   "value": true,
+   "evidence": "\"Absent evidence of a personal matter, this circumstantial evidence suppots a conclusion that Margosyan (if credible) was targeted based on an imputed political opinion\" pg. 5",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Margosyan’s asylum and withholding of removal claims failed because she failed to show past or future persecution on account of a protected ground."
+  },
+  "nemotron": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D11"
+ },
+ {
+  "case_id": "14-70905-2020-01-28",
+  "feature": "protected_ground_particular_social_group",
+  "human": {
+   "value": true,
+   "evidence": "\" IJ did not properly consider Margosyan's 'association with or relationship to people who are known to hold a particular political opinion in order to raise the inference that the perseuctors have imputed a political view to her\" pg. 4",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "nemotron": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D12"
+ },
+ {
+  "case_id": "18-70505-2020-12-07",
+  "feature": "credibility_finding",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The BIA and IJ's finding that Li's second affidavit was 'inherently unbelievable' is not supported by substantial evidence."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "The BIA and IJ’s finding that Li’s second affidavit was 'inherently unbelievable' is not supported by substantial evidence."
+  },
+  "nemotron": {
+   "value": true,
+   "evidence": "The BIA and IJ's finding that Li's second affidavit was 'inherently unbelievable' is not supported by substantial evidence."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D13"
+ },
+ {
+  "case_id": "24-2787-2025-05-16",
+  "feature": "nexus_requirement_met",
+  "human": {
+   "value": true,
+   "evidence": "After foot dislocation - \"telling Lester \"that [was] what he got for not supporting the Nicaraguan government and the [Nicaraguan Institute of Social Security\" pg. 3 / \"...contradicted by the IJ's factual finding that Nicaraguan parapolice repeatedly targeted Petitioners for three yearrs after they attended a signle protest in April 2018. IJ found that paramilitaries continued to search for Petitioners after they left Nicaragua in 2021.\" pg. 6 - 7",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "We leave the remaining elements of past persecution (that 'the persecution was on account of one or more protected grounds' and that 'the persecution was committed by the government, or by forces that the government was unable or unwilling to control') to be addressed on remand."
+  },
+  "nemotron": {
+   "value": false,
+   "evidence": "We leave the remaining elements of past persecution (that 'the persecution was on account of one or more protected grounds' and that 'the persecution was committed by the government, or by forces that the government was unable or unwilling to control') to be addressed on remand."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D14"
+ },
+ {
+  "case_id": "24-2787-2025-05-16",
+  "feature": "persecutor_nongovernmental_actor",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "paramilitary officers assaulted Lester with a large rock that dislocated his foot"
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "paramilitary officers assaulted Lester with a large rock..."
+  },
+  "nemotron": {
+   "value": true,
+   "evidence": "parapolice and warned that if they 'did not return home immediately and . . . if [they] continued supporting the marches [they] would be imprisoned.'"
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D15"
+ },
+ {
+  "case_id": "24-2787-2025-05-16",
+  "feature": "protected_ground_particular_social_group",
+  "human": {
+   "value": true,
+   "evidence": "\"threatened to harm [Alba's father] and his family...\" pg. 7",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "nemotron": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D16"
+ },
+ {
+  "case_id": "20-71340-2021-05-10",
+  "feature": "past_persecution_physical_violence",
+  "human": {
+   "value": true,
+   "evidence": "\"...attempted abduction Avila Arias suffered did not amount to the extreme and prolonged cruel and inhuman treatment that define torture.\" pg. 2",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "nemotron": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral",
+   "nemotron"
+  ],
+  "id": "D17"
+ }
+]

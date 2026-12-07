@@ -1,0 +1,1226 @@
+[
+ {
+  "case_id": "21-70493-2022-09-14",
+  "feature": "asylum_requested",
+  "human": {
+   "value": true,
+   "evidence": "In August 2016, the Government charged Hernandez as removable based on his 2016 domestic-violence conviction, which was based on acts committed approximately five years after Hernandez became a lawful permanent resident. Hernandez conceded removability and sought cancellation of removal under 8 U.S.C. § 1229b(a) (LPR cancellation) and asylum.",
+   "notes": "Discusses primarily a defense to asylum, disregards the main elements for asylum."
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "Hernandez conceded removability and sought cancellation of removal under 8 U.S.C. § 1229b(a) (LPR cancellation) and asylum."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D01"
+ },
+ {
+  "case_id": "21-70493-2022-09-14",
+  "feature": "withholding_requested",
+  "human": {
+   "value": true,
+   "evidence": "In August 2016, the Government charged Hernandez as removable based on his 2016 domestic-violence conviction, which was based on acts committed approximately five years after Hernandez became a lawful permanent resident. Hernandez conceded removability and sought cancellation of removal under 8 U.S.C. § 1229b(a) (LPR cancellation) and asylum. (Cancellation of removal and withholding of removal may possibly be under different statutes, will follow up)",
+   "notes": "Discusses primarily a defense to asylum, disregards the main elements for asylum."
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D02"
+ },
+ {
+  "case_id": "17-72197-2020-12-21",
+  "feature": "protected_ground_political_opinion",
+  "human": {
+   "value": true,
+   "evidence": "However, the IJ rejected Nguyen’s alleged fear based on his NGUYEN V. BARR 7 Buddhism and political opinions, and she found him ineligible for cancellation of removal.",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D03"
+ },
+ {
+  "case_id": "23-3858-2025-04-23",
+  "feature": "credibility_finding",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The IJ found Oscar to be not credible."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "As discussed in the concurrently filed memorandum disposition, the IJ found Oscar to be not credible."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D04"
+ },
+ {
+  "case_id": "23-3858-2025-04-23",
+  "feature": "past_persecution_death_threats",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The men... threatening to come back 'for real.'"
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D05"
+ },
+ {
+  "case_id": "23-3858-2025-04-23",
+  "feature": "protected_ground_particular_social_group",
+  "human": {
+   "value": true,
+   "evidence": "Oscar reported experiencing anti-Haitian racism in Chile. In 2019, while Oscar was waiting at a bus stop, a person driving by threw a beer bottle at him and called him a racial slur. The bottle hit Oscar and he was splashed with beer, but he was not injured. More generally, Oscar reported that private employers paid Haitians less than non-Haitians for doing the same work, and that general discrimination against Haitians was a feature of everyday life in Chile.",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D06"
+ },
+ {
+  "case_id": "16-72752-2022-04-26",
+  "feature": "CAT_requested",
+  "human": {
+   "value": false,
+   "evidence": "On July 10, 2013, petitioner, now represented by a third attorney, filed a motion to reopen his 1997 removal proceedings so that he could file applications for asylum, withholding of removal, and protection under the Convention Against Torture (CAT).",
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "He filed a motion to reopen his 1997 removal proceedings so that he could file applications for asylum, withholding of removal, and protection under the Convention Against Torture (CAT)."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "On July 10, 2013, petitioner, now represented by a third attorney, filed a motion to reopen his 1997 removal proceedings so that he could file applications for asylum, withholding of removal, and protection under the Convention Against Torture (CAT)."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D07"
+ },
+ {
+  "case_id": "16-72752-2022-04-26",
+  "feature": "asylum_requested",
+  "human": {
+   "value": false,
+   "evidence": "On July 10, 2013, petitioner, now represented by a third attorney, filed a motion to reopen his 1997 removal proceedings so that he could file applications for asylum, withholding of removal, and protection under the Convention Against Torture (CAT).",
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "He argues that if he is returned to Mexico, he will be persecuted on account of his membership in a particular social group, see 8 U.S.C. §§ 1101(a)(42)(A), 1231(b)(3), consisting of “individuals who are associated with the police and law enforcement in Mexico and who are at war with criminal elements there.”"
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "On July 10, 2013, petitioner, now represented by a third attorney, filed a motion to reopen his 1997 removal proceedings so that he could file applications for asylum, withholding of removal, and protection under the Convention Against Torture (CAT)."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D08"
+ },
+ {
+  "case_id": "16-72752-2022-04-26",
+  "feature": "bars_one_year_deadline_missed",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "Although his motion to reopen was untimely by over sixteen years, petitioner claimed that he was entitled to equitable tolling because he had received ineffective assistance of counsel."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "Petitioner’s motion to reopen was untimely by over sixteen years... He argues, however, that two exceptions to the 90-day deadline excuse the delay."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D09"
+ },
+ {
+  "case_id": "16-72752-2022-04-26",
+  "feature": "past_persecution_death_threats",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "Petitioner further alleges that, since his removal proceedings in 1997, there has been “an increase in violence” and “a high level of incompetence and corruption among the law enforcement in Mexico making the state unable or unwilling to help [him].”"
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "Petitioner claims that during these ride-alongs, he witnessed law enforcement operations against cartel members and provided assistance to the police at his brother-in-law’s direction... members of drug cartels threatened and harassed him because he was involved in police activities with his brother-in-law."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D10"
+ },
+ {
+  "case_id": "16-72752-2022-04-26",
+  "feature": "withholding_requested",
+  "human": {
+   "value": false,
+   "evidence": "On July 10, 2013, petitioner, now represented by a third attorney, filed a motion to reopen his 1997 removal proceedings so that he could file applications for asylum, withholding of removal, and protection under the Convention Against Torture (CAT).",
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "He filed a motion to reopen his 1997 removal proceedings so that he could file applications for asylum, withholding of removal, and protection under the Convention Against Torture (CAT)."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "On July 10, 2013, petitioner, now represented by a third attorney, filed a motion to reopen his 1997 removal proceedings so that he could file applications for asylum, withholding of removal, and protection under the Convention Against Torture (CAT)."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D11"
+ },
+ {
+  "case_id": "20-72806-2023-01-12",
+  "feature": "protected_ground_particular_social_group",
+  "human": {
+   "value": true,
+   "evidence": "Singh asserts that he suffered past persecution and has a well-founded fear of future persecution due to his familial association with his brother, who is a member of the Shiromani Akali Dal Party (Mann Party), and his own affiliation with that Party. The Mann Party advocates for the creation of a sovereign state for Sikh people and is opposed by the Congress Party, one of India’s major political parties.",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion"
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D12"
+ },
+ {
+  "case_id": "19-70961-2023-08-15",
+  "feature": "CAT_requested",
+  "human": {
+   "value": true,
+   "evidence": "Applying de novo review, we found that the BIA’s interpretation contradicted the “clear intent” of CAT. Id. at 1194. We did not “review the evidence under the correct standard of acquiescence to determine if substantial evidence supports the BIA’s conclusion” and instead “remand[ed] to the BIA to give [it] the first opportunity to apply the correct standard.”",
+   "notes": "This opinion does not go into detail about the facts of the initial filings because it is an appeal mainly discussing legal standard."
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D13"
+ },
+ {
+  "case_id": "19-70961-2023-08-15",
+  "feature": "asylum_requested",
+  "human": {
+   "value": true,
+   "evidence": "Let’s return to basic principles. Broadly speaking, petitioners assert two types of substantive errors following the denial of asylum and withholding of removal.",
+   "notes": "This opinion does not go into detail about the facts of the initial filings because it is an appeal mainly discussing legal standard."
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D14"
+ },
+ {
+  "case_id": "19-70961-2023-08-15",
+  "feature": "withholding_requested",
+  "human": {
+   "value": true,
+   "evidence": "Let’s return to basic principles. Broadly speaking, petitioners assert two types of substantive errors following the denial of asylum and withholding of removal.",
+   "notes": "This opinion does not go into detail about the facts of the initial filings because it is an appeal mainly discussing legal standard."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The panel denied a petition for panel rehearing and a sua sponte request for rehearing en banc in a case in which the panel... held that the Board of Immigration Appeals legally erred by failing to conduct cumulative-effect review in assessing petitioner’s evidence of past persecution, and remanded for the BIA to reassess the evidence under the correct legal framework."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "mistral"
+  ],
+  "id": "D15"
+ },
+ {
+  "case_id": "15-71553-2021-12-14",
+  "feature": "asylum_requested",
+  "human": {
+   "value": true,
+   "evidence": " Alcaraz conceded inadmissibility, but applied for asylum, withholding of removal, and protection under CAT.",
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "Alcaraz conceded inadmissibility, but applied for asylum, withholding of removal, and protection under CAT."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "mistral"
+  ],
+  "id": "D16"
+ },
+ {
+  "case_id": "23-4420-2026-01-20",
+  "feature": "credibility_finding",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The IJ found Guevara-Serrano’s testimony credible, and she testified that Oscar began to abuse her 'because [she] was going to church . . . [a]nd he said [she] shouldn’t be doing that because that’s of the devil, so he started beating [her]' and 'telling [her] not to go.'"
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "Petitioner credibly testified that she suffered repeated beatings at the hands of her partner, Oscar, who was a gang member."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D17"
+ },
+ {
+  "case_id": "23-4420-2026-01-20",
+  "feature": "nexus_requirement_met",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The IJ’s withholding analysis cited the correct 'a reason' nexus standard for the withholding claim, but the IJ did not properly apply that standard."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "The IJ concluded that Guevara-Serrano’s religion was neither 'one central reason' nor 'a reason' for Oscar’s persecution of her. I interpret the BIA as having incorporated those conclusions into its decision."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D18"
+ },
+ {
+  "case_id": "23-4420-2026-01-20",
+  "feature": "protected_ground_particular_social_group",
+  "human": {
+   "value": true,
+   "evidence": "as well as by the country conditions report documenting uncontrollable violence against women in Honduras, is that an attempt to report would not only have been futile, it would also have been likely to result in further harm to Petitioner.  ",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D19"
+ },
+ {
+  "case_id": "24-631-2025-08-27",
+  "feature": "nexus_requirement_met",
+  "human": {
+   "value": true,
+   "evidence": " Upon his return to the United States, he was detained for six months before being granted asylum.",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "The IJ found that Ibarra-Perez had suffered past persecution in Cuba on account of his political opinion and granted him withholding of removal to Cuba."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D20"
+ },
+ {
+  "case_id": "24-631-2025-08-27",
+  "feature": "past_persecution_death_threats",
+  "human": {
+   "value": true,
+   "evidence": "Another man opened his jacket and showed a gun.  The men forced Ibarra-Perez into their truck.  One of the men showed Ibarra-Perez photographs taken the day before, including a photograph of him getting the money his daughter had wired to him.  The men told Ibarra-Perez that he had two options— to work for them as a drug mule or to pay them $500 per month. ",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D21"
+ },
+ {
+  "case_id": "24-631-2025-08-27",
+  "feature": "persecutor_nongovernmental_actor",
+  "human": {
+   "value": true,
+   "evidence": "Another man opened his jacket and showed a gun.  The men forced Ibarra-Perez into their truck.  One of the men showed Ibarra-Perez photographs taken the day before, including a photograph of him getting the money his daughter had wired to him.  The men told Ibarra-Perez that he had two options— to work for them as a drug mule or to pay them $500 per month. ",
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "Ibarra-Perez was \"extorted by Mexican police officers and other authorities on multiple occasions, and forced to pay officers money in order to avoid detention and deportation to Cuba.\""
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "mistral"
+  ],
+  "id": "D22"
+ },
+ {
+  "case_id": "19-16487-2020-07-06",
+  "feature": "asylum_requested",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This opinion does not discuss an individuals claim. It is a case where the petitioner is a legal aid challenging the enactment of a rule regarding applying for asylum in the country a refugee travels through."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The Rule creates a bar to asylum, in addition to the asylum bars that already exist in § 1158."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D23"
+ },
+ {
+  "case_id": "19-16487-2020-07-06",
+  "feature": "protected_ground_particular_social_group",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This opinion does not discuss an individuals claim. It is a case where the petitioner is a legal aid challenging the enactment of a rule regarding applying for asylum in the country a refugee travels through."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The 1951 Convention and the 1967 Protocol defined a 'refugee' as someone who is 'unable' or 'unwilling' to return to his or her country of origin due to a 'well-founded fear of being persecuted for reasons of race, religion, nationality, membership of a particular social group or political opinion.'"
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D24"
+ },
+ {
+  "case_id": "19-16487-2020-07-06",
+  "feature": "protected_ground_political_opinion",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This opinion does not discuss an individuals claim. It is a case where the petitioner is a legal aid challenging the enactment of a rule regarding applying for asylum in the country a refugee travels through."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The 1951 Convention and the 1967 Protocol defined a 'refugee' as someone who is 'unable' or 'unwilling' to return to his or her country of origin due to a 'well-founded fear of being persecuted for reasons of race, religion, nationality, membership of a particular social group or political opinion.'"
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D25"
+ },
+ {
+  "case_id": "18-17274-2021-03-24",
+  "feature": "CAT_requested",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This opinion does not discuss an individuals claim. It is a case where the petitioner is challenging enactment of a rule"
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The Organizations sought protection under the Convention Against Torture under 8 C.F.R. §§ 1208.16-1208.18."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D26"
+ },
+ {
+  "case_id": "18-17274-2021-03-24",
+  "feature": "asylum_requested",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This opinion does not discuss an individuals claim. It is a case where the petitioner is challenging enactment of a rule"
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The Organizations contend we must affirm the preliminary injunction because the published motions panel order denying a stay of the injunction pending appeal controls our decision on the merits of the preliminary injunction appeal."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D27"
+ },
+ {
+  "case_id": "18-17274-2021-03-24",
+  "feature": "credibility_finding",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This opinion does not discuss an individuals claim. It is a case where the petitioner is challenging enactment of a rule"
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The IJ or BIA made an explicit credibility finding about the petitioner."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D28"
+ },
+ {
+  "case_id": "18-17274-2021-03-24",
+  "feature": "nexus_requirement_met",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This opinion does not discuss an individuals claim. It is a case where the petitioner is challenging enactment of a rule"
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The IJ or BIA found that the petitioner established the required nexus: that a protected ground was, or would be, 'at least one central reason' for the persecution, as required by INA § 208(b)(1)(B)(i)."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D29"
+ },
+ {
+  "case_id": "18-17274-2021-03-24",
+  "feature": "persecutor_nongovernmental_actor",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This opinion does not discuss an individuals claim. It is a case where the petitioner is challenging enactment of a rule"
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The text indicates that past persecution was, or was feared to be, carried out by a non-government actor."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D30"
+ },
+ {
+  "case_id": "18-17274-2021-03-24",
+  "feature": "protected_ground_particular_social_group",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This opinion does not discuss an individuals claim. It is a case where the petitioner is challenging enactment of a rule"
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The claim is based at least in part on membership in a particular social group, or PSG."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D31"
+ },
+ {
+  "case_id": "18-17274-2021-03-24",
+  "feature": "protected_ground_political_opinion",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This opinion does not discuss an individuals claim. It is a case where the petitioner is challenging enactment of a rule"
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The claim is based at least in part on actual or imputed political opinion."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D32"
+ },
+ {
+  "case_id": "18-17274-2021-03-24",
+  "feature": "withholding_requested",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This opinion does not discuss an individuals claim. It is a case where the petitioner is challenging enactment of a rule"
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The Organizations sought withholding of removal under INA § 241(b)(3)."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D33"
+ },
+ {
+  "case_id": "20-70127-2021-08-25",
+  "feature": "CAT_requested",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "In this opinion, petitioner's did not pass initial screening to apply for any claims."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "He testified that when he sought police assistance after his kidnapping, the police knew who his kidnappers were but refused to help and laughed instead."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "The panel observed that in Alvarado-Herrera v. Garland, 993 F.3d 1187 (9th Cir. 2021), '[a] non-citizen may be entitled to apply for withholding of removal or protection under the Convention Against Torture [(“CAT”)].'"
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D34"
+ },
+ {
+  "case_id": "20-70127-2021-08-25",
+  "feature": "credibility_finding",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "In this opinion, petitioner's did not pass initial screening to apply for any claims."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The asylum officer found Gonzalez credible, but determined that he could not establish persecution or torture because he had not been targeted on account of any protected ground and was harmed only by criminals."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "The asylum officer found Orozco-Lopez credible but determined that he had not established a reasonable fear of persecution."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D35"
+ },
+ {
+  "case_id": "20-70127-2021-08-25",
+  "feature": "withholding_requested",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "In this opinion, petitioner's did not pass initial screening to apply for any claims."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "On April 29, 2020, the asylum officer notified Gonzalez of his determination that Gonzalez did not have a reasonable fear of persecution or torture.  That same day, Gonzalez requested review by an IJ, the Notice of Referral to Immigration Judge was issued, and a list of free legal service providers was given to him."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "The panel observed that in Alvarado-Herrera v. Garland, 993 F.3d 1187 (9th Cir. 2021), '[a] non-citizen may be entitled to apply for withholding of removal or protection under the Convention Against Torture [(“CAT”)].'"
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D36"
+ },
+ {
+  "case_id": "18-17274-2020-02-28",
+  "feature": "CAT_requested",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This case gives opinion on statute and not an individual's case or application."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The Rule will likely result in some migrants being wrongfully denied refugee status in this country.  For migrants affected by the Rule, withholding of removal and CAT protection are the only forms of relief available."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D37"
+ },
+ {
+  "case_id": "18-17274-2020-02-28",
+  "feature": "asylum_requested",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This case gives opinion on statute and not an individual's case or application."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The Organizations argued that the Rule was likely unlawful because it was issued without public notice and comment or complying with the thirty-day grace period required by the Administrative Procedure Act (\"APA\"), see 5 U.S.C. § 553(b)-(d)."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D38"
+ },
+ {
+  "case_id": "18-17274-2020-02-28",
+  "feature": "protected_ground_particular_social_group",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This case gives opinion on statute and not an individual's case or application."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "Refugees are all individuals who—because of a \"well-founded fear of being persecuted for reasons of race, religion, nationality, membership in a particular social group or political opinion\"—are \"unable,\" or, because of such fear, \"unwilling to return\" to their home countries."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D39"
+ },
+ {
+  "case_id": "18-17274-2020-02-28",
+  "feature": "protected_ground_political_opinion",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This case gives opinion on statute and not an individual's case or application."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "Refugees are all individuals who—because of a \"well-founded fear of being persecuted for reasons of race, religion, nationality, membership in a particular social group or political opinion\"—are \"unable,\" or, because of such fear, \"unwilling to return\" to their home countries."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D40"
+ },
+ {
+  "case_id": "18-17274-2020-02-28",
+  "feature": "withholding_requested",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This case gives opinion on statute and not an individual's case or application."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The Organizations also argued that the Rule conflicts with the plain text of the INA and is arbitrary and capricious because it constitutes a severe departure from the Board of Immigration Appeals's and the Ninth Circuit's interpretation of asylum practices in the United States."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D41"
+ },
+ {
+  "case_id": "20-70397-2022-08-12",
+  "feature": "protected_ground_particular_social_group",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The IJ found that Ramirez-Cordova failed to establish a nexus between the harm she fears and her membership in a protected group (i.e., the family unit)."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "The IJ found that Ramirez-Cordova failed to establish a nexus between the harm she fears and her membership in a protected group (i.e., the family unit)."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D42"
+ },
+ {
+  "case_id": "24-5221-2026-05-04",
+  "feature": "past_persecution_physical_violence",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "Otuya’s testimony regarding an attack on his family in Lagos."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D43"
+ },
+ {
+  "case_id": "22-761-2023-04-20",
+  "feature": "asylum_requested",
+  "human": {
+   "value": false,
+   "evidence": "He moved for reopening to apply for cancellation of removal, asylum, and withholding of removal.  We have jurisdiction under 8 U.S.C. § 1252, and we deny the petition.  ",
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The BIA also denied Santiago Grande’s motion to reopen to apply for asylum and withholding of removal based on his membership in the proposed particular social group of “deportees from the United States during the Covid-19 Pandemic.”"
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "He moved for reopening to apply for cancellation of removal, asylum, and withholding of removal."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D44"
+ },
+ {
+  "case_id": "22-761-2023-04-20",
+  "feature": "withholding_requested",
+  "human": {
+   "value": false,
+   "evidence": "He moved for reopening to apply for cancellation of removal, asylum, and withholding of removal.  We have jurisdiction under 8 U.S.C. § 1252, and we deny the petition.  ",
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The BIA also denied Santiago Grande’s motion to reopen to apply for asylum and withholding of removal based on his membership in the proposed particular social group of “deportees from the United States during the Covid-19 Pandemic.”"
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "He moved for reopening to apply for cancellation of removal, asylum, and withholding of removal."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D45"
+ },
+ {
+  "case_id": "14-70905-2020-01-28",
+  "feature": "past_persecution_death_threats",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "Armenian authorities targeted Margosyan on multiple occasions based on her association with her husband by threatening her, intervening in her employment, raping her, and arresting her."
+  },
+  "disagreeing_models": [
+   "mistral"
+  ],
+  "id": "D46"
+ },
+ {
+  "case_id": "14-70905-2020-01-28",
+  "feature": "past_persecution_physical_violence",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "raping her"
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "Armenian authorities targeted Margosyan on multiple occasions based on her association with her husband by threatening her, intervening in her employment, raping her, and arresting her."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D47"
+ },
+ {
+  "case_id": "22-629-2024-02-20",
+  "feature": "persecutor_nongovernmental_actor",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "Estrada-Hernandez presented testimony that he was assaulted in Mexico when he was eleven years old because he was gay,"
+  },
+  "disagreeing_models": [
+   "mistral"
+  ],
+  "id": "D48"
+ },
+ {
+  "case_id": "17-71346-2020-06-17",
+  "feature": "past_persecution_physical_violence",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "the gang’s threatening notes and phone calls and the eventual murder of his uncle were directed at Cruz-Ramirez’s family"
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D49"
+ },
+ {
+  "case_id": "18-70505-2020-12-07",
+  "feature": "credibility_finding",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "This case is about ineffective counsel."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The BIA and IJ's finding that Li's second affidavit was 'inherently unbelievable' is not supported by substantial evidence."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "The BIA and IJ’s finding that Li’s second affidavit was 'inherently unbelievable' is not supported by substantial evidence."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D50"
+ },
+ {
+  "case_id": "18-70084-2020-07-17",
+  "feature": "nexus_requirement_met",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The evidence compels the conclusion that petitioner would more likely than not face severe pain and suffering if returned."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D51"
+ },
+ {
+  "case_id": "18-70084-2020-07-17",
+  "feature": "past_persecution_physical_violence",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "As many as seven members of his family in Honduras have suffered gang attacks, including rape, brutal beatings and shootings."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "As many as seven members of his family in Honduras have suffered gang attacks, including rape, brutal beatings and shootings."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D52"
+ },
+ {
+  "case_id": "18-70084-2020-07-17",
+  "feature": "protected_ground_particular_social_group",
+  "human": {
+   "value": true,
+   "evidence": "Because of his family membership, he would be a target for gangs. As many as seven members of his family in Honduras have suffered gang attacks, including rape, brutal beatings and shootings. As a result of his own prison gang membership petitioner bears tattoos that would make him a target not only for gangs but also for police and death squads in Honduras.",
+   "notes": null
+  },
+  "llama": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "Because of his family membership, he would be a target for gangs."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D53"
+ },
+ {
+  "case_id": "24-2787-2025-05-16",
+  "feature": "credibility_finding",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The IJ found the testimony and declarations of Petitioners to be credible and gave the evidence full weight"
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "The IJ found the testimony and declarations of Petitioners to be credible and gave the evidence full weight."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D54"
+ },
+ {
+  "case_id": "24-2787-2025-05-16",
+  "feature": "persecutor_nongovernmental_actor",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "paramilitary officers assaulted Lester with a large rock that dislocated his foot"
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "paramilitary officers assaulted Lester with a large rock..."
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D55"
+ },
+ {
+  "case_id": "20-71340-2021-05-10",
+  "feature": "credibility_finding",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": null
+  },
+  "llama": {
+   "value": true,
+   "evidence": "The IJ found him entirely dishonest because \"the nature of [Avila-Arias's] testimony impact[ed] his credibility to such an extent that the court [found] that his entire testimony [was] incredible.\""
+  },
+  "mistral": {
+   "value": true,
+   "evidence": "the IJ found him entirely dishonest because 'the nature of [Avila-Arias’s] testimony impact[ed] his credibility to such an extent that the court [found] that his entire testimony [was] incredible.'"
+  },
+  "disagreeing_models": [
+   "llama",
+   "mistral"
+  ],
+  "id": "D56"
+ },
+ {
+  "case_id": "19-71833-2021-03-23",
+  "feature": "bars_one_year_deadline_missed",
+  "human": {
+   "value": false,
+   "evidence": null,
+   "notes": "Does not indicate which relief was sought, speaks on reconsideration of a decision for removal only."
+  },
+  "llama": {
+   "value": true,
+   "evidence": "See Singh v. Lynch, 835 F.3d 880, 882 (9th Cir. 2016) (\"A petition for review must be filed not later than 30 days after the date of the final order of removal.\nThe BIA did not abuse its discretion in denying petitioners’ motion to reconsider, where they did not allege factual or legal error in the underlying BIA decision denying their application for relief from removal."
+  },
+  "mistral": {
+   "value": false,
+   "evidence": "Not mentioned in the opinion."
+  },
+  "disagreeing_models": [
+   "llama"
+  ],
+  "id": "D57"
+ }
+]
