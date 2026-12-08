@@ -17,6 +17,7 @@ checked too, so a run where every case errored is reported as a failure (❌)
 and a run with some errors as partial (⚠️), even if the job itself exited 0.
 """
 
+import html
 import os
 import re
 import sys
@@ -56,6 +57,24 @@ def parse_summary(text: str) -> tuple[str, list[str]]:
     return summary, links
 
 
+LABEL = re.compile(r"^([A-Z][A-Za-z -]{0,30}:)(\s)")
+
+
+def summary_html(summary: str) -> str:
+    """Summary text as phone-friendly HTML: normal font, wrapped paragraphs.
+
+    Blank lines separate paragraphs; a short leading "Label:" is bolded.
+    (It used to go in a <pre> block, which wraps badly on a phone.)
+    """
+    paras = []
+    for block in re.split(r"\n\s*\n", summary.strip()):
+        lines = [LABEL.sub(r"<b>\1</b>\2", html.escape(l.strip(), quote=False))
+                 for l in block.splitlines() if l.strip()]
+        if lines:
+            paras.append("<p style='margin:0 0 12px'>" + "<br>".join(lines) + "</p>")
+    return "".join(paras)
+
+
 def main() -> None:
     try:
         from pipeline.email_send import send_email
@@ -84,11 +103,13 @@ def main() -> None:
     send_email(
         subject=f"{icon} {job_type} {subject_label} — {status}",
         html=(
+            "<div style='font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;"
+            "font-size:15px;line-height:1.45'>"
             f"<h3>{icon} {status}</h3>"
-            f"<pre>{summary}</pre>"
+            f"{summary_html(summary)}"
             f"<h4>{os.environ.get('LINKS_HEADING', 'Asylum cases')} ({len(asylum_links)}):</h4>"
             f"{links_html}"
-            f"<p><a href='{run_url}'>View logs</a></p>"
+            f"<p><a href='{run_url}'>View logs</a></p></div>"
         ),
         text=f"{job_type} {subject_label} — {status}\n\n{summary}\n\n{run_url}",
     )

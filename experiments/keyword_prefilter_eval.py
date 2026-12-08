@@ -260,34 +260,49 @@ def main():
 
     prod_missed = [r for r in ok_pos if not r[PRODUCTION]]
     if args.email_summary:
+        n_neg_skip = sum(1 for r in ok_neg if not r[PRODUCTION])
+        verdict = []
+        if prod_missed:
+            verdict += [f"ACTION NEEDED ({len(prod_missed)} recall misses): labeled asylum-related but "
+                        "contain no pre-filter keyword. If the label is wrong, fix it with the "
+                        "'Fix — mark opinions not asylum-related' workflow; if it is right, the "
+                        "keyword list (pipeline/keyword_prefilter.py) needs a new term.", ""]
+        if audit_found:
+            verdict += [f"ACTION NEEDED ({len(audit_found)} audit finds): these are labeled not "
+                        "asylum-related and contain no pre-filter keyword, but the model says they "
+                        "are asylum-related. If the model is right, the label must be changed to "
+                        "asylum-related and the keyword list needs a new term; if the model is "
+                        "wrong, nothing to do.", ""]
+        if audit_broken:
+            verdict += ["CHECK THE AUDIT: it did not run properly (see Audit below and audit.csv), "
+                        "so this run does not confirm the pre-filter is safe. Re-run the workflow "
+                        "by hand once the cause is fixed.", ""]
+        if not verdict:
+            verdict = ["No action needed: the pre-filter is still safe to use.", ""]
+        if can_audit:
+            audit = [f"Audit: the model re-checked {n_skip} opinions the pre-filter skipped "
+                     f"(of {len(prefilter_skips)})"
+                     + (f" plus {n_fb} would-be skips" if n_fb else "") + ".",
+                     f"Found asylum-related: {len(audit_found)}",
+                     f"Self-check: {len(ctl) - len(ctl_missed)} of {len(ctl)} known asylum "
+                     "cases recognized",
+                     f"Could not check: {len(audit_errors)}",
+                     f"Model: {os.environ['MODEL']}"]
+        else:
+            audit = [audit_line.replace("**", "").replace("`", "")]
         email = [
             f"Processed: {len(ok_pos) + len(ok_neg) + len(audited)}  "
             f"Errors: {len(audit_errors) + len(ctl_missed) + int(audit_broken)}",
             "",
-            f"Recall check: the pre-filter in use ({PRODUCTION}) matched "
-            f"{len(ok_pos) - len(prod_missed)} of {len(ok_pos)} opinions classified asylum-related.",
-            f"Skip rate: it would skip {sum(1 for r in ok_neg if not r[PRODUCTION]) / max(len(ok_neg), 1):.1%} "
-            f"of {len(ok_neg)} sampled non-asylum opinions.",
-            f"Audit: {audit_line.replace('**', '').replace('`', '')}",
+            *verdict,
+            f"Recall: {len(ok_pos) - len(prod_missed)} of {len(ok_pos)} asylum-related "
+            f"opinions match the pre-filter ({PRODUCTION})",
+            f"Skip rate: {n_neg_skip / max(len(ok_neg), 1):.1%} of {len(ok_neg)} sampled "
+            "non-asylum opinions would be skipped",
+            "",
+            *audit,
             "",
         ]
-        if prod_missed:
-            email += [f"ACTION NEEDED ({len(prod_missed)} recall misses): labeled asylum-related but "
-                      "contain no pre-filter keyword. If the label is wrong, fix it with the "
-                      "'Fix — mark opinions not asylum-related' workflow; if it is right, the "
-                      "keyword list (pipeline/keyword_prefilter.py) needs a new term.", ""]
-        if audit_found:
-            email += [f"ACTION NEEDED ({len(audit_found)} audit finds): these are labeled not "
-                      "asylum-related and contain no pre-filter keyword, but the model says they "
-                      "are asylum-related. If the model is right, the label must be changed to "
-                      "asylum-related and the keyword list needs a new term; if the model is "
-                      "wrong, nothing to do.", ""]
-        if audit_broken:
-            email += ["CHECK THE AUDIT: it did not run properly (see the Audit line above and "
-                      "audit.csv), so this run does not confirm the pre-filter is safe. Re-run "
-                      "the workflow by hand once the cause is fixed.", ""]
-        if not (prod_missed or audit_found or audit_broken):
-            email += ["No action needed: the pre-filter is still safe to use.", ""]
         email += ["Full results: experiments/results/keyword_prefilter/summary.md", ""]
         email += [r["link"] for r in prod_missed + audit_found]
         Path(args.email_summary).write_text("\n".join(email) + "\n")
