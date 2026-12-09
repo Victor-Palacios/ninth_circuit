@@ -280,7 +280,7 @@ def main():
         if not verdict:
             verdict = ["No action needed: the pre-filter is still safe to use.", ""]
         if can_audit:
-            audit = [f"Audit: the model re-checked {n_skip} opinions the pre-filter skipped "
+            audit_lines = [f"Audit: the model re-checked {n_skip} opinions the pre-filter skipped "
                      f"(of {len(prefilter_skips)})"
                      + (f" plus {n_fb} would-be skips" if n_fb else "") + ".",
                      f"Found asylum-related: {len(audit_found)}",
@@ -289,7 +289,7 @@ def main():
                      f"Could not check: {len(audit_errors)}",
                      f"Model: {os.environ['MODEL']}"]
         else:
-            audit = [audit_line.replace("**", "").replace("`", "")]
+            audit_lines = [audit_line.replace("**", "").replace("`", "")]
         email = [
             f"Processed: {len(ok_pos) + len(ok_neg) + len(audited)}  "
             f"Errors: {len(audit_errors) + len(ctl_missed) + int(audit_broken)}",
@@ -300,7 +300,7 @@ def main():
             f"Skip rate: {n_neg_skip / max(len(ok_neg), 1):.1%} of {len(ok_neg)} sampled "
             "non-asylum opinions would be skipped",
             "",
-            *audit,
+            *audit_lines,
             "",
         ]
         email += ["Full results: experiments/results/keyword_prefilter/summary.md", ""]

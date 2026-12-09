@@ -207,6 +207,26 @@ def send_text_to_provider(text: str, prompt: str) -> dict:
     return json.loads(_strip_reasoning_and_fences(raw))
 
 
+JSON_ATTEMPTS = 3
+
+
+def with_json_retries(ask, attempts: int = JSON_ATTEMPTS) -> dict:
+    """Call ask() again when the model's reply is not valid JSON.
+
+    A long reply can break on one stray character (e.g. an unescaped quotation
+    mark inside an evidence quote), and the same opinion usually parses on a
+    second try. The broken spot is printed so a repeat failure can be diagnosed.
+    """
+    for attempt in range(1, attempts + 1):
+        try:
+            return ask()
+        except json.JSONDecodeError as e:
+            near = e.doc[max(e.pos - 80, 0):e.pos + 40].replace("\n", " ")
+            print(f"  bad JSON on attempt {attempt}/{attempts}: {e} | near: ...{near}...")
+            if attempt == attempts:
+                raise
+
+
 def fetch_pending_rows(supabase, limit: int | None = None,
                        date_from: str | None = None,
                        date_to: str | None = None,
@@ -314,13 +334,16 @@ def run(limit: int | None = None, provider: str = "gemini",
                 doc.close()
                 char_count = len(text)
 
-                if provider == "cloudflare":
-                    fields = send_text_to_cloudflare(text, EXTRACTION_PROMPT)
-                elif provider == "openai":
-                    fields = send_text_to_provider(text, EXTRACTION_PROMPT)
-                else:
+                def ask_model() -> dict:
+                    if provider == "cloudflare":
+                        return send_text_to_cloudflare(text, EXTRACTION_PROMPT)
+                    if provider == "openai":
+                        return send_text_to_provider(text, EXTRACTION_PROMPT)
                     from lib.gemini_client import send_pdf_to_gemini
-                    fields = send_pdf_to_gemini(link, EXTRACTION_PROMPT, pdf_bytes=pdf_bytes, model=model_label)
+                    return send_pdf_to_gemini(link, EXTRACTION_PROMPT, pdf_bytes=pdf_bytes,
+                                              model=model_label)
+
+                fields = with_json_retries(ask_model)
 
                 # Normalize "NULL"/"null" strings to real None for enum columns
                 if isinstance(fields.get("past_persecution_violence_by"), str) and \
