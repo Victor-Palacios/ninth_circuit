@@ -24,6 +24,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lib.supabase_client import get_client
+from pipeline.dedupe_opinions import known_duplicate_links
 
 
 # ── Constants ────────────────────────────────────────────────────────────────
@@ -370,6 +371,14 @@ def fetch_today(scrape_html: bool = True) -> int:
         seen[e["link"]] = e
     all_entries = list(seen.values())
     print(f"RSS: {len(all_entries)} opinions fetched")
+
+    # Second copies of one opinion (see dedupe_opinions.py) stay merged.
+    merged = known_duplicate_links()
+    if merged:
+        before = len(all_entries)
+        all_entries = [e for e in all_entries if clean_link(e["link"]) not in merged]
+        if before - len(all_entries):
+            print(f"Skipped {before - len(all_entries)} links already merged into another opinion")
 
     # Optionally scrape HTML for additional metadata
     if scrape_html:
