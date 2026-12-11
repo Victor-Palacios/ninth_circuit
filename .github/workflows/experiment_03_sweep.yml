@@ -1,0 +1,89 @@
+name: Experiment 3 — all-fields vs per-field sweep + analysis
+
+# Runs Publications/experiment_03/run_sweep.py (2 models x 30 cases x 2 modes x 3 runs
+# = 2,160 calls), analyzes the results against the human gold standard, and commits
+# them back to the branch.
+#
+# run_sweep.py checkpoints after every call and resumes from the committed
+# predictions.csv, so an interrupted or rate-limited run is safe to re-dispatch.
+# The sweep step has its own timeout below the job timeout so partial results are
+# always analyzed and committed. Expect 2-3 dispatches for the full sweep.
+#
+# workflow_dispatch only works for workflows present on the default branch, so this
+# file must reach main first. After that, run against this branch's code with:
+#   gh workflow run experiment_03_sweep.yml --ref experiment-03-per-field-vs-all-fields
+# Results are committed back to the dispatched ref.
+#
+# Requires the NVIDIA_API_KEY repository secret.
+
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Space-separated run numbers to execute"
+        default: "1 2 3"
+      cases:
+        description: "Only the first N cases (blank = all 30; use 1 for a smoke test)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: experiment-03-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          pip install \
+            pandas==2.3.3 \
+            pymupdf==1.27.2 \
+            openai==2.28.0 \
+            requests==2.32.5 \
+            pydantic==2.12.5
+
+      - name: Run sweep
+        timeout-minutes: 320
+        env:
+          PYTHONUNBUFFERED: "1"
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          RUNS: ${{ inputs.runs }}
+          CASES: ${{ inputs.cases }}
+        run: |
+          args=(--runs $RUNS)
+          if [ -n "$CASES" ]; then args+=(--cases "$CASES"); fi
+          python -u Publications/experiment_03/run_sweep.py "${args[@]}"
+
+      - name: Analyze
+        if: always()
+        env:
+          PYTHONUNBUFFERED: "1"
+          GITHUB_SHA: ${{ github.sha }}
+        run: python -u Publications/experiment_03/analyze.py --evidence --github-summary
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Publications/experiment_03/results/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Experiment 3 sweep + analysis [skip ci]"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

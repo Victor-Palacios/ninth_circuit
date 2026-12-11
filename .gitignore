@@ -37,3 +37,7 @@ archive/
 .vscode/
 .idea/
 .claude/
+
+# Experiment 3 — cached PDF text for the evidence check (regenerable)
+Publications/experiment_03/.pdf_cache/
+Publications/experiment_03/results/sweep.log
