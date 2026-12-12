@@ -15,3 +15,5 @@ date,weekday,stage,processed,errors,stop_reason,requests,prompt_tokens,completio
 2026-12-10,Thu,extract,0,0,backlog_empty,0,0,0,0.1,,nemotron-3-ultra-550b-a55b
 2026-12-11,Fri,classify,0,0,backlog_empty,0,0,0,0.0,,nemotron-3-ultra-550b-a55b
 2026-12-11,Fri,extract,0,0,backlog_empty,0,0,0,0.1,,nemotron-3-ultra-550b-a55b
+2026-12-12,Sat,classify,0,0,backlog_empty,0,0,0,0.0,,nemotron-3-ultra-550b-a55b
+2026-12-12,Sat,extract,0,0,backlog_empty,0,0,0,0.1,,nemotron-3-ultra-550b-a55b
