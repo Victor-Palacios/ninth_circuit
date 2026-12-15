@@ -176,10 +176,12 @@ def send_text_to_cloudflare(text: str, prompt: str) -> dict:
     return json.loads(_strip_reasoning_and_fences(raw))
 
 
-def send_text_to_provider(text: str, prompt: str) -> dict:
+def send_text_to_provider(text: str, prompt: str, json_mode: bool = False) -> dict:
     """Send extracted PDF text to an OpenAI-compatible provider.
 
     Reads PROVIDER_API_KEY, PROVIDER_BASE_URL, and MODEL from env vars.
+    json_mode asks the provider to constrain the reply to valid JSON
+    (response_format json_object); used only when retrying a malformed reply.
     Returns the parsed JSON response as a dict.
     """
     from openai import OpenAI
@@ -200,6 +202,7 @@ def send_text_to_provider(text: str, prompt: str) -> dict:
             {"role": "user", "content": f"{prompt}\n\nOpinion text:\n{text}"}
         ],
         temperature=0,
+        **({"response_format": {"type": "json_object"}} if json_mode else {}),
     )
     record_usage(response)
 
@@ -211,20 +214,24 @@ JSON_ATTEMPTS = 3
 
 
 def with_json_retries(ask, attempts: int = JSON_ATTEMPTS) -> dict:
-    """Call ask() again when the model's reply is not valid JSON.
+    """Call ask(json_mode) again when the model's reply is not valid JSON.
 
-    A long reply can break on one stray character (e.g. an unescaped quotation
-    mark inside an evidence quote), and the same opinion usually parses on a
-    second try. The broken spot is printed so a repeat failure can be diagnosed.
+    A long reply can break on one stray character. Nemotron in particular
+    sometimes writes an evidence field as two quotes joined by "and"
+    ("a" and "b"), and can repeat that on every plain retry (26-139, Dec 2026).
+    So the first attempt is a plain request, as for every extraction so far,
+    and retries ask for JSON mode, which constrains the reply to valid JSON.
+    The broken spot is printed so a repeat failure can be diagnosed.
     """
     for attempt in range(1, attempts + 1):
         try:
-            return ask()
+            return ask(attempt > 1)
         except json.JSONDecodeError as e:
             near = e.doc[max(e.pos - 80, 0):e.pos + 40].replace("\n", " ")
             print(f"  bad JSON on attempt {attempt}/{attempts}: {e} | near: ...{near}...")
             if attempt == attempts:
                 raise
+            print("  retrying in JSON mode")
 
 
 def fetch_pending_rows(supabase, limit: int | None = None,
@@ -334,11 +341,11 @@ def run(limit: int | None = None, provider: str = "gemini",
                 doc.close()
                 char_count = len(text)
 
-                def ask_model() -> dict:
+                def ask_model(json_mode: bool) -> dict:
                     if provider == "cloudflare":
                         return send_text_to_cloudflare(text, EXTRACTION_PROMPT)
                     if provider == "openai":
-                        return send_text_to_provider(text, EXTRACTION_PROMPT)
+                        return send_text_to_provider(text, EXTRACTION_PROMPT, json_mode)
                     from lib.gemini_client import send_pdf_to_gemini
                     return send_pdf_to_gemini(link, EXTRACTION_PROMPT, pdf_bytes=pdf_bytes,
                                               model=model_label)

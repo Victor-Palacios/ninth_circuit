@@ -7,21 +7,28 @@ import pytest
 extract = pytest.importorskip("pipeline.extract")
 
 
-def test_retries_until_valid_json():
-    replies = iter(['{"a": "said "no""}', '{"a": 1}'])
-    assert extract.with_json_retries(lambda: json.loads(next(replies))) == {"a": 1}
+def test_retries_until_valid_json_and_retries_use_json_mode():
+    replies = iter(['{"a": "x" and "y"}', '{"a": 1}'])
+    modes = []
+
+    def ask(json_mode):
+        modes.append(json_mode)
+        return json.loads(next(replies))
+
+    assert extract.with_json_retries(ask) == {"a": 1}
+    assert modes == [False, True]
 
 
 def test_gives_up_after_the_last_attempt(capsys):
     calls = []
 
-    def bad():
-        calls.append(1)
+    def bad(json_mode):
+        calls.append(json_mode)
         return json.loads('{"a": "said "no""}')
 
     with pytest.raises(json.JSONDecodeError):
         extract.with_json_retries(bad, attempts=3)
-    assert len(calls) == 3
+    assert calls == [False, True, True]
     assert "near:" in capsys.readouterr().out
 
 
