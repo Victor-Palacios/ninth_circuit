@@ -834,6 +834,7 @@ https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/03/12/19-17500.pdf,SONIA B
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/01/19/20-35166.pdf,ROBERT BARRY V. WA STATE DEPT. OF CORRECTIONS,2021-01-19,Unpublished,openrouter/hunter-alpha,12676,,,,,
 https://cdn.ca9.uscourts.gov/datastore/opinions/2023/03/30/19-72903.pdf,MCKENZY ALFRED V. MERRICK GARLAND,2023-03-30,Published,arcee-ai/trinity-large-preview:free,184794,,,,,1208.;1252;agency no. a215;bia;board of immigration;deport;dhs;homeland security;ij;immigration;immigration judge;ins;removable;removal proceeding
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2022/02/18/20-17141.pdf,"CHAD BARNES V. KRIS HENRY, INC.",2022-02-18,Unpublished,llama-3.3-70b-instruct,6097,,,,,
+https://cdn.ca9.uscourts.gov/datastore/memoranda/2026/12/10/25-7948.pdf,BERSALONA V. BLANCHE,2026-12-10,Unpublished,nemotron-3-ultra-550b-a55b,4918,,,,,1252;agency no. a042;bia;board of immigration;ij;immigration;immigration judge
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2023/07/05/22-55775.pdf,"CARLOS REYES V. M. ALONZO, ET AL",2023-07-05,Unpublished,arcee-ai/trinity-large-preview:free,2556,,,,,
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2020/06/15/19-16105.pdf,DAVID RICE V. ANDREW SAUL,2020-06-15,Unpublished,gemini-2.5-pro,6896,,,,,
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2020/01/06/18-16896.pdf,MIKKEL JORDAHL V. MARK BRNOVICH,2020-01-06,Unpublished,gemini-2.5-pro,4621,,,,,
@@ -1490,6 +1491,7 @@ https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/07/01/19-71735.pdf,PEDRO R
 https://cdn.ca9.uscourts.gov/datastore/opinions/2022/02/14/19-17158.pdf,MARK ROGERS V. JAMES DZURENDA,2022-02-14,Published,llama-3.3-70b-instruct,185862,,,asylum;persecut;torture,asylum;persecut;torture,asylum;immigration;persecut;torture
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2023/01/27/22-35006.pdf,"NOAH SCHRODER V. JAY CHRISTENSEN, ET AL",2023-01-27,Unpublished,arcee-ai/trinity-large-preview:free,3447,,,,,
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2023/07/25/22-15511.pdf,"SHAWN GOFF V. DAVID SHINN, ET AL",2023-07-25,Unpublished,arcee-ai/trinity-large-preview:free,2792,,,,,
+https://cdn.ca9.uscourts.gov/datastore/memoranda/2026/12/09/25-7446.pdf,USA V. FAIN,2026-12-09,Unpublished,nemotron-3-ultra-550b-a55b,3569,,1158,1158,1158,1158
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2020/05/12/18-50253.pdf,"USA V. INDEPENDENT MEDICAL SERVICES,",2020-05-12,Unpublished,gemini-2.5-pro,5727,,,,,
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2023/10/26/22-16543.pdf,"TAWNDRA  HEATH V. TRISTAR PRODUCTS, INC., ET AL",2023-10-26,Unpublished,arcee-ai/trinity-large-preview:free,4008,,,,,
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2024/12/24/23-695.pdf,USA V. WATTS,2024-12-24,Unpublished,openrouter/hunter-alpha,3834,,,,,
@@ -1744,7 +1746,7 @@ https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/12/06/20-55928.pdf,"JOAN L
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2024/09/04/24-242.pdf,"UNITED BEHAVIORAL HEALTH V. UNITED STATES DISTRICT COURT FOR THE NORTHERN DISTRICT OF CALIFORNIA, SA",2024-09-04,Unpublished,arcee-ai/trinity-large-preview:free,9490,,,,,
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/06/01/20-16379.pdf,YVONNE REED V. COGNIZANT TECHNOLOGY SOLUTIONS,2021-06-01,Unpublished,llama-3.3-70b-versatile,2164,,,,,
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2020/11/20/19-17227.pdf,JUSTIN BLACKBURN V. S3 INVESTORS INCORPORATED,2020-11-20,Unpublished,openrouter/hunter-alpha,7829,,,,,
-https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf,"NATIONAL TPS ALLIANCE, ET AL. V. MULLIN, ET AL.",2026-12-08,Published,nemotron-3-ultra-550b-a55b,34508,,,refugee,refugee,country conditions;deport;homeland security;refugee
+https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf,"NATIONAL TPS ALLIANCE, ET AL. V. MULLIN, ET AL.",2026-12-08,Published,nemotron-3-ultra-550b-a55b,46235,,,refugee,refugee,country conditions;deport;homeland security;immigration;refugee
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2024/08/02/23-15732.pdf,"CHET PRUITT V. MANJULA  BOBBALA, ET AL",2024-08-02,Unpublished,arcee-ai/trinity-large-preview:free,10020,,,,,
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2026/01/12/25-1266.pdf,USA V. CHAIDEZ,2026-01-12,Unpublished,gemini-2.5-pro,3909,,,,,
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2024/07/12/22-35703.pdf,"WAIBEL RANCHES, LLC, ET AL V. USA",2024-07-12,Unpublished,arcee-ai/trinity-large-preview:free,10582,,,,,
@@ -1997,5 +1999,3 @@ https://cdn.ca9.uscourts.gov/datastore/memoranda/2024/02/20/22-16062.pdf,JACINTO
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2020/12/24/20-15203.pdf,MICHAEL WYATT V. JOHN SUTTON,2020-12-24,Unpublished,gemini-2.5-pro,6756,,,,,
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2022/04/21/21-55818.pdf,WYLMINA HETTINGA V. GAVIN NEWSOM,2022-04-21,Unpublished,llama-3.3-70b-instruct,2421,,,,,
 https://cdn.ca9.uscourts.gov/datastore/memoranda/2022/12/27/21-36004.pdf,VICKY FRYER V. KILOLO KIJAKAZI,2022-12-27,Unpublished,arcee-ai/trinity-large-preview:free,18403,,,,,
-https://cdn.ca9.uscourts.gov/datastore/memoranda/2021/07/29/20-35897.pdf,"BIG SKY CIVIL TR V. BANK OF AMERICA, NA",2021-07-29,Unpublished,llama-3.3-70b-instruct,2336,,,,,
-https://cdn.ca9.uscourts.gov/datastore/memoranda/2022/07/07/21-15910.pdf,S. MENDEL V. LIANE RANDOLPH,2022-07-07,Unpublished,llama-3.3-70b-instruct,7917,,,,,
