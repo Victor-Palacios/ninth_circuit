@@ -16,10 +16,14 @@ import time
 from datetime import datetime, timedelta, timezone
 
 # Provider errors that will hit every remaining case too, so there is no point
-# continuing: rate limit / quota, bad key, model not found, model retired.
+# continuing: rate limit / quota, bad key, model not found, model retired, or
+# NVIDIA's hosted model being down (a 400 "DEGRADED function cannot be
+# invoked", e.g. Dec 19, 2026).
+NVIDIA_DOWN = "DEGRADED function cannot be invoked"
 STOP_EARLY_ERRORS = (
     "Error code: 429", "Error code: 402", "429 Client Error", "402 Client Error",
     "Error code: 401", "Error code: 403", "Error code: 404", "Error code: 410",
+    NVIDIA_DOWN,
 )
 
 
@@ -57,11 +61,15 @@ STOP_LABELS = {
     "limit_reached": "reached its case limit (more are waiting)",
     "time_budget": "time limit reached (the rest will be picked up by a later run)",
     "rate_limit": "NVIDIA rate limit reached",
-    "provider_error": "provider error that affects every case",
+    "provider_error": "provider error that affects every case (the cases stay pending; "
+                      "the next run retries them)",
 }
 
 
 def stop_label(reason: str, detail: str = "") -> str:
+    if reason == "provider_error" and NVIDIA_DOWN in detail:
+        return ("NVIDIA's hosted model is temporarily down (an outage on NVIDIA's side). "
+                "Nothing is lost: the cases stay pending and the next run retries them.")
     label = STOP_LABELS.get(reason, reason)
     return f"{label} — {detail}" if detail else label
 

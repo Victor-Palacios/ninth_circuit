@@ -9,7 +9,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from pipeline.notify import parse_summary, resolve_status
-from pipeline.run_status import exit_code, run_outcome, should_stop_early
+from pipeline.run_status import exit_code, run_outcome, should_stop_early, stop_label
 
 GONE = ("Error code: 410 - {'type': 'about:blank', 'title': 'Gone', 'status': 410, "
         "'detail': \"The model 'meta/llama-3.3-70b-instruct' has reached its end of life\"}")
@@ -45,6 +45,14 @@ class TestRunOutcome:
                                      "Error code: 401 - bad key", "Error code: 429"])
     def test_provider_wide_errors_stop_early(self, err):
         assert should_stop_early(err)
+
+    def test_nvidia_degraded_model_stops_early_and_is_explained(self):
+        err = ("Error code: 400 - {'status': 400, 'title': 'Bad Request', 'detail': \"Function id "
+               "'948fe171-ce7a-4332-8bc0-5e14e90259f9': DEGRADED function cannot be invoked\"}")
+        assert should_stop_early(err)
+        label = stop_label("provider_error", err[:200])
+        assert "temporarily down" in label and "next run retries" in label
+        assert not should_stop_early("Error code: 400 - some other bad request")
 
     def test_single_pdf_failure_does_not_stop(self):
         assert not should_stop_early("404 Client Error: Not Found for url: https://x.pdf")
