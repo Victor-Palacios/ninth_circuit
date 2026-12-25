@@ -54,6 +54,12 @@ class TestRunOutcome:
         assert "temporarily down" in label and "next run retries" in label
         assert not should_stop_early("Error code: 400 - some other bad request")
 
+    def test_nvidia_account_404_stops_early_and_is_explained(self):
+        err = ("Error code: 404 - {'status': 404, 'title': 'Not Found', 'detail': \"Function "
+               "'8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'X'\"}")
+        assert should_stop_early(err)
+        assert "refuses calls from this account" in stop_label("provider_error", err[:200])
+
     def test_single_pdf_failure_does_not_stop(self):
         assert not should_stop_early("404 Client Error: Not Found for url: https://x.pdf")
 

@@ -20,6 +20,10 @@ from datetime import datetime, timedelta, timezone
 # NVIDIA's hosted model being down (a 400 "DEGRADED function cannot be
 # invoked", e.g. Dec 19, 2026).
 NVIDIA_DOWN = "DEGRADED function cannot be invoked"
+# A 404 "Function '...': Not found for account" (from Dec 24, 2026): the model is
+# still listed but NVIDIA no longer routes this account's calls to it. Widely
+# reported on NVIDIA's forums; not fixable from here.
+NVIDIA_NO_ACCESS = "Not found for account"
 STOP_EARLY_ERRORS = (
     "Error code: 429", "Error code: 402", "429 Client Error", "402 Client Error",
     "Error code: 401", "Error code: 403", "Error code: 404", "Error code: 410",
@@ -67,6 +71,10 @@ STOP_LABELS = {
 
 
 def stop_label(reason: str, detail: str = "") -> str:
+    if reason == "provider_error" and NVIDIA_NO_ACCESS in detail:
+        return ("NVIDIA's hosted model refuses calls from this account (404 \"function not "
+                "found for account\", a problem on NVIDIA's side). Nothing is lost: the cases "
+                "stay pending and run once NVIDIA restores access or the model is changed.")
     if reason == "provider_error" and NVIDIA_DOWN in detail:
         return ("NVIDIA's hosted model is temporarily down (an outage on NVIDIA's side). "
                 "Nothing is lost: the cases stay pending and the next run retries them.")
