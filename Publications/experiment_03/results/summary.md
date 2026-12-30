@@ -1,10 +1,10 @@
 # Experiment 3 — all fields per call vs. one field per call
 
-- **Scored:** 2026-12-01 20:48 UTC
-- **Commit:** `7c108181c2be`
+- **Scored:** 2026-12-30 03:38 UTC
+- **Commit:** `ec8333bbd4a7`
 - **Cases:** 30    **Models:** 2    **Runs:** [1, 2, 3]
-- **Macro κ/F1 features** (≥6 gold positives): asylum_requested, withholding_requested, CAT_requested, protected_ground_political_opinion, protected_ground_particular_social_group, past_persecution_physical_violence, past_persecution_death_threats, persecutor_nongovernmental_actor
-- **Rare features** (raw counts only): credibility_finding (3), bars_one_year_deadline_missed (0), nexus_requirement_met (1)
+- **Macro κ/F1 features** (≥6 gold positives): asylum_requested, withholding_requested, CAT_requested, protected_ground_political_opinion, protected_ground_particular_social_group, past_persecution_physical_violence, past_persecution_death_threats, persecutor_nongovernmental_actor, credibility_finding
+- **Rare features** (raw counts only): bars_one_year_deadline_missed (0), nexus_requirement_met (1)
 - Failed calls count as wrong answers (strict).
 
 
@@ -12,30 +12,30 @@
 
 Adopt per-field only if Δaccuracy ≥ +0.03 with the 95% CI above 0, the failure rate is not worse, and the token multiplier is acceptable (human call).
 
-- **minimaxai/minimax-m3.1-flash**: does NOT meet the accuracy/error criteria — Δaccuracy -0.006 [-0.043, +0.030], Δmacro-κ -0.023 [-0.126, +0.068]; failure rate not worse: yes; input tokens ×10.2.
-- **nvidia/nemotron-3.5-bolt-e4b**: does NOT meet the accuracy/error criteria — Δaccuracy -0.107 [-0.183, -0.032], Δmacro-κ -0.301 [-0.474, -0.133]; failure rate not worse: no; input tokens ×10.2.
+- **minimaxai/minimax-m3.1-flash**: does NOT meet the accuracy/error criteria — Δaccuracy -0.006 [-0.043, +0.030], Δmacro-κ -0.015 [-0.115, +0.072]; failure rate not worse: yes; input tokens ×10.2.
+- **nvidia/nemotron-3.5-bolt-e4b**: does NOT meet the accuracy/error criteria — Δaccuracy -0.110 [-0.187, -0.034], Δmacro-κ -0.264 [-0.427, -0.107]; failure rate not worse: no; input tokens ×10.2.
 
 
 ## Paired difference (per_field − all), pooled over runs, case-bootstrap 95% CI
 
 | model | metric | all | per_field | diff | ci95_lo | ci95_hi | runs | cases |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| minimaxai/minimax-m3.1-flash | accuracy | 0.846 | 0.84 | -0.006 | -0.043 | 0.03 | 3 | 30 |
-| minimaxai/minimax-m3.1-flash | macro_kappa | 0.642 | 0.619 | -0.023 | -0.126 | 0.068 | 3 | 30 |
-| minimaxai/minimax-m3.1-flash | macro_f1 | 0.811 | 0.786 | -0.026 | -0.09 | 0.025 | 3 | 30 |
-| nvidia/nemotron-3.5-bolt-e4b | accuracy | 0.744 | 0.637 | -0.107 | -0.183 | -0.032 | 3 | 30 |
-| nvidia/nemotron-3.5-bolt-e4b | macro_kappa | 0.539 | 0.238 | -0.301 | -0.474 | -0.133 | 3 | 30 |
-| nvidia/nemotron-3.5-bolt-e4b | macro_f1 | 0.758 | 0.575 | -0.183 | -0.275 | -0.094 | 3 | 30 |
+| minimaxai/minimax-m3.1-flash | accuracy | 0.868 | 0.862 | -0.006 | -0.043 | 0.03 | 3 | 30 |
+| minimaxai/minimax-m3.1-flash | macro_kappa | 0.666 | 0.651 | -0.015 | -0.115 | 0.072 | 3 | 30 |
+| minimaxai/minimax-m3.1-flash | macro_f1 | 0.822 | 0.804 | -0.019 | -0.079 | 0.028 | 3 | 30 |
+| nvidia/nemotron-3.5-bolt-e4b | accuracy | 0.766 | 0.656 | -0.11 | -0.187 | -0.034 | 3 | 30 |
+| nvidia/nemotron-3.5-bolt-e4b | macro_kappa | 0.555 | 0.291 | -0.264 | -0.427 | -0.107 | 3 | 30 |
+| nvidia/nemotron-3.5-bolt-e4b | macro_f1 | 0.763 | 0.605 | -0.158 | -0.246 | -0.072 | 3 | 30 |
 
 
 ## Headline metrics per arm (mean ± sd over runs)
 
 | model | mode | accuracy | accuracy_answered | macro_kappa | macro_f1 | fp | fn | failed | pred_true_rate | runs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| minimaxai/minimax-m3.1-flash | all | 0.846 ± 0.005 | 0.846 ± 0.005 | 0.642 ± 0.009 | 0.811 ± 0.008 | 45.0 ± 1.0 | 5.7 ± 0.6 | 0.0 ± 0.0 | 0.425 ± 0.002 | 3 |
-| minimaxai/minimax-m3.1-flash | per_field | 0.840 ± 0.008 | 0.840 ± 0.008 | 0.619 ± 0.027 | 0.785 ± 0.021 | 45.0 ± 1.7 | 7.7 ± 1.2 | 0.0 ± 0.0 | 0.419 ± 0.005 | 3 |
-| nvidia/nemotron-3.5-bolt-e4b | all | 0.744 ± 0.014 | 0.770 ± 0.012 | 0.539 ± 0.032 | 0.758 ± 0.014 | 81.0 ± 5.2 | 3.3 ± 2.3 | 11.0 ± 11.0 | 0.541 ± 0.021 | 3 |
-| nvidia/nemotron-3.5-bolt-e4b | per_field | 0.637 ± 0.026 | 0.767 ± 0.008 | 0.238 ± 0.044 | 0.575 ± 0.022 | 91.0 ± 5.6 | 28.7 ± 3.5 | 55.7 ± 11.2 | 0.495 ± 0.012 | 3 |
+| minimaxai/minimax-m3.1-flash | all | 0.868 ± 0.005 | 0.868 ± 0.005 | 0.666 ± 0.008 | 0.822 ± 0.007 | 38.0 ± 1.0 | 5.7 ± 0.6 | 0.0 ± 0.0 | 0.425 ± 0.002 | 3 |
+| minimaxai/minimax-m3.1-flash | per_field | 0.862 ± 0.008 | 0.862 ± 0.008 | 0.651 ± 0.025 | 0.804 ± 0.019 | 38.0 ± 1.7 | 7.7 ± 1.2 | 0.0 ± 0.0 | 0.419 ± 0.005 | 3 |
+| nvidia/nemotron-3.5-bolt-e4b | all | 0.766 ± 0.014 | 0.792 ± 0.013 | 0.555 ± 0.032 | 0.763 ± 0.014 | 74.0 ± 5.2 | 3.3 ± 2.3 | 11.0 ± 11.0 | 0.541 ± 0.021 | 3 |
+| nvidia/nemotron-3.5-bolt-e4b | per_field | 0.655 ± 0.026 | 0.788 ± 0.008 | 0.291 ± 0.041 | 0.605 ± 0.020 | 84.0 ± 5.6 | 29.7 ± 3.5 | 55.7 ± 11.2 | 0.492 ± 0.012 | 3 |
 
 
 ## Exact McNemar per run (paired case × feature decisions)
@@ -45,9 +45,9 @@ Adopt per-field only if Δaccuracy ≥ +0.03 with the 95% CI above 0, the failur
 | minimaxai/minimax-m3.1-flash | 1 | 330 | 13 | 15 | 0.8506 |
 | minimaxai/minimax-m3.1-flash | 2 | 330 | 16 | 12 | 0.5716 |
 | minimaxai/minimax-m3.1-flash | 3 | 330 | 15 | 11 | 0.5572 |
-| nvidia/nemotron-3.5-bolt-e4b | 1 | 330 | 66 | 26 | 0.0 |
-| nvidia/nemotron-3.5-bolt-e4b | 2 | 330 | 48 | 18 | 0.0003 |
-| nvidia/nemotron-3.5-bolt-e4b | 3 | 330 | 63 | 27 | 0.0002 |
+| nvidia/nemotron-3.5-bolt-e4b | 1 | 330 | 67 | 26 | 0.0 |
+| nvidia/nemotron-3.5-bolt-e4b | 2 | 330 | 49 | 18 | 0.0002 |
+| nvidia/nemotron-3.5-bolt-e4b | 3 | 330 | 64 | 27 | 0.0001 |
 
 
 ## Cost and reliability
@@ -78,16 +78,12 @@ Per-field calls cannot see their other answers; this checks whether that produce
 | model | mode | feature | tp | fp | fn | tn | failed |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | minimaxai/minimax-m3.1-flash | all | bars_one_year_deadline_missed | 0 | 3 | 0 | 87 | 0 |
-| minimaxai/minimax-m3.1-flash | all | credibility_finding | 9 | 27 | 0 | 54 | 0 |
 | minimaxai/minimax-m3.1-flash | all | nexus_requirement_met | 2 | 4 | 1 | 83 | 0 |
 | minimaxai/minimax-m3.1-flash | per_field | bars_one_year_deadline_missed | 0 | 0 | 0 | 90 | 0 |
-| minimaxai/minimax-m3.1-flash | per_field | credibility_finding | 9 | 24 | 0 | 57 | 0 |
 | minimaxai/minimax-m3.1-flash | per_field | nexus_requirement_met | 0 | 1 | 3 | 86 | 0 |
 | nvidia/nemotron-3.5-bolt-e4b | all | bars_one_year_deadline_missed | 0 | 9 | 0 | 81 | 3 |
-| nvidia/nemotron-3.5-bolt-e4b | all | credibility_finding | 9 | 35 | 0 | 46 | 3 |
 | nvidia/nemotron-3.5-bolt-e4b | all | nexus_requirement_met | 3 | 46 | 0 | 41 | 3 |
 | nvidia/nemotron-3.5-bolt-e4b | per_field | bars_one_year_deadline_missed | 0 | 18 | 0 | 72 | 9 |
-| nvidia/nemotron-3.5-bolt-e4b | per_field | credibility_finding | 9 | 28 | 0 | 53 | 0 |
 | nvidia/nemotron-3.5-bolt-e4b | per_field | nexus_requirement_met | 0 | 38 | 3 | 49 | 13 |
 
 
@@ -98,23 +94,23 @@ Per-field calls cannot see their other answers; this checks whether that produce
 | minimaxai/minimax-m3.1-flash | CAT_requested | 0.8 | 0.9 | 0.857 | 0.923 | 0.534 | 0.78 |
 | minimaxai/minimax-m3.1-flash | asylum_requested | 0.8 | 0.767 | 0.833 | 0.811 | 0.6 | 0.533 |
 | minimaxai/minimax-m3.1-flash | bars_one_year_deadline_missed | 0.967 | 1.0 | 0.0 | 0.0 | 0.0 | 1.0 |
-| minimaxai/minimax-m3.1-flash | credibility_finding | 0.7 | 0.733 | 0.4 | 0.429 | 0.286 | 0.322 |
+| minimaxai/minimax-m3.1-flash | credibility_finding | 0.867 | 0.9 | 0.8 | 0.842 | 0.706 | 0.772 |
 | minimaxai/minimax-m3.1-flash | nexus_requirement_met | 0.944 | 0.956 | 0.389 | 0.0 | 0.364 | -0.011 |
 | minimaxai/minimax-m3.1-flash | past_persecution_death_threats | 0.945 | 0.867 | 0.902 | 0.752 | 0.863 | 0.661 |
-| minimaxai/minimax-m3.1-flash | past_persecution_physical_violence | 0.778 | 0.689 | 0.73 | 0.659 | 0.563 | 0.429 |
+| minimaxai/minimax-m3.1-flash | past_persecution_physical_violence | 0.811 | 0.722 | 0.779 | 0.706 | 0.628 | 0.483 |
 | minimaxai/minimax-m3.1-flash | persecutor_nongovernmental_actor | 0.9 | 0.767 | 0.897 | 0.788 | 0.802 | 0.553 |
-| minimaxai/minimax-m3.1-flash | protected_ground_particular_social_group | 0.8 | 0.756 | 0.7 | 0.657 | 0.55 | 0.468 |
+| minimaxai/minimax-m3.1-flash | protected_ground_particular_social_group | 0.833 | 0.789 | 0.762 | 0.717 | 0.634 | 0.548 |
 | minimaxai/minimax-m3.1-flash | protected_ground_political_opinion | 0.867 | 0.889 | 0.714 | 0.757 | 0.63 | 0.687 |
 | minimaxai/minimax-m3.1-flash | withholding_requested | 0.811 | 0.922 | 0.857 | 0.936 | 0.594 | 0.838 |
 | nvidia/nemotron-3.5-bolt-e4b | CAT_requested | 0.867 | 0.578 | 0.904 | 0.603 | 0.692 | 0.185 |
 | nvidia/nemotron-3.5-bolt-e4b | asylum_requested | 0.756 | 0.567 | 0.8 | 0.661 | 0.511 | 0.133 |
 | nvidia/nemotron-3.5-bolt-e4b | bars_one_year_deadline_missed | 0.9 | 0.8 | 0.0 | 0.0 | 0.0 | 0.0 |
-| nvidia/nemotron-3.5-bolt-e4b | credibility_finding | 0.611 | 0.689 | 0.34 | 0.392 | 0.208 | 0.275 |
+| nvidia/nemotron-3.5-bolt-e4b | credibility_finding | 0.778 | 0.856 | 0.706 | 0.787 | 0.551 | 0.686 |
 | nvidia/nemotron-3.5-bolt-e4b | nexus_requirement_met | 0.489 | 0.544 | 0.116 | 0.0 | 0.056 | -0.066 |
 | nvidia/nemotron-3.5-bolt-e4b | past_persecution_death_threats | 0.722 | 0.622 | 0.658 | 0.499 | 0.467 | 0.236 |
-| nvidia/nemotron-3.5-bolt-e4b | past_persecution_physical_violence | 0.711 | 0.4 | 0.677 | 0.341 | 0.462 | -0.102 |
+| nvidia/nemotron-3.5-bolt-e4b | past_persecution_physical_violence | 0.744 | 0.4 | 0.724 | 0.341 | 0.519 | -0.141 |
 | nvidia/nemotron-3.5-bolt-e4b | persecutor_nongovernmental_actor | 0.656 | 0.756 | 0.716 | 0.766 | 0.359 | 0.525 |
-| nvidia/nemotron-3.5-bolt-e4b | protected_ground_particular_social_group | 0.844 | 0.644 | 0.805 | 0.555 | 0.682 | 0.273 |
+| nvidia/nemotron-3.5-bolt-e4b | protected_ground_particular_social_group | 0.878 | 0.678 | 0.853 | 0.613 | 0.751 | 0.344 |
 | nvidia/nemotron-3.5-bolt-e4b | protected_ground_political_opinion | 0.833 | 0.644 | 0.669 | 0.36 | 0.564 | 0.14 |
 | nvidia/nemotron-3.5-bolt-e4b | withholding_requested | 0.8 | 0.767 | 0.84 | 0.811 | 0.579 | 0.511 |
 

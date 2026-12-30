@@ -62,10 +62,12 @@ import extract_features as exp1  # noqa: E402  (Experiment 1 = single source of 
 RESULTS_DIR = EXP_DIR / "results"
 
 # Experiment 1's models (mistral-large-3, llama-3.x) were retired by NVIDIA in Jul/Aug 2026.
-# Both replacements are non-reasoning models, like Experiment 1's.
+# MiniMax and Bolt are non-reasoning models. Nemotron 3 Ultra (added Dec 2026, the
+# production pipeline model) reasons before answering.
 MODELS = [
     "minimaxai/minimax-m3.1-flash",   # strong: matched mistral-large-4 on a probe case, ~6 s/call
-    "nvidia/nemotron-3.5-bolt-e4b",   # weak: small (~4B), ~7 s/call
+    "nvidia/nemotron-3.5-bolt-e4b",   # weak: small (~8B total, ~4B effective), ~7 s/call
+    "nvidia/nemotron-3-ultra-550b-a55b",  # strongest: 550B total, 55B active; reasoning
 ]
 MODES = ["all", "per_field"]
 DEFAULT_RUNS = [1, 2, 3]
@@ -160,7 +162,10 @@ def call_api(client, model: str, group: str, pdf_text: str, retries: int = 5):
                 messages=[{"role": "user", "content": f"{PROMPTS[group]}\n\nOPINION:\n{pdf_text}"}],
                 temperature=0,
                 response_format={"type": "json_object"},
-                max_tokens=4096,
+                # A ceiling only, matching Experiment 1. Raised from 4096 for Nemotron 3
+                # Ultra, whose reasoning counts toward it. MiniMax and Bolt never exceeded
+                # 790 completion tokens, so their earlier results are unaffected.
+                max_tokens=16384,
             )
             lat = int((time.perf_counter() - t0) * 1000)
             return resp.choices[0].message.content or "", resp.usage, lat
