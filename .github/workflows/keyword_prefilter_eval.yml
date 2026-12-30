@@ -1,0 +1,120 @@
+name: Eval — keyword pre-filter
+
+# Checks that the keyword pre-filter used by classification (KEYWORD_PREFILTER=v2)
+# is still safe, and emails the result.
+#   1. Recall: every opinion classified asylum-related must match the keywords.
+#   2. Skip rate: share of model-labeled non-asylum opinions it would skip.
+#   3. Audit: a random sample of opinions the pre-filter skipped is sent to the
+#      production model; any it calls asylum-related is a miss. Topped up with
+#      "would-be skips" while real skips are scarce, and checked with known asylum
+#      controls; if the audit can't run or misses a control, the email says so (⚠️).
+# Fails (❌ email) if the pre-filter missed anything. Results are committed to
+# experiments/results/keyword_prefilter/. See experiments/keyword_prefilter_eval.py.
+on:
+  schedule:
+    # First Monday of every other month (Dec, Feb, Apr, Jun, Aug, Oct) at 13:17 UTC.
+    # Cron can't say "first Monday", so this fires every Monday in those months and
+    # the job below only runs when the date is the 1st-7th.
+    - cron: "17 13 * 2,4,6,8,10,12 1"
+    # Backup: the Tuesday after, run only if Monday's run never happened (GitHub
+    # sometimes drops scheduled runs when it is busy).
+    - cron: "17 13 * 2,4,6,8,10,12 2"
+  workflow_dispatch:
+    inputs:
+      neg_sample:
+        description: "Number of non-asylum opinions to sample for the skip rate"
+        default: "2000"
+      audit_sample:
+        description: "Number of pre-filter skips to re-check with the model"
+        default: "100"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+      actions: read
+
+    steps:
+      - name: Only on the first Monday of the month (or the Tuesday backup)
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=true
+          day=$(date -u +%-d); dow=$(date -u +%u)
+          if [ "${{ github.event_name }}" = schedule ]; then
+            if [ "$dow" = 1 ] && [ "$day" -gt 7 ]; then
+              echo "Not the first Monday of the month; skipping."; run=false
+            elif [ "$dow" = 2 ]; then
+              if [ "$day" -lt 2 ] || [ "$day" -gt 8 ]; then
+                echo "Not the Tuesday after the first Monday; skipping."; run=false
+              else
+                since=$(date -u -d '-36 hours' +%Y-%m-%dT%H:%M:%SZ)
+                done_runs=$(gh api "repos/${{ github.repository }}/actions/workflows/keyword_prefilter_eval.yml/runs?created=>=$since&per_page=20" \
+                  --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.status != \"completed\" or .conclusion == \"success\" or .conclusion == \"failure\")] | length")
+                if [ "$done_runs" -gt 0 ]; then
+                  echo "Monday's run happened (or is still queued or running); backup not needed."; run=false
+                else
+                  echo "No eval run in the last 36 hours: Monday's scheduled run was dropped. Running now."
+                fi
+              fi
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          pip install \
+            supabase==2.28.2 \
+            openai==2.28.0 \
+            pymupdf==1.27.2 \
+            requests==2.32.5
+
+      - name: Run evaluation
+        if: steps.gate.outputs.run == 'true'
+        env:
+          PYTHONUNBUFFERED: "1"
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          # Audit uses the production classification model.
+          PROVIDER_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          PROVIDER_BASE_URL: "https://integrate.api.nvidia.com/v1"
+          MODEL: "nvidia/nemotron-3-ultra-550b-a55b"
+        run: |
+          python experiments/keyword_prefilter_eval.py \
+            --neg-sample "${{ inputs.neg_sample || '2000' }}" \
+            --audit-sample "${{ inputs.audit_sample || '100' }}" \
+            --email-summary prefilter_email.txt
+
+      - name: Commit results
+        if: always() && steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f experiments/results/keyword_prefilter/
+          git commit -m "Eval: keyword pre-filter results $(date -u +%Y-%m-%dT%H:%M:%SZ)" || echo "Nothing to commit"
+          git pull --rebase
+          git push
+
+      - name: Send email notification
+        if: always() && steps.gate.outputs.run == 'true'
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          JOB_STATUS: ${{ job.status }}
+          JOB_TYPE: "Eval"
+          LINKS_HEADING: "Opinions the pre-filter would wrongly skip"
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SUMMARY_FILE: prefilter_email.txt
+        run: python pipeline/notify.py "keyword pre-filter"

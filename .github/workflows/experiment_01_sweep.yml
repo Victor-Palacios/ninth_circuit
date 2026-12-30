@@ -1,13 +1,13 @@
 name: Experiment 1 — 11-feature sweep + scoring
 
-# Runs Publications/experiment_01/extract_features.py (2 models x 30 cases x 11
+# Runs Publications/experiment_01/extract_features.py (3 models x 30 cases x 11
 # features) on a GitHub runner, scores the output against the human gold standard
 # with score.py, and commits the results back to the branch.
 #
 # extract_features.py checkpoints after every (case, model) call and resumes from
 # the committed features.csv, so an interrupted or rate-limited run is safe to
 # re-dispatch — it picks up exactly where it left off. A single dispatch (~2h)
-# normally finishes all 30 PDFs x 2 models.
+# normally finishes all 30 PDFs x 3 models.
 #
 # Requires the NVIDIA_API_KEY repository secret.
 
@@ -75,12 +75,16 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
         run: python -u Publications/experiment_01/score.py --github-summary
 
+      - name: Compare human labelers with each other and the models
+        if: always() && (github.event_name != 'schedule' || steps.check.outputs.complete != 'true')
+        run: python -u Publications/experiment_02/compare_annotators.py
+
       - name: Commit results
         if: always() && (github.event_name != 'schedule' || steps.check.outputs.complete != 'true')
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Publications/experiment_01/results/
+          git add Publications/experiment_01/results/ Publications/experiment_02/results/annotator_*
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

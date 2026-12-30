@@ -1,0 +1,57 @@
+name: Fix — mark opinions not asylum-related
+
+# Manual only. Corrects opinions a model wrongly classified as asylum-related:
+# all_opinions.asylum_related -> false, and the opinion is removed from
+# asylum_cases. The old rows are saved to logs/label_corrections.jsonl first.
+# Leave "apply" unticked for a dry run that only shows what would change.
+on:
+  workflow_dispatch:
+    inputs:
+      links:
+        description: "Opinion PDF link(s), space-separated"
+        required: true
+      reason:
+        description: "Why the label is wrong"
+        required: true
+      apply:
+        description: "Apply the change (unticked = dry run)"
+        type: boolean
+        default: false
+
+jobs:
+  relabel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install supabase==2.28.2
+
+      - name: Relabel
+        env:
+          PYTHONUNBUFFERED: "1"
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          LINKS: ${{ inputs.links }}
+          REASON: ${{ inputs.reason }}
+          APPLY: ${{ inputs.apply && '--apply' || '' }}
+        # Inputs go through env vars, never straight into the shell command.
+        run: python -m pipeline.relabel_not_asylum --reason "$REASON" $APPLY $LINKS
+
+      - name: Commit correction log
+        if: inputs.apply
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add logs/label_corrections.jsonl
+          git commit -m "Fix: label correction $(date -u +%Y-%m-%dT%H:%M:%SZ)" || exit 0
+          git pull --rebase
+          git push

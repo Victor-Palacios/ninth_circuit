@@ -1,0 +1,54 @@
+name: Fix — merge duplicate opinions
+
+# Manual only. Finds opinions the court posted more than once under different
+# docket numbers (same date, same title, same PDF text), keeps one row that lists
+# every docket number, and removes the extra rows. Removed rows are saved to
+# logs/opinion_duplicates.jsonl first, and the daily fetch skips those links.
+# See pipeline/dedupe_opinions.py. Leave "apply" unticked for a dry run.
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Only opinions filed on or after this date (YYYY-MM-DD); blank = all"
+        default: ""
+      apply:
+        description: "Apply the changes (unticked = dry run)"
+        type: boolean
+        default: false
+
+jobs:
+  dedupe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install supabase==2.28.2 requests==2.32.5 pymupdf==1.27.2
+
+      - name: Merge duplicates
+        env:
+          PYTHONUNBUFFERED: "1"
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SINCE: ${{ inputs.since }}
+          APPLY: ${{ inputs.apply && '--apply' || '' }}
+        # Inputs go through env vars, never straight into the shell command.
+        run: python -m pipeline.dedupe_opinions $APPLY ${SINCE:+--since "$SINCE"}
+
+      - name: Commit duplicate log
+        if: inputs.apply
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add logs/opinion_duplicates.jsonl 2>/dev/null || exit 0
+          git commit -m "Fix: merged duplicate opinions $(date -u +%Y-%m-%dT%H:%M:%SZ)" || exit 0
+          git pull --rebase
+          git push

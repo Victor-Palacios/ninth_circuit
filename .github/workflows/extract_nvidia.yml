@@ -1,14 +1,21 @@
-name: Extract — NVIDIA (Llama 3.3 70B)
+name: Extract — NVIDIA (Nemotron 3 Ultra)
 
+# Runs right after the daily classify job finishes (whatever its result), so
+# today's new asylum cases are extracted the same day.
 on:
-  schedule:
-    - cron: "0 17 * * *"  # daily at 17:00 UTC
+  workflow_run:
+    workflows: ["Classify — NVIDIA (Nemotron 3 Ultra)"]
+    types: [completed]
   workflow_dispatch:
+
+concurrency:
+  group: nvidia-pipeline
+  cancel-in-progress: false
 
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
 
     steps:
       - uses: actions/checkout@v4
@@ -35,10 +42,16 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           PROVIDER_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           PROVIDER_BASE_URL: "https://integrate.api.nvidia.com/v1"
-          MODEL: "meta/llama-3.3-70b-instruct"
-          MODEL_LABEL: "llama-3.3-70b-instruct"
-          DATE_FROM: "2020-01-01"
-        run: python -m pipeline.extract --provider openai --limit 50
+          MODEL: "nvidia/nemotron-3-ultra-550b-a55b"
+          MODEL_LABEL: "nemotron-3-ultra-550b-a55b"
+          # New cases only; older pending cases are left to the backlog job.
+          DATE_FROM: "-7d"
+          # No case-count limit: extract every new case, but stop starting new ones
+          # after 60 minutes so the job ends well inside its 90-minute timeout (one
+          # slow case with client retries can take ~30 min). Anything left over is
+          # picked up by the backlog job, which runs next.
+          RUN_TIME_BUDGET_MINUTES: "60"
+        run: python -m pipeline.extract --provider openai
 
       - name: Send email notification
         if: always()
@@ -47,6 +60,7 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           JOB_STATUS: ${{ job.status }}
           JOB_TYPE: "Extract"
+          LINKS_HEADING: "Cases extracted"
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           SUMMARY_FILE: extract_summary.txt
-        run: python pipeline/notify.py "NVIDIA (Llama 2020+)"
+        run: python pipeline/notify.py "NVIDIA (Nemotron 3 Ultra)"

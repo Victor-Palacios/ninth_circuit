@@ -1,0 +1,18 @@
+id,case_id,feature,human,suggested,decision,reason
+D01,23-3858-2025-04-23,credibility_finding,false,true,flag,Explicit IJ credibility finding in footnote 5 (PDF p. 10).
+D02,20-72806-2023-01-12,nexus_requirement_met,true,false,flag,"Congress Party attackers; BIA found they were not the government (PDF pp. 9, 26-27)."
+D03,20-72806-2023-01-12,persecutor_nongovernmental_actor,false,true,flag,"""Particular social group"" appears only in the statute; brother tie is the basis of imputed political opinion (PDF p. 27)."
+D04,20-72806-2023-01-12,protected_ground_particular_social_group,true,false,flag,Protected-ground question left for remand; no IJ/BIA nexus finding (PDF p. 27).
+D05,15-71553-2021-12-14,protected_ground_political_opinion,true,false,flag,"""Political"" never appears; police beating followed a fight with a neighbor; only CAT at issue."
+D06,24-631-2025-08-27,past_persecution_death_threats,true,false,flag,"""Two decades of beatings"" in Cuba (PDF p. 6)."
+D07,24-631-2025-08-27,past_persecution_physical_violence,false,true,judgment call,Gun shown during abduction is an implied threat; no explicit death threat.
+D08,20-70397-2022-08-12,persecutor_nongovernmental_actor,false,true,flag,"""Membership in a protected group (i.e., the family unit)"" (PDF p. 5)."
+D09,20-70397-2022-08-12,protected_ground_particular_social_group,false,true,flag,Brother's former bosses are private individuals (PDF p. 4).
+D10,22-761-2023-04-20,bars_one_year_deadline_missed,true,false,flag,Only mention of the one-year bar is a footnote declining to reach it (PDF p. 3).
+D11,14-70905-2020-01-28,nexus_requirement_met,true,false,flag,Her evidence is imputed political opinion; PSG appears only in the statute.
+D12,14-70905-2020-01-28,protected_ground_particular_social_group,true,false,flag,IJ found no nexus; the panel's view is not an agency finding (PDF pp. 4-5).
+D13,18-70505-2020-12-07,credibility_finding,false,true,judgment call,"""Inherently unbelievable"" affidavit on a motion to reopen."
+D14,24-2787-2025-05-16,nexus_requirement_met,true,false,flag,Family threatened because of the protests; no PSG mentioned (PDF p. 3).
+D15,24-2787-2025-05-16,persecutor_nongovernmental_actor,false,true,judgment call,Paramilitaries and parapolice act for the regime; are they non-government actors?
+D16,24-2787-2025-05-16,protected_ground_particular_social_group,true,false,flag,Protected-ground question left for remand (PDF p. 5).
+D17,20-71340-2021-05-10,past_persecution_physical_violence,true,false,flag,Attempted abduction and threats; no physical harm described (PDF p. 2).

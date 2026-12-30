@@ -1,0 +1,92 @@
+[
+ {
+  "document": "Hernandez-Ortiz v. Garland, No. 16-72752",
+  "feature": "asylum_requested",
+  "change": "FALSE → TRUE",
+  "evidence": "“On July 10, 2013, petitioner, now represented by a third attorney, filed a motion to reopen his 1997 removal proceedings so that he could file applications for asylum, withholding of removal, and protection under the Convention Against Torture (CAT).” (PDF p. 6)\n“The agency concluded that petitioner had not demonstrated prima facie eligibility for asylum, withholding of removal, and CAT protection.” (PDF p. 15)",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2022/04/26/16-72752.pdf",
+  "why": "This is a judgment call. You quoted the first passage, so the question isn't what happened but how to code it. He asked to reopen his case so that he could apply, and the agency ruled on his eligibility. Does a motion to reopen in order to apply count as having \"applied for\" asylum? Your reasoning will also help us settle how the codebook treats motions to reopen.",
+  "source": "B"
+ },
+ {
+  "document": "Hernandez-Ortiz v. Garland, No. 16-72752",
+  "feature": "withholding_requested",
+  "change": "FALSE → TRUE",
+  "evidence": "“On July 10, 2013, petitioner, now represented by a third attorney, filed a motion to reopen his 1997 removal proceedings so that he could file applications for asylum, withholding of removal, and protection under the Convention Against Torture (CAT).” (PDF p. 6)\n“The agency concluded that petitioner had not demonstrated prima facie eligibility for asylum, withholding of removal, and CAT protection.” (PDF p. 15)",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2022/04/26/16-72752.pdf",
+  "why": "Same question as the row above, for withholding: does seeking it through a motion to reopen count as having \"sought\" it?",
+  "source": "B"
+ },
+ {
+  "document": "Hernandez-Ortiz v. Garland, No. 16-72752",
+  "feature": "CAT_requested",
+  "change": "FALSE → TRUE",
+  "evidence": "“On July 10, 2013, petitioner, now represented by a third attorney, filed a motion to reopen his 1997 removal proceedings so that he could file applications for asylum, withholding of removal, and protection under the Convention Against Torture (CAT).” (PDF p. 6)\n“The agency concluded that petitioner had not demonstrated prima facie eligibility for asylum, withholding of removal, and CAT protection.” (PDF p. 15)",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2022/04/26/16-72752.pdf",
+  "why": "Same question as the asylum row, for CAT.",
+  "source": "B"
+ },
+ {
+  "document": "Singh v. Garland, No. 20-72806",
+  "feature": "protected_ground_particular_social_group",
+  "change": "TRUE → FALSE",
+  "evidence": "“Singh argues that he was attacked for his own attributed political opinion and his association with his brother, a member of the Mann Party.”\nPDF p. 27",
+  "why": "The phrase \"particular social group\" appears only where the opinion quotes the statute. The court presents his tie to his brother as the reason a political opinion was attributed to him, not as a separate social-group claim. The passage you quoted (PDF p. 8) makes the same point. If you read the family tie as a PSG claim in its own right, please say so.",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2023/01/12/20-72806.pdf",
+  "source": "B"
+ },
+ {
+  "document": "Orozco-Lopez v. Garland, No. 20-70127",
+  "feature": "withholding_requested",
+  "change": "FALSE → TRUE",
+  "evidence": "“They expressed fear of persecution and torture if removed to their home countries, so asylum officers conducted screening interviews to determine whether their fears were reasonable.”\nPDF p. 6",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2021/08/25/20-70127.pdf",
+  "why": "This is a judgment call. Your note says he did not pass the initial screening, which is right. But the screening happened because he asked for protection: for someone with a reinstated removal order, a reasonable-fear interview decides whether he may go on to seek withholding and CAT. Does raising that fear at screening count as having \"sought\" withholding?",
+  "source": "B"
+ },
+ {
+  "document": "Orozco-Lopez v. Garland, No. 20-70127",
+  "feature": "CAT_requested",
+  "change": "FALSE → TRUE",
+  "evidence": "“They expressed fear of persecution and torture if removed to their home countries, so asylum officers conducted screening interviews to determine whether their fears were reasonable.”\nPDF p. 6",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2021/08/25/20-70127.pdf",
+  "why": "Same question as the row above, for CAT.",
+  "source": "B"
+ },
+ {
+  "document": "Santiago Grande v. Garland, No. 22-761 (memorandum)",
+  "feature": "asylum_requested",
+  "change": "FALSE → TRUE",
+  "evidence": "“He moved for reopening to apply for cancellation of removal, asylum, and withholding of removal.” (PDF pp. 1–2)\n“The BIA also denied Santiago Grande’s motion to reopen to apply for asylum and withholding of removal based on his membership in the proposed particular social group…” (PDF p. 3)",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2023/04/20/22-761.pdf",
+  "why": "This is a judgment call, the same question as Hernandez-Ortiz. You quoted the first passage: he moved to reopen his case in order to apply. Does that count as having \"applied for\" asylum? (The BIA denied the motion partly because he did not file a new asylum application with it.)",
+  "source": "B"
+ },
+ {
+  "document": "Santiago Grande v. Garland, No. 22-761 (memorandum)",
+  "feature": "withholding_requested",
+  "change": "FALSE → TRUE",
+  "evidence": "“He moved for reopening to apply for cancellation of removal, asylum, and withholding of removal.” (PDF pp. 1–2)\n“The BIA also denied Santiago Grande’s motion to reopen to apply for asylum and withholding of removal based on his membership in the proposed particular social group…” (PDF p. 3)",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2023/04/20/22-761.pdf",
+  "why": "Same question as the row above, for withholding.",
+  "source": "B"
+ },
+ {
+  "document": "Ibarra-Perez v. United States, No. 24-631",
+  "feature": "past_persecution_death_threats",
+  "change": "TRUE → FALSE",
+  "evidence": "“Another man opened his jacket and showed a gun. The men forced Ibarra-Perez into their truck… The men told Ibarra-Perez that he had two options— to work for them as a drug mule or to pay them $500 per month.”\nPDF p. 10",
+  "why": "This is a judgment call. No one says they will kill him: the gun is an implied threat, and the opinion elsewhere speaks only of \"threats and extortion.\" (Other migrants later warned he could \"end up dead,\" but that was advice, not a threat.) We'd like your view on whether an implied threat like this counts.",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/opinions/2025/08/27/24-631.pdf",
+  "source": "B"
+ },
+ {
+  "document": "Lopez Arostegui v. Bondi, No. 24-2787 (memorandum)",
+  "feature": "persecutor_nongovernmental_actor",
+  "change": "FALSE → TRUE",
+  "evidence": "“…paramilitary officers assaulted Lester with a large rock that dislocated his foot…” (PDF p. 3)\nThe IJ “recognized that Nicaraguan police and parapolice ‘continue to carry out acts of harassment, intimidation, and violence toward perceived enemies of the regime with impunity.’” (PDF p. 6)",
+  "why": "This is a judgment call. Some of the harm came from paramilitaries and parapolice, which are not formal government bodies but act for the regime. The court leaves open whether the persecutors were \"the government, or forces that the government was unable or unwilling to control.\" We'd like your view on whether pro-government paramilitaries count as non-government actors.",
+  "link": "https://cdn.ca9.uscourts.gov/datastore/memoranda/2025/05/16/24-2787.pdf",
+  "source": "B"
+ }
+]

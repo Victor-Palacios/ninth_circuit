@@ -41,6 +41,9 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lib.supabase_client import get_client
+from pipeline.run_status import (USAGE, backlog_mode, deadline_passed, exit_code,
+                                 is_rate_limited, record_usage, resolve_date,
+                                 should_stop_early, stop_label, usage_line)
 
 
 EXTRACTION_PROMPT = """\
@@ -173,10 +176,12 @@ def send_text_to_cloudflare(text: str, prompt: str) -> dict:
     return json.loads(_strip_reasoning_and_fences(raw))
 
 
-def send_text_to_provider(text: str, prompt: str) -> dict:
+def send_text_to_provider(text: str, prompt: str, json_mode: bool = False) -> dict:
     """Send extracted PDF text to an OpenAI-compatible provider.
 
     Reads PROVIDER_API_KEY, PROVIDER_BASE_URL, and MODEL from env vars.
+    json_mode asks the provider to constrain the reply to valid JSON
+    (response_format json_object); used only when retrying a malformed reply.
     Returns the parsed JSON response as a dict.
     """
     from openai import OpenAI
@@ -197,10 +202,36 @@ def send_text_to_provider(text: str, prompt: str) -> dict:
             {"role": "user", "content": f"{prompt}\n\nOpinion text:\n{text}"}
         ],
         temperature=0,
+        **({"response_format": {"type": "json_object"}} if json_mode else {}),
     )
+    record_usage(response)
 
     raw = response.choices[0].message.content.strip()
     return json.loads(_strip_reasoning_and_fences(raw))
+
+
+JSON_ATTEMPTS = 3
+
+
+def with_json_retries(ask, attempts: int = JSON_ATTEMPTS) -> dict:
+    """Call ask(json_mode) again when the model's reply is not valid JSON.
+
+    A long reply can break on one stray character. Nemotron in particular
+    sometimes writes an evidence field as two quotes joined by "and"
+    ("a" and "b"), and can repeat that on every plain retry (26-139, Dec 2026).
+    So the first attempt is a plain request, as for every extraction so far,
+    and retries ask for JSON mode, which constrains the reply to valid JSON.
+    The broken spot is printed so a repeat failure can be diagnosed.
+    """
+    for attempt in range(1, attempts + 1):
+        try:
+            return ask(attempt > 1)
+        except json.JSONDecodeError as e:
+            near = e.doc[max(e.pos - 80, 0):e.pos + 40].replace("\n", " ")
+            print(f"  bad JSON on attempt {attempt}/{attempts}: {e} | near: ...{near}...")
+            if attempt == attempts:
+                raise
+            print("  retrying in JSON mode")
 
 
 def fetch_pending_rows(supabase, limit: int | None = None,
@@ -235,12 +266,20 @@ def fetch_pending_rows(supabase, limit: int | None = None,
 def run(limit: int | None = None, provider: str = "gemini",
         date_from: str | None = None, date_to: str | None = None,
         oldest_first: bool = False,
-        null_columns: list[str] | None = None) -> int:
+        null_columns: list[str] | None = None,
+        stats: dict | None = None) -> int:
     """Extract features for pending asylum cases. Returns count processed.
 
+    If `stats` is given, it is filled with {"extracted", "errors", "pending",
+    "stop_reason", "requests", "prompt_tokens", "completion_tokens"}.
+
     If null_columns is provided, only processes rows where those columns are NULL.
+
+    date_from / date_to accept relative dates such as "-7d". BACKLOG_MODE and
+    RUN_DEADLINE_EPOCH behave as in classify_free.run().
     """
     model_label = os.environ.get("MODEL_LABEL", "gemini-2.5-pro")
+    date_from, date_to = resolve_date(date_from), resolve_date(date_to)
 
     # Configure MLflow if DATABASE_URL is set
     db_url = os.environ.get("DATABASE_URL")
@@ -271,6 +310,9 @@ def run(limit: int | None = None, provider: str = "gemini",
     errors = 0
     error_lines: list[str] = []
     success_links: list[str] = []
+    stop_reason = ""
+    stop_detail = ""
+    usage_start = dict(USAGE)
 
     with mlflow.start_run():
         mlflow.log_param("model", model_label)
@@ -285,6 +327,10 @@ def run(limit: int | None = None, provider: str = "gemini",
         total_chars = 0
 
         for i, row in enumerate(pending):
+            if deadline_passed():
+                stop_reason = "time_budget"
+                print("Time budget used up — stopping.")
+                break
             link = row["link"]
             print(f"[{i + 1}/{len(pending)}] Extracting: {link}")
 
@@ -295,13 +341,16 @@ def run(limit: int | None = None, provider: str = "gemini",
                 doc.close()
                 char_count = len(text)
 
-                if provider == "cloudflare":
-                    fields = send_text_to_cloudflare(text, EXTRACTION_PROMPT)
-                elif provider == "openai":
-                    fields = send_text_to_provider(text, EXTRACTION_PROMPT)
-                else:
+                def ask_model(json_mode: bool) -> dict:
+                    if provider == "cloudflare":
+                        return send_text_to_cloudflare(text, EXTRACTION_PROMPT)
+                    if provider == "openai":
+                        return send_text_to_provider(text, EXTRACTION_PROMPT, json_mode)
                     from lib.gemini_client import send_pdf_to_gemini
-                    fields = send_pdf_to_gemini(link, EXTRACTION_PROMPT, pdf_bytes=pdf_bytes, model=model_label)
+                    return send_pdf_to_gemini(link, EXTRACTION_PROMPT, pdf_bytes=pdf_bytes,
+                                              model=model_label)
+
+                fields = with_json_retries(ask_model)
 
                 # Normalize "NULL"/"null" strings to real None for enum columns
                 if isinstance(fields.get("past_persecution_violence_by"), str) and \
@@ -331,12 +380,18 @@ def run(limit: int | None = None, provider: str = "gemini",
                 error_lines.append(f"{link} — {msg}")
             except Exception as e:
                 print(f"  ERROR: {e}")
+                if backlog_mode() and is_rate_limited(str(e)):
+                    stop_reason = "rate_limit"
+                    stop_detail = str(e)[:200]
+                    print("  Rate limit reached — backlog run stops here.")
+                    break
                 errors += 1
                 error_lines.append(f"{link} — {e}")
-                err = str(e)
-                if any(code in err for code in ("Error code: 429", "Error code: 402",
-                                                 "429 Client Error", "402 Client Error")):
-                    print("  Rate limit or quota exhausted — stopping early.")
+                if should_stop_early(str(e)):
+                    stop_reason = "provider_error"
+                    stop_detail = str(e)[:200]
+                    print("  Provider error that will affect every case (rate limit, quota, "
+                          "auth, or model unavailable) — stopping early.")
                     break
 
         # Estimate cost (Gemini only; OpenRouter free tier = $0)
@@ -351,11 +406,19 @@ def run(limit: int | None = None, provider: str = "gemini",
         mlflow.log_metric("avg_chars", total_chars / extracted if extracted else 0)
         mlflow.log_metric("estimated_cost_usd", round(estimated_cost, 4))
 
+    if not stop_reason:
+        stop_reason = "limit_reached" if limit and len(pending) >= limit else "backlog_empty"
+    used = {k: USAGE[k] - usage_start[k] for k in USAGE}
+
     # Write summary file for email notifications
     summary_path = os.environ.get("SUMMARY_FILE", "extract_summary.txt")
     with open(summary_path, "w") as f:
-        f.write(f"Extracted: {extracted}  Errors: {errors}  Pending: {len(pending)}\n")
-        f.write(f"Provider: {provider}  Model: {model_label}\n")
+        f.write(f"Found: {len(pending)}  Extracted: {extracted}  Errors: {errors}  "
+                f"Left: {len(pending) - extracted}\n")
+        f.write(f"Stopped: {stop_label(stop_reason, stop_detail)}\n")
+        f.write(f"Cases filed: {date_from or 'any date'} to {date_to or 'today'}\n")
+        f.write(f"Model: {model_label}\n")
+        f.write(usage_line(used) + "\n")
         if error_lines:
             f.write(f"\nERRORS ({len(error_lines)}):\n")
             for line in error_lines:
@@ -364,6 +427,9 @@ def run(limit: int | None = None, provider: str = "gemini",
             f.write(f"{link}\n")
 
     print(f"Extracted features for {extracted} cases")
+    if stats is not None:
+        stats.update(extracted=extracted, errors=errors, pending=len(pending),
+                     stop_reason=stop_reason, **used)
     return extracted
 
 
@@ -407,10 +473,15 @@ def main():
         help="Only process rows where all of these columns are NULL (e.g. --null-columns past_persecution_violence_by_evidence)",
     )
     args = parser.parse_args()
+    stats: dict = {}
     run(limit=args.limit, provider=args.provider,
         date_from=args.date_from, date_to=args.date_to,
         oldest_first=args.oldest_first,
-        null_columns=args.null_columns)
+        null_columns=args.null_columns, stats=stats)
+    code = exit_code(stats["extracted"], stats["errors"])
+    if code:
+        print(f"FAILED: 0 cases extracted, {stats['errors']} errors.")
+    sys.exit(code)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,15 @@
-name: Classify — NVIDIA (Llama 3.3 70B)
+name: Classify — NVIDIA (Nemotron 3 Ultra)
 
 on:
   schedule:
     - cron: "0 17 * * *"  # daily at 17:00 UTC
   workflow_dispatch:
+
+# Daily job: new opinions only. Extract runs after it, then the backlog job
+# (backlog_nvidia.yml). All three share this group so they never overlap.
+concurrency:
+  group: nvidia-pipeline
+  cancel-in-progress: false
 
 jobs:
   classify:
@@ -13,10 +19,19 @@ jobs:
     with:
       provider_name: nvidia
       provider_base_url: "https://integrate.api.nvidia.com/v1"
-      model: "meta/llama-3.3-70b-instruct"
-      model_label: "llama-3.3-70b-instruct"
+      model: "nvidia/nemotron-3-ultra-550b-a55b"
+      model_label: "nemotron-3-ultra-550b-a55b"
+      # Effectively no case-count limit (a week brings ~50 opinions); the time budget
+      # stops it starting new opinions after 300 minutes, inside the 6-hour timeout.
+      # Anything left over is picked up by the backlog job.
       classify_limit: "1000"
-      email_subject_label: "NVIDIA (Llama 3.3 70B)"
+      time_budget_minutes: "300"
+      # New opinions only; anything older is left to the backlog job.
+      date_from: "-7d"
+      # Opinions with no asylum/immigration keyword are marked not asylum-related
+      # without a model call (100% recall on genuine asylum cases; ~79% of others skipped).
+      keyword_prefilter: "v2"
+      email_subject_label: "NVIDIA (Nemotron 3 Ultra)"
     secrets:
       PROVIDER_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
