@@ -2,6 +2,9 @@ model,metric,all,per_field,diff,ci95_lo,ci95_hi,runs,cases
 minimaxai/minimax-m3.1-flash,accuracy,0.868,0.862,-0.006,-0.043,0.03,3,30
 minimaxai/minimax-m3.1-flash,macro_kappa,0.666,0.651,-0.015,-0.115,0.072,3,30
 minimaxai/minimax-m3.1-flash,macro_f1,0.822,0.804,-0.019,-0.079,0.028,3,30
-nvidia/nemotron-3.5-bolt-e4b,accuracy,0.766,0.656,-0.11,-0.187,-0.034,3,30
-nvidia/nemotron-3.5-bolt-e4b,macro_kappa,0.555,0.291,-0.264,-0.427,-0.107,3,30
-nvidia/nemotron-3.5-bolt-e4b,macro_f1,0.763,0.605,-0.158,-0.246,-0.072,3,30
+nvidia/nemotron-3-ultra-550b-a55b,accuracy,0.928,0.938,0.01,-0.008,0.028,3,30
+nvidia/nemotron-3-ultra-550b-a55b,macro_kappa,0.803,0.823,0.02,-0.04,0.074,3,30
+nvidia/nemotron-3-ultra-550b-a55b,macro_f1,0.889,0.897,0.008,-0.04,0.04,3,30
+nvidia/nemotron-3.5-bolt-e4b,accuracy,0.766,0.656,-0.11,-0.185,-0.031,3,30
+nvidia/nemotron-3.5-bolt-e4b,macro_kappa,0.555,0.291,-0.264,-0.427,-0.101,3,30
+nvidia/nemotron-3.5-bolt-e4b,macro_f1,0.763,0.605,-0.158,-0.251,-0.07,3,30

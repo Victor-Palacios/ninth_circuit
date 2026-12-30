@@ -1,7 +1,7 @@
 name: Experiment 3 — all-fields vs per-field sweep + analysis
 
-# Runs Publications/experiment_03/run_sweep.py (2 models x 30 cases x 2 modes x 3 runs
-# = 2,160 calls), analyzes the results against the human gold standard, and commits
+# Runs Publications/experiment_03/run_sweep.py (3 models x 30 cases x (1 + 11) calls x
+# 3 runs = 3,240 calls), analyzes the results against the human gold standard, and commits
 # them back to the branch.
 #
 # run_sweep.py checkpoints after every call and resumes from the committed
